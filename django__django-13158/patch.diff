@@ -1,0 +1,14 @@
+diff --git a/django/forms/models.py b/django/forms/models.py
+index ab611afca7..31309f81bb 100644
+--- a/django/forms/models.py
++++ b/django/forms/models.py
+@@ -1323,7 +1323,8 @@ class ModelMultipleChoiceField(ModelChoiceField):
+         if self.required and not value:
+             raise ValidationError(self.error_messages['required'], code='required')
+         elif not self.required and not value:
+-            return self.queryset.none()
++            mgr = self.queryset.model._default_manager.using(getattr(self.queryset, 'db', None))
++            return mgr.none()
+         if not isinstance(value, (list, tuple)):
+             raise ValidationError(
+                 self.error_messages['invalid_list'],

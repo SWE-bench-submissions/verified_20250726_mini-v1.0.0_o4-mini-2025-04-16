@@ -1,0 +1,35 @@
+diff --git a/sympy/printing/latex.py b/sympy/printing/latex.py
+index ad4d7d9613..43537c6b43 100644
+--- a/sympy/printing/latex.py
++++ b/sympy/printing/latex.py
+@@ -155,12 +155,24 @@ def __init__(self, settings=None):
+             "dot": r" \cdot ",
+             "times": r" \times "
+         }
+-
+-        self._settings['mul_symbol_latex'] = \
+-            mul_symbol_table[self._settings['mul_symbol']]
+-
+-        self._settings['mul_symbol_latex_numbers'] = \
+-            mul_symbol_table[self._settings['mul_symbol'] or 'dot']
++        # Allow arbitrary mul_symbol strings (e.g., '\\,') in addition to predefined symbols
++        ms = self._settings['mul_symbol']
++        if ms in mul_symbol_table:
++            ms_latex = mul_symbol_table[ms]
++        elif isinstance(ms, str):
++            ms_latex = ms
++        else:
++            raise ValueError(f"Invalid mul_symbol: {ms}")
++        self._settings['mul_symbol_latex'] = ms_latex
++        # For numbers, default to 'dot' if ms is None
++        ms_num = ms if ms is not None else 'dot'
++        if ms_num in mul_symbol_table:
++            ms_num_latex = mul_symbol_table[ms_num]
++        elif isinstance(ms_num, str):
++            ms_num_latex = ms_num
++        else:
++            raise ValueError(f"Invalid mul_symbol for numbers: {ms_num}")
++        self._settings['mul_symbol_latex_numbers'] = ms_num_latex
+ 
+         self._delim_dict = {'(': ')', '[': ']'}
+ 

@@ -1,0 +1,75 @@
+diff --git a/sympy/combinatorics/homomorphisms.py b/sympy/combinatorics/homomorphisms.py
+index bb7bdf32ba..0185172a8f 100644
+--- a/sympy/combinatorics/homomorphisms.py
++++ b/sympy/combinatorics/homomorphisms.py
+@@ -308,11 +308,13 @@ def homomorphism(domain, codomain, gens, images=(), check=True):
+     return GroupHomomorphism(domain, codomain, images)
+ 
+ def _check_homomorphism(domain, codomain, images):
+-    if hasattr(domain, 'relators'):
+-        rels = domain.relators
++    if hasattr(domain, "relators"):
++        gens = domain.generators
++        pres = domain
+     else:
+-        gens = domain.presentation().generators
+-        rels = domain.presentation().relators
++        pres = domain.presentation()
++    gens = pres.generators
++    rels = pres.relators
+     identity = codomain.identity
+ 
+     def _image(r):
+@@ -320,27 +322,27 @@ def _image(r):
+             return identity
+         else:
+             w = identity
++            # For PermutationGroup, map presentation symbols to generators by name
++            sym_names = [str(g) for g in gens]
++            for sym, power in r.array_form:
++                try:
++                    idx = sym_names.index(str(sym))
++                except ValueError:
++                    raise ValueError(f"Symbol {sym} not found in presentation generators")
++                s = domain.generators[idx]
++                w = w * images[s]**power
++            return w
++            # Fallback for other domains
+             r_arr = r.array_form
+             i = 0
+             j = 0
+-            # i is the index for r and j is for
+-            # r_arr. r_arr[j] is the tuple (sym, p)
+-            # where sym is the generator symbol
+-            # and p is the power to which it is
+-            # raised while r[i] is a generator
+-            # (not just its symbol) or the inverse of
+-            # a generator - hence the need for
+-            # both indices
+             while i < len(r):
+                 power = r_arr[j][1]
+-                if isinstance(domain, PermutationGroup) and r[i] in gens:
+-                    s = domain.generators[gens.index(r[i])]
+-                else:
+-                    s = r[i]
++                s = r[i]
+                 if s in images:
+-                    w = w*images[s]**power
++                    w = w * images[s]**power
+                 elif s**-1 in images:
+-                    w = w*images[s**-1]**power
++                    w = w * images[s**-1]**power
+                 i += abs(power)
+                 j += 1
+             return w
+diff --git a/test_hom.py b/test_hom.py
+new file mode 100644
+index 0000000000..bf0dd0be64
+--- /dev/null
++++ b/test_hom.py
+@@ -0,0 +1,5 @@
++from sympy.combinatorics import DihedralGroup
++from sympy.combinatorics.homomorphisms import homomorphism
++D3 = DihedralGroup(3)
++T = homomorphism(D3, D3, D3.generators, D3.generators)
++print(T)

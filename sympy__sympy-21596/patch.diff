@@ -1,0 +1,32 @@
+diff --git a/sympy/sets/handlers/intersection.py b/sympy/sets/handlers/intersection.py
+index c54dc8f72a..2ebe82bf83 100644
+--- a/sympy/sets/handlers/intersection.py
++++ b/sympy/sets/handlers/intersection.py
+@@ -78,6 +78,20 @@ def intersection_sets(self, other): # noqa:F811
+ def intersection_sets(a, b): # noqa:F811
+     return a
+ 
++@dispatch(ImageSet, Reals)  # type: ignore
++def intersection_sets(img, reals):  # type: ignore
++    from sympy import FiniteSet, Lambda, re, im
++    from sympy.solvers.solveset import solveset
++    lam = img.lamda
++    base = img.args[1]
++    sym = lam.variables[0]
++    expr = lam.expr
++    sol = solveset(im(expr), sym, base)
++    if isinstance(sol, FiniteSet):
++        vals = [expr.subs(sym, s) for s in sol]
++        return FiniteSet(*vals)
++    return ImageSet(Lambda(sym, re(expr)), sol)
++
+ @dispatch(Range, Interval)  # type: ignore # noqa:F811
+ def intersection_sets(a, b): # noqa:F811
+     from sympy.functions.elementary.integers import floor, ceiling
+@@ -487,4 +501,4 @@ def intersection_sets(a, b): # noqa:F811
+ 
+ @dispatch(Naturals, Interval)  # type: ignore # noqa:F811
+ def intersection_sets(a, b): # noqa:F811
+-    return _intlike_interval(a, b)
++    return _intlike_interval(a, b)
+\ No newline at end of file

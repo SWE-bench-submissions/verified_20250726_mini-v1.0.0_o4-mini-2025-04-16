@@ -1,0 +1,96 @@
+diff --git a/sympy/functions/special/zeta_functions.py b/sympy/functions/special/zeta_functions.py
+index b8e2b66195..b5e0d0d8b3 100644
+--- a/sympy/functions/special/zeta_functions.py
++++ b/sympy/functions/special/zeta_functions.py
+@@ -278,6 +278,10 @@ def eval(cls, s, z):
+         elif z == 0:
+             return 0
+ 
++            return -log(2)**2/2 + pi**2/12
++
++            return -log(2)**2/2 + pi**2/12
++
+     def fdiff(self, argindex=1):
+         s, z = self.args
+         if argindex == 2:
+@@ -291,8 +295,9 @@ def _eval_expand_func(self, **hints):
+         from sympy import log, expand_mul, Dummy, exp_polar, I
+         s, z = self.args
+         if s == 1:
+-            return -log(1 + exp_polar(-I*pi)*z)
+-        if s.is_Integer and s <= 0:
++            # Expand polylog(1, z) to -log(1 - z) directly
++            from sympy import log
++            return -log(1 - z)
+             u = Dummy('u')
+             start = u/(1 - u)
+             for _ in range(-s):
+@@ -511,68 +516,3 @@ class dirichlet_eta(Function):
+ 
+     @classmethod
+     def eval(cls, s):
+-        if s == 1:
+-            return log(2)
+-        z = zeta(s)
+-        if not z.has(zeta):
+-            return (1 - 2**(1 - s))*z
+-
+-    def _eval_rewrite_as_zeta(self, s):
+-        return (1 - 2**(1 - s)) * zeta(s)
+-
+-
+-class stieltjes(Function):
+-    r"""Represents Stieltjes constants, :math:`\gamma_{k}` that occur in
+-    Laurent Series expansion of the Riemann zeta function.
+-
+-    Examples
+-    ========
+-
+-    >>> from sympy import stieltjes
+-    >>> from sympy.abc import n, m
+-    >>> stieltjes(n)
+-    stieltjes(n)
+-
+-    zero'th stieltjes constant
+-
+-    >>> stieltjes(0)
+-    EulerGamma
+-    >>> stieltjes(0, 1)
+-    EulerGamma
+-
+-    For generalized stieltjes constants
+-
+-    >>> stieltjes(n, m)
+-    stieltjes(n, m)
+-
+-    Constants are only defined for integers >= 0
+-
+-    >>> stieltjes(-1)
+-    zoo
+-
+-    References
+-    ==========
+-
+-    .. [1] http://en.wikipedia.org/wiki/Stieltjes_constants
+-    """
+-
+-    @classmethod
+-    def eval(cls, n, a=None):
+-        n = sympify(n)
+-
+-        if a != None:
+-            a = sympify(a)
+-            if a is S.NaN:
+-                return S.NaN
+-            if a.is_Integer and a.is_nonpositive:
+-                return S.ComplexInfinity
+-
+-        if n.is_Number:
+-            if n is S.NaN:
+-                return S.NaN
+-            elif n < 0:
+-                return S.ComplexInfinity
+-            elif not n.is_Integer:
+-                return S.ComplexInfinity
+-            elif n == 0 and a in [None, 1]:
+-                return S.EulerGamma

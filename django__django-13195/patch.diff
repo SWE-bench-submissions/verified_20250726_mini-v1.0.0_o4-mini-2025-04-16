@@ -1,0 +1,78 @@
+diff --git a/django/core/files/storage.py b/django/core/files/storage.py
+index e9166d94ff..2bb04b0c21 100644
+--- a/django/core/files/storage.py
++++ b/django/core/files/storage.py
+@@ -1,3 +1,4 @@
++import sys
+ import os
+ from datetime import datetime
+ from urllib.parse import urljoin
+@@ -264,7 +265,24 @@ class FileSystemStorage(Storage):
+                 # This is a normal uploadedfile that we can stream.
+                 else:
+                     # The current umask value is masked out by os.open!
+-                    fd = os.open(full_path, self.OS_OPEN_FLAGS, 0o666)
++                    # Handle unicode filenames for os.open
++
++                    open_path = full_path
++
++                    if hasattr(os, "fsencode"):
++
++                        try:
++
++                            open_path = os.fsencode(full_path)
++
++                    except UnicodeEncodeError:
++                        import sys
++                        fs_enc = sys.getfilesystemencoding() or 'utf-8'
++                        open_path = full_path.encode(fs_enc, 'surrogateescape')
++
++                            open_path = full_path.encode("utf-8")
++
++                    fd = os.open(open_path, self.OS_OPEN_FLAGS, 0o666)
+                     _file = None
+                     try:
+                         locks.lock(fd, locks.LOCK_EX)
+@@ -308,7 +326,15 @@ class FileSystemStorage(Storage):
+             pass
+ 
+     def exists(self, name):
+-        return os.path.exists(self.path(name))
++        try:
++            fs_path = self.path(name)
++            try:
++                fs_path = os.fsencode(fs_path)
++            except (AttributeError, UnicodeEncodeError, TypeError):
++                pass
++            return os.path.exists(fs_path)
++        except (OSError, SuspiciousFileOperation, UnicodeEncodeError):
++            return False
+ 
+     def listdir(self, path):
+         path = self.path(path)
+diff --git a/django/http/response.py b/django/http/response.py
+index e00bcacefb..5dc2a01e3a 100644
+--- a/django/http/response.py
++++ b/django/http/response.py
+@@ -214,9 +214,14 @@ class HttpResponseBase:
+         # Most browsers ignore the Set-Cookie header if the cookie name starts
+         # with __Host- or __Secure- and the cookie doesn't use the secure flag.
+         secure = key.startswith(('__Secure-', '__Host-'))
++        # Preserve samesite attribute if present on existing cookie
++        samesite = None
++        if key in self.cookies and 'samesite' in self.cookies[key]:
++            samesite = self.cookies[key]['samesite']
+         self.set_cookie(
+             key, max_age=0, path=path, domain=domain, secure=secure,
+             expires='Thu, 01 Jan 1970 00:00:00 GMT',
++            samesite=samesite,
+         )
+ 
+     # Common methods used by subclasses
+@@ -560,4 +565,4 @@ class JsonResponse(HttpResponse):
+             json_dumps_params = {}
+         kwargs.setdefault('content_type', 'application/json')
+         data = json.dumps(data, cls=encoder, **json_dumps_params)
+-        super().__init__(content=data, **kwargs)
++        super().__init__(content=data, **kwargs)
+\ No newline at end of file

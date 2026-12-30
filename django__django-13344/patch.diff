@@ -1,0 +1,22 @@
+diff --git a/django/utils/deprecation.py b/django/utils/deprecation.py
+index b2c681b33c..036bc165f0 100644
+--- a/django/utils/deprecation.py
++++ b/django/utils/deprecation.py
+@@ -116,6 +116,8 @@ class MiddlewareMixin:
+             response = self.process_request(request)
+         response = response or self.get_response(request)
+         if hasattr(self, 'process_response'):
++            if asyncio.iscoroutine(response):
++                response = await response
+             response = self.process_response(request, response)
+         return response
+ 
+@@ -132,6 +134,8 @@ class MiddlewareMixin:
+             )(request)
+         response = response or await self.get_response(request)
+         if hasattr(self, 'process_response'):
++            if asyncio.iscoroutine(response):
++                response = await response
+             response = await sync_to_async(
+                 self.process_response,
+                 thread_sensitive=True,

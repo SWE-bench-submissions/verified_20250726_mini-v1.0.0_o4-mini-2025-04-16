@@ -1,0 +1,47 @@
+diff --git a/test_combine.py b/test_combine.py
+new file mode 100644
+index 00000000..7ea2546d
+--- /dev/null
++++ b/test_combine.py
+@@ -0,0 +1,27 @@
++import xarray as xr
++import numpy as np
++
++yCoord = ['a', 'c', 'b']
++
++ds1 = xr.Dataset(
++    data_vars=dict(
++        data=(['x', 'y'], np.random.rand(3, 3))
++    ),
++    coords=dict(
++        x=[1, 2, 3],
++        y=yCoord
++    )
++)
++
++ds2 = xr.Dataset(
++    data_vars=dict(
++        data=(['x', 'y'], np.random.rand(4, 3))
++    ),
++    coords = dict(
++        x=[4, 5, 6, 7],
++        y=yCoord
++    )
++)
++
++ds3 = xr.combine_by_coords((ds1, ds2))
++print("Combined successfully:", ds3)
+diff --git a/xarray/core/combine.py b/xarray/core/combine.py
+index 37ae903b..f0b51296 100644
+--- a/xarray/core/combine.py
++++ b/xarray/core/combine.py
+@@ -501,7 +501,8 @@ def combine_by_coords(datasets, compat='no_conflicts', data_vars='all',
+                                    fill_value=fill_value)
+ 
+         # Check the overall coordinates are monotonically increasing
+-        for dim in concatenated.dims:
++        for dim in concat_dims:
++            if dim is None: continue
+             if dim in concatenated:
+                 indexes = concatenated.indexes.get(dim)
+                 if not (indexes.is_monotonic_increasing

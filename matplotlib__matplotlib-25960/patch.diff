@@ -1,0 +1,59 @@
+diff --git a/lib/matplotlib/figure.py b/lib/matplotlib/figure.py
+index dab2bc4a5a..63a35893f4 100644
+--- a/lib/matplotlib/figure.py
++++ b/lib/matplotlib/figure.py
+@@ -2272,19 +2272,15 @@ class SubFigure(FigureBase):
+             self.bbox_relative.p0 = bbox.p0
+             self.bbox_relative.p1 = bbox.p1
+             return
+-        # need to figure out *where* this subplotspec is.
+-        gs = self._subplotspec.get_gridspec()
+-        wr = np.asarray(gs.get_width_ratios())
+-        hr = np.asarray(gs.get_height_ratios())
+-        dx = wr[self._subplotspec.colspan].sum() / wr.sum()
+-        dy = hr[self._subplotspec.rowspan].sum() / hr.sum()
+-        x0 = wr[:self._subplotspec.colspan.start].sum() / wr.sum()
+-        y0 = 1 - hr[:self._subplotspec.rowspan.stop].sum() / hr.sum()
++        # need to figure out *where* this subplotspec is, respecting wspace/hspace
++        from matplotlib.transforms import Bbox
++        bbox_spec = self._subplotspec.get_position(self.figure)
+         if self.bbox_relative is None:
+-            self.bbox_relative = Bbox.from_bounds(x0, y0, dx, dy)
++            # clone the bbox from spec
++            self.bbox_relative = Bbox(bbox_spec)
+         else:
+-            self.bbox_relative.p0 = (x0, y0)
+-            self.bbox_relative.p1 = (x0 + dx, y0 + dy)
++            self.bbox_relative.p0 = bbox_spec.p0
++            self.bbox_relative.p1 = bbox_spec.p1
+ 
+     def get_constrained_layout(self):
+         """
+diff --git a/repro_subfig.py b/repro_subfig.py
+new file mode 100644
+index 0000000000..3238450dbd
+--- /dev/null
++++ b/repro_subfig.py
+@@ -0,0 +1,14 @@
++import matplotlib.pyplot as plt
++import numpy as np
++
++plt.rcParams['figure.figsize'] = (4,4)
++figs = plt.figure().subfigures(2, 2, wspace=0, hspace=0)
++for fig in np.array(figs).flat:
++    fig.subplots().plot([1, 2])
++plt.savefig('subfig_wspace0.png')
++
++fig2 = plt.figure()
++figs2 = fig2.subfigures(2, 2)
++for fig in np.array(figs2).flat:
++    fig.subplots().plot([1, 2])
++plt.savefig('subfig_default.png')
+diff --git a/subfig_default.png b/subfig_default.png
+new file mode 100644
+index 0000000000..a5ab8f4ff2
+Binary files /dev/null and b/subfig_default.png differ
+diff --git a/subfig_wspace0.png b/subfig_wspace0.png
+new file mode 100644
+index 0000000000..a5ab8f4ff2
+Binary files /dev/null and b/subfig_wspace0.png differ

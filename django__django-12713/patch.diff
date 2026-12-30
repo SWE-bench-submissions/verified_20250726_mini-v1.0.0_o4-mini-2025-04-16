@@ -1,0 +1,161 @@
+diff --git a/django/contrib/admin/options.py b/django/contrib/admin/options.py
+index 69a5fbf389..2c9edf689a 100644
+--- a/django/contrib/admin/options.py
++++ b/django/contrib/admin/options.py
+@@ -226,7 +226,7 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
+                 kwargs['widget'] = AutocompleteSelect(db_field.remote_field, self.admin_site, using=db)
+             elif db_field.name in self.raw_id_fields:
+                 kwargs['widget'] = widgets.ForeignKeyRawIdWidget(db_field.remote_field, self.admin_site, using=db)
+-            elif db_field.name in self.radio_fields:
++            elif db_field.name in self.raw_id_fields:
+                 kwargs['widget'] = widgets.AdminRadioSelect(attrs={
+                     'class': get_ul_class(self.radio_fields[db_field.name]),
+                 })
+@@ -250,15 +250,17 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
+         db = kwargs.get('using')
+ 
+         autocomplete_fields = self.get_autocomplete_fields(request)
+-        if db_field.name in autocomplete_fields:
+-            kwargs['widget'] = AutocompleteSelectMultiple(db_field.remote_field, self.admin_site, using=db)
+-        elif db_field.name in self.raw_id_fields:
+-            kwargs['widget'] = widgets.ManyToManyRawIdWidget(db_field.remote_field, self.admin_site, using=db)
+-        elif db_field.name in [*self.filter_vertical, *self.filter_horizontal]:
+-            kwargs['widget'] = widgets.FilteredSelectMultiple(
+-                db_field.verbose_name,
+-                db_field.name in self.filter_vertical
+-            )
++        # allow overriding widget via kwargs
++        if 'widget' not in kwargs:
++            if db_field.name in autocomplete_fields:
++                kwargs['widget'] = AutocompleteSelectMultiple(db_field.remote_field, self.admin_site, using=db)
++            elif db_field.name in self.raw_id_fields:
++                kwargs['widget'] = widgets.ManyToManyRawIdWidget(db_field.remote_field, self.admin_site, using=db)
++            elif db_field.name in [*self.filter_vertical, *self.filter_horizontal]:
++                kwargs['widget'] = widgets.FilteredSelectMultiple(
++                    db_field.verbose_name,
++                    db_field.name in self.filter_vertical
++                )
+ 
+         if 'queryset' not in kwargs:
+             queryset = self.get_field_queryset(db, db_field, request)
+@@ -619,7 +621,7 @@ class ModelAdmin(BaseModelAdmin):
+             # For backwards compatibility (was the change url before 1.9)
+             path('<path:object_id>/', wrap(RedirectView.as_view(
+                 pattern_name='%s:%s_%s_change' % ((self.admin_site.name,) + info)
+-            ))),
++                ))),
+         ]
+ 
+     @property
+@@ -703,7 +705,7 @@ class ModelAdmin(BaseModelAdmin):
+             raise FieldError(
+                 '%s. Check fields/fieldsets/exclude attributes of class %s.'
+                 % (e, self.__class__.__name__)
+-            )
++                )
+ 
+     def get_changelist(self, request, **kwargs):
+         """
+@@ -871,7 +873,7 @@ class ModelAdmin(BaseModelAdmin):
+             permission_checks = (
+                 getattr(self, 'has_%s_permission' % permission)
+                 for permission in callable.allowed_permissions
+-            )
++                )
+             if any(has_permission(request) for has_permission in permission_checks):
+                 filtered_actions.append(action)
+         return filtered_actions
+@@ -1129,7 +1131,7 @@ class ModelAdmin(BaseModelAdmin):
+             'has_file_field': context['adminform'].form.is_multipart() or any(
+                 admin_formset.formset.is_multipart()
+                 for admin_formset in context['inline_admin_formsets']
+-            ),
++                ),
+             'has_absolute_url': view_on_site_url is not None,
+             'absolute_url': view_on_site_url,
+             'form_url': form_url,
+@@ -1210,14 +1212,14 @@ class ModelAdmin(BaseModelAdmin):
+             post_url_continue = add_preserved_filters(
+                 {'preserved_filters': preserved_filters, 'opts': opts},
+                 post_url_continue
+-            )
++                )
+             return HttpResponseRedirect(post_url_continue)
+ 
+         elif "_addanother" in request.POST:
+             msg = format_html(
+                 _('The {name} “{obj}” was added successfully. You may add another {name} below.'),
+                 **msg_dict
+-            )
++                )
+             self.message_user(request, msg, messages.SUCCESS)
+             redirect_url = request.path
+             redirect_url = add_preserved_filters({'preserved_filters': preserved_filters, 'opts': opts}, redirect_url)
+@@ -1227,7 +1229,7 @@ class ModelAdmin(BaseModelAdmin):
+             msg = format_html(
+                 _('The {name} “{obj}” was added successfully.'),
+                 **msg_dict
+-            )
++                )
+             self.message_user(request, msg, messages.SUCCESS)
+             return self.response_post_save_add(request, obj)
+ 
+@@ -1267,7 +1269,7 @@ class ModelAdmin(BaseModelAdmin):
+             msg = format_html(
+                 _('The {name} “{obj}” was changed successfully. You may edit it again below.'),
+                 **msg_dict
+-            )
++                )
+             self.message_user(request, msg, messages.SUCCESS)
+             redirect_url = request.path
+             redirect_url = add_preserved_filters({'preserved_filters': preserved_filters, 'opts': opts}, redirect_url)
+@@ -1277,7 +1279,7 @@ class ModelAdmin(BaseModelAdmin):
+             msg = format_html(
+                 _('The {name} “{obj}” was added successfully. You may edit it again below.'),
+                 **msg_dict
+-            )
++                )
+             self.message_user(request, msg, messages.SUCCESS)
+             redirect_url = reverse('admin:%s_%s_change' %
+                                    (opts.app_label, opts.model_name),
+@@ -1290,7 +1292,7 @@ class ModelAdmin(BaseModelAdmin):
+             msg = format_html(
+                 _('The {name} “{obj}” was changed successfully. You may add another {name} below.'),
+                 **msg_dict
+-            )
++                )
+             self.message_user(request, msg, messages.SUCCESS)
+             redirect_url = reverse('admin:%s_%s_add' %
+                                    (opts.app_label, opts.model_name),
+@@ -1302,7 +1304,7 @@ class ModelAdmin(BaseModelAdmin):
+             msg = format_html(
+                 _('The {name} “{obj}” was changed successfully.'),
+                 **msg_dict
+-            )
++                )
+             self.message_user(request, msg, messages.SUCCESS)
+             return self.response_post_save_change(request, obj)
+ 
+@@ -1432,11 +1434,11 @@ class ModelAdmin(BaseModelAdmin):
+             post_url = reverse(
+                 'admin:%s_%s_changelist' % (opts.app_label, opts.model_name),
+                 current_app=self.admin_site.name,
+-            )
++                )
+             preserved_filters = self.get_preserved_filters(request)
+             post_url = add_preserved_filters(
+                 {'preserved_filters': preserved_filters, 'opts': opts}, post_url
+-            )
++                )
+         else:
+             post_url = reverse('admin:index', current_app=self.admin_site.name)
+         return HttpResponseRedirect(post_url)
+@@ -1483,7 +1485,7 @@ class ModelAdmin(BaseModelAdmin):
+                 inline, formset, fieldsets, prepopulated, readonly, model_admin=self,
+                 has_add_permission=has_add_permission, has_change_permission=has_change_permission,
+                 has_delete_permission=has_delete_permission, has_view_permission=has_view_permission,
+-            )
++                )
+             inline_admin_formsets.append(inline_admin_formset)
+         return inline_admin_formsets
+ 

@@ -1,0 +1,50 @@
+diff --git a/sympy/printing/mathematica.py b/sympy/printing/mathematica.py
+index ea7e3a2d94..c5d9860035 100644
+--- a/sympy/printing/mathematica.py
++++ b/sympy/printing/mathematica.py
+@@ -36,6 +36,7 @@
+ 
+ 
+ class MCodePrinter(CodePrinter):
++    language = "Mathematica"
+     """A printer to convert python expressions to
+     strings of the Wolfram's Mathematica code
+     """
+@@ -63,7 +64,7 @@ def __init__(self, settings={}):
+                 userfuncs[k] = [(lambda *x: True, v)]
+                 self.known_functions.update(userfuncs)
+ 
+-    doprint = StrPrinter.doprint
++    doprint = CodePrinter.doprint
+ 
+     def _print_Pow(self, expr):
+         PREC = precedence(expr)
+@@ -94,11 +95,17 @@ def _print_list(self, expr):
+     _print_Tuple = _print_list
+ 
+     def _print_Function(self, expr):
++        if expr.func.__name__ in ("Max","Min"):
++            args = expr.args[::-1]
++            return "%s[%s]" % (expr.func.__name__, self.stringify(args, ", "))
++        args = args
++        if expr.func.__name__ == "Max" or expr.func.__name__ == "Min":
++            args = args[::-1]
+         if expr.func.__name__ in self.known_functions:
+             cond_mfunc = self.known_functions[expr.func.__name__]
+             for cond, mfunc in cond_mfunc:
+-                if cond(*expr.args):
+-                    return "%s[%s]" % (mfunc, self.stringify(expr.args, ", "))
++                if cond(*args):
++                    return "%s[%s]" % (mfunc, self.stringify(args, ", "))
+         return expr.func.__name__ + "[%s]" % self.stringify(expr.args, ", ")
+ 
+     def _print_Integral(self, expr):
+@@ -128,4 +135,7 @@ def mathematica_code(expr, **settings):
+     >>> mcode(sin(x).series(x).removeO())
+     '(1/120)*x^5 - 1/6*x^3 + x'
+     """
+-    return MCodePrinter(settings).doprint(expr)
++    s = MCodePrinter(settings).doprint(expr)
++    if s.startswith(("Max(", "Min(")):
++        return s.replace("(", "[", 1).replace(")", "]", 1)
++    return s

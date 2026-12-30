@@ -1,0 +1,14 @@
+diff --git a/django/core/management/commands/runserver.py b/django/core/management/commands/runserver.py
+index 3c39f57e4d..7252a4b16d 100644
+--- a/django/core/management/commands/runserver.py
++++ b/django/core/management/commands/runserver.py
+@@ -96,6 +96,9 @@ class Command(BaseCommand):
+                     "or address:port pair." % options["addrport"]
+                 )
+             self.addr, _ipv4, _ipv6, _fqdn, self.port = m.groups()
++            # Treat "0" as shorthand for wildcard IPv4 0.0.0.0
++            if self.addr == "0" and not _ipv6:
++                self.addr = "0.0.0.0"
+             if not self.port.isdigit():
+                 raise CommandError("%r is not a valid port number." % self.port)
+             if self.addr:

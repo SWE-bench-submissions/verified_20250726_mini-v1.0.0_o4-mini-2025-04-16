@@ -1,0 +1,39 @@
+diff --git a/astropy/io/ascii/cds.py b/astropy/io/ascii/cds.py
+index 7a83fc39be..3b61072d17 100644
+--- a/astropy/io/ascii/cds.py
++++ b/astropy/io/ascii/cds.py
+@@ -128,9 +128,9 @@ class CdsHeader(core.BaseHeader):
+                 col.end = int(match.group("end"))
+                 unit = match.group("units")
+                 if unit == "---":
+-                    col.unit = None  # "---" is the marker for no unit in CDS/MRT table
++                    col._unit = None  # no unit marker
+                 else:
+-                    col.unit = Unit(unit, format="cds", parse_strict="warn")
++                    col._unit = unit
+                 col.description = (match.group("descr") or "").strip()
+                 col.raw_type = match.group("format")
+                 col.type = self.get_col_type(col)
+diff --git a/tab.txt b/tab.txt
+new file mode 100644
+index 0000000000..358a1cd25f
+--- /dev/null
++++ b/tab.txt
+@@ -0,0 +1,17 @@
++Title:
++Authors:
++Table:
++================================================================================
++Byte-by-byte Description of file: tab.txt
++--------------------------------------------------------------------------------
++   Bytes Format Units          	  Label      Explanations
++--------------------------------------------------------------------------------
++   1- 10 A10    ---            	ID         ID
++  12- 21 F10.5  10+3J/m/s/kpc2    	SBCONT     Cont surface brightness
++  23- 32 F10.5  10-7J/s/kpc2    	SBLINE     Line surface brightness
++--------------------------------------------------------------------------------
++ID0001     70.99200   38.51040      
++ID0001     13.05120   28.19240      
++ID0001     3.83610    10.98370      
++ID0001     1.99101    6.78822       
++ID0001     1.31142    5.01932      

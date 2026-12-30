@@ -1,0 +1,207 @@
+diff --git a/django/forms/fields.py b/django/forms/fields.py
+index 65d6a9ec82..0407900a3b 100644
+--- a/django/forms/fields.py
++++ b/django/forms/fields.py
+@@ -89,7 +89,6 @@ class Field:
+         widget = widget or self.widget
+         if isinstance(widget, type):
+             widget = widget()
+-        else:
+             widget = copy.deepcopy(widget)
+ 
+         # Trigger the localization machinery if needed.
+@@ -126,6 +125,16 @@ class Field:
+     def validate(self, value):
+         if value in self.empty_values and self.required:
+             raise ValidationError(self.error_messages['required'], code='required')
++                # Enforce required subfields when not requiring all fields
++                if not self.require_all_fields:
++                    errors = []
++                    for field in self.fields:
++                        if field.required:
++                            msg = field.error_messages.get('incomplete', self.error_messages['incomplete'])
++                            if msg not in errors:
++                                errors.append(msg)
++                    if errors:
++                        raise ValidationError(errors)
+ 
+     def run_validators(self, value):
+         if value in self.empty_values:
+@@ -367,7 +376,6 @@ class DecimalField(IntegerField):
+                 # Use exponential notation for small values since they might
+                 # be parsed as 0 otherwise. ref #20765
+                 step = str(Decimal(1).scaleb(-self.decimal_places)).lower()
+-            else:
+                 step = 'any'
+             attrs.setdefault('step', step)
+         return attrs
+@@ -633,10 +641,8 @@ class ImageField(FileField):
+         # have to read the data into memory.
+         if hasattr(data, 'temporary_file_path'):
+             file = data.temporary_file_path()
+-        else:
+             if hasattr(data, 'read'):
+                 file = BytesIO(data.read())
+-            else:
+                 file = BytesIO(data['content'])
+ 
+         try:
+@@ -721,13 +727,22 @@ class BooleanField(Field):
+         # we don't need to handle that explicitly.
+         if isinstance(value, str) and value.lower() in ('false', '0'):
+             value = False
+-        else:
+             value = bool(value)
+         return super().to_python(value)
+ 
+     def validate(self, value):
+         if not value and self.required:
+             raise ValidationError(self.error_messages['required'], code='required')
++                # Enforce required subfields when not requiring all fields
++                if not self.require_all_fields:
++                    errors = []
++                    for field in self.fields:
++                        if field.required:
++                            msg = field.error_messages.get('incomplete', self.error_messages['incomplete'])
++                            if msg not in errors:
++                                errors.append(msg)
++                    if errors:
++                        raise ValidationError(errors)
+ 
+     def has_changed(self, initial, data):
+         if self.disabled:
+@@ -757,7 +772,6 @@ class NullBooleanField(BooleanField):
+             return True
+         elif value in (False, 'False', 'false', '0'):
+             return False
+-        else:
+             return None
+ 
+     def validate(self, value):
+@@ -796,7 +810,6 @@ class ChoiceField(Field):
+         # it will be consumed more than once.
+         if callable(value):
+             value = CallableChoiceIterator(value)
+-        else:
+             value = list(value)
+ 
+         self._choices = self.widget.choices = value
+@@ -828,7 +841,6 @@ class ChoiceField(Field):
+                 for k2, v2 in v:
+                     if value == k2 or text_value == str(k2):
+                         return True
+-            else:
+                 if value == k or text_value == str(k):
+                     return True
+         return False
+@@ -880,6 +892,16 @@ class MultipleChoiceField(ChoiceField):
+         """Validate that the input is a list or tuple."""
+         if self.required and not value:
+             raise ValidationError(self.error_messages['required'], code='required')
++                # Enforce required subfields when not requiring all fields
++                if not self.require_all_fields:
++                    errors = []
++                    for field in self.fields:
++                        if field.required:
++                            msg = field.error_messages.get('incomplete', self.error_messages['incomplete'])
++                            if msg not in errors:
++                                errors.append(msg)
++                    if errors:
++                        raise ValidationError(errors)
+         # Validate that each value in the value list is in self.choices.
+         for val in value:
+             if not self.valid_value(val):
+@@ -937,6 +959,16 @@ class TypedMultipleChoiceField(MultipleChoiceField):
+             super().validate(value)
+         elif self.required:
+             raise ValidationError(self.error_messages['required'], code='required')
++                # Enforce required subfields when not requiring all fields
++                if not self.require_all_fields:
++                    errors = []
++                    for field in self.fields:
++                        if field.required:
++                            msg = field.error_messages.get('incomplete', self.error_messages['incomplete'])
++                            if msg not in errors:
++                                errors.append(msg)
++                    if errors:
++                        raise ValidationError(errors)
+ 
+ 
+ class ComboField(Field):
+@@ -1025,9 +1057,18 @@ class MultiValueField(Field):
+             if not value or not [v for v in value if v not in self.empty_values]:
+                 if self.required:
+                     raise ValidationError(self.error_messages['required'], code='required')
+-                else:
++                if self.require_all_fields:
+                     return self.compress([])
+-        else:
++                # Enforce required subfields when not requiring all fields
++                errors = []
++                for field in self.fields:
++                    if field.required:
++                        msg = field.error_messages.get('incomplete', self.error_messages['incomplete'])
++                        if msg not in errors:
++                            errors.append(msg)
++                if errors:
++                    raise ValidationError(errors)
++                return self.compress([])
+             raise ValidationError(self.error_messages['invalid'], code='invalid')
+         for i, field in enumerate(self.fields):
+             try:
+@@ -1040,6 +1081,16 @@ class MultiValueField(Field):
+                     # required and any field is empty.
+                     if self.required:
+                         raise ValidationError(self.error_messages['required'], code='required')
++                # Enforce required subfields when not requiring all fields
++                if not self.require_all_fields:
++                    errors = []
++                    for field in self.fields:
++                        if field.required:
++                            msg = field.error_messages.get('incomplete', self.error_messages['incomplete'])
++                            if msg not in errors:
++                                errors.append(msg)
++                    if errors:
++                        raise ValidationError(errors)
+                 elif field.required:
+                     # Otherwise, add an 'incomplete' error to the list of
+                     # collected errors and skip field cleaning, if a required
+@@ -1078,7 +1129,6 @@ class MultiValueField(Field):
+             return False
+         if initial is None:
+             initial = ['' for x in range(0, len(data))]
+-        else:
+             if not isinstance(initial, list):
+                 initial = self.widget.decompress(initial)
+         for field, initial, data in zip(self.fields, initial, data):
+@@ -1100,7 +1150,6 @@ class FilePathField(ChoiceField):
+ 
+         if self.required:
+             self.choices = []
+-        else:
+             self.choices = [("", "---------")]
+ 
+         if self.match is not None:
+@@ -1120,7 +1169,6 @@ class FilePathField(ChoiceField):
+                         if self.match is None or self.match_re.search(f):
+                             f = os.path.join(root, f)
+                             self.choices.append((f, f.replace(path, "", 1)))
+-        else:
+             choices = []
+             with os.scandir(self.path) as entries:
+                 for f in entries:
+@@ -1256,7 +1304,6 @@ class JSONField(CharField):
+             )
+         if isinstance(converted, str):
+             return JSONString(converted)
+-        else:
+             return converted
+ 
+     def bound_data(self, data, initial):
+@@ -1282,4 +1329,4 @@ class JSONField(CharField):
+         return (
+             json.dumps(initial, sort_keys=True, cls=self.encoder) !=
+             json.dumps(self.to_python(data), sort_keys=True, cls=self.encoder)
+-        )
++        )
+\ No newline at end of file

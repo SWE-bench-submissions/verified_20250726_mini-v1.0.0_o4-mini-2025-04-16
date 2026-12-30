@@ -1,0 +1,271 @@
+diff --git a/astropy/__init__.py b/astropy/__init__.py
+index ab8d1736ad..82aec2300d 100644
+--- a/astropy/__init__.py
++++ b/astropy/__init__.py
+@@ -25,6 +25,15 @@ else:
+ import sys
+ import os
+ from warnings import warn
++import numpy as _np
++
++# Restore deprecated numpy aliases for int and float
++
++for _alias, _real in [("int", int), ("float", float)]:
++
++    if not hasattr(_np, _alias): setattr(_np, _alias, _real)
++if not hasattr(_np, "str"): setattr(_np, "str", str)
++if not hasattr(_np, "unicode"): setattr(_np, "unicode", str)
+ 
+ __minimum_python_version__ = '3.5'
+ __minimum_numpy_version__ = '1.13.0'
+diff --git a/astropy/convolution/convolve.py b/astropy/convolution/convolve.py
+index 73306b2c09..6d05297cda 100644
+--- a/astropy/convolution/convolve.py
++++ b/astropy/convolution/convolve.py
+@@ -162,12 +162,12 @@ def convolve(array, kernel, boundary='fill', fill_value=0.,
+         convolved with kernel.  The data type depends on the input
+         array type.  If array is a floating point type, then the
+         return array keeps the same data type, otherwise the type
+-        is ``numpy.float``.
++        is ``float``.
+ 
+     Notes
+     -----
+     For masked arrays, masked values are treated as NaNs.  The convolution
+-    is always done at ``numpy.float`` precision.
++    is always done at ``float`` precision.
+     '''
+ 
+     if boundary not in BOUNDARY_OPTIONS:
+diff --git a/astropy/coordinates/tests/test_matching.py b/astropy/coordinates/tests/test_matching.py
+index 32e946e3e8..431072f983 100644
+--- a/astropy/coordinates/tests/test_matching.py
++++ b/astropy/coordinates/tests/test_matching.py
+@@ -194,12 +194,12 @@ def test_search_around():
+     coo1 = ICRS([4.1, 2.1]*u.degree, [0, 0]*u.degree, distance=[1, 5] * u.kpc)
+     idx1, idx2, d2d, d3d = search_around_sky(coo1, coo2, 1*u.arcsec)
+     assert idx1.size == idx2.size == d2d.size == d3d.size == 0
+-    assert idx1.dtype == idx2.dtype == np.int
++    assert idx1.dtype == idx2.dtype == int
+     assert d2d.unit == u.deg
+     assert d3d.unit == u.kpc
+     idx1, idx2, d2d, d3d = search_around_3d(coo1, coo2, 1*u.m)
+     assert idx1.size == idx2.size == d2d.size == d3d.size == 0
+-    assert idx1.dtype == idx2.dtype == np.int
++    assert idx1.dtype == idx2.dtype == int
+     assert d2d.unit == u.deg
+     assert d3d.unit == u.kpc
+ 
+@@ -207,33 +207,33 @@ def test_search_around():
+     empty = ICRS(ra=[] * u.degree, dec=[] * u.degree, distance=[] * u.kpc)
+     idx1, idx2, d2d, d3d = search_around_sky(empty, coo2, 1*u.arcsec)
+     assert idx1.size == idx2.size == d2d.size == d3d.size == 0
+-    assert idx1.dtype == idx2.dtype == np.int
++    assert idx1.dtype == idx2.dtype == int
+     assert d2d.unit == u.deg
+     assert d3d.unit == u.kpc
+     idx1, idx2, d2d, d3d = search_around_sky(coo1, empty, 1*u.arcsec)
+     assert idx1.size == idx2.size == d2d.size == d3d.size == 0
+-    assert idx1.dtype == idx2.dtype == np.int
++    assert idx1.dtype == idx2.dtype == int
+     assert d2d.unit == u.deg
+     assert d3d.unit == u.kpc
+     empty = ICRS(ra=[] * u.degree, dec=[] * u.degree, distance=[] * u.kpc)
+     idx1, idx2, d2d, d3d = search_around_sky(empty, empty[:], 1*u.arcsec)
+     assert idx1.size == idx2.size == d2d.size == d3d.size == 0
+-    assert idx1.dtype == idx2.dtype == np.int
++    assert idx1.dtype == idx2.dtype == int
+     assert d2d.unit == u.deg
+     assert d3d.unit == u.kpc
+     idx1, idx2, d2d, d3d = search_around_3d(empty, coo2, 1*u.m)
+     assert idx1.size == idx2.size == d2d.size == d3d.size == 0
+-    assert idx1.dtype == idx2.dtype == np.int
++    assert idx1.dtype == idx2.dtype == int
+     assert d2d.unit == u.deg
+     assert d3d.unit == u.kpc
+     idx1, idx2, d2d, d3d = search_around_3d(coo1, empty, 1*u.m)
+     assert idx1.size == idx2.size == d2d.size == d3d.size == 0
+-    assert idx1.dtype == idx2.dtype == np.int
++    assert idx1.dtype == idx2.dtype == int
+     assert d2d.unit == u.deg
+     assert d3d.unit == u.kpc
+     idx1, idx2, d2d, d3d = search_around_3d(empty, empty[:], 1*u.m)
+     assert idx1.size == idx2.size == d2d.size == d3d.size == 0
+-    assert idx1.dtype == idx2.dtype == np.int
++    assert idx1.dtype == idx2.dtype == int
+     assert d2d.unit == u.deg
+     assert d3d.unit == u.kpc
+ 
+diff --git a/astropy/io/ascii/core.py b/astropy/io/ascii/core.py
+index 359ece4a4d..526f38bccc 100644
+--- a/astropy/io/ascii/core.py
++++ b/astropy/io/ascii/core.py
+@@ -847,7 +847,7 @@ def convert_numpy(numpy_type):
+     numpy_type : numpy data-type
+         The numpy type required of an array returned by ``converter``. Must be a
+         valid `numpy type <https://docs.scipy.org/doc/numpy/user/basics.types.html>`_,
+-        e.g. numpy.int, numpy.uint, numpy.int8, numpy.int64, numpy.float,
++        e.g. int, numpy.uint, numpy.int8, numpy.int64, float,
+         numpy.float64, numpy.str.
+ 
+     Returns
+@@ -976,8 +976,8 @@ class TableOutputter(BaseOutputter):
+     Output the table as an astropy.table.Table object.
+     """
+ 
+-    default_converters = [convert_numpy(numpy.int),
+-                          convert_numpy(numpy.float),
++    default_converters = [convert_numpy(int),
++                          convert_numpy(float),
+                           convert_numpy(numpy.str)]
+ 
+     def __call__(self, cols, meta):
+diff --git a/astropy/io/ascii/html.py b/astropy/io/ascii/html.py
+index 214d55cff6..9e8f9d74e5 100644
+--- a/astropy/io/ascii/html.py
++++ b/astropy/io/ascii/html.py
+@@ -147,8 +147,8 @@ class HTMLOutputter(core.TableOutputter):
+     of <th>).
+     """
+ 
+-    default_converters = [core.convert_numpy(numpy.int),
+-                          core.convert_numpy(numpy.float),
++    default_converters = [core.convert_numpy(int),
++                          core.convert_numpy(float),
+                           core.convert_numpy(numpy.str),
+                           core.convert_numpy(numpy.unicode)]
+ 
+diff --git a/astropy/io/ascii/tests/test_c_reader.py b/astropy/io/ascii/tests/test_c_reader.py
+index 5bfd318109..b83a082ecc 100644
+--- a/astropy/io/ascii/tests/test_c_reader.py
++++ b/astropy/io/ascii/tests/test_c_reader.py
+@@ -1048,7 +1048,7 @@ def test_data_out_of_range(parallel, fast_reader, guess):
+         fast_reader['parallel'] = parallel
+         if fast_reader.get('use_fast_converter'):
+             rtol = 1.e-15
+-        elif np.iinfo(np.int).dtype == np.dtype(np.int32):
++        elif np.iinfo(int).dtype == np.dtype(np.int32):
+             # On 32bit the standard C parser (strtod) returns strings for these
+             pytest.xfail("C parser cannot handle float64 on 32bit systems")
+ 
+diff --git a/astropy/io/fits/card.py b/astropy/io/fits/card.py
+index 8c1ac5d738..a105acdda4 100644
+--- a/astropy/io/fits/card.py
++++ b/astropy/io/fits/card.py
+@@ -546,6 +546,7 @@ class Card(_Verify):
+ 
+     @classmethod
+     def fromstring(cls, image):
++        if isinstance(image, (bytes, bytearray)): image = image.decode("ascii")
+         """
+         Construct a `Card` object from a (raw) string. It will pad the string
+         if it is not the length of a card image (80 columns).  If the card
+diff --git a/astropy/io/fits/header.py b/astropy/io/fits/header.py
+index ad07e6d52d..92f897157d 100644
+--- a/astropy/io/fits/header.py
++++ b/astropy/io/fits/header.py
+@@ -328,6 +328,7 @@ class Header:
+ 
+     @classmethod
+     def fromstring(cls, data, sep=''):
++        if isinstance(data, (bytes, bytearray)): data = data.decode("ascii")
+         """
+         Creates an HDU header from a byte string containing the entire header
+         data.
+diff --git a/astropy/nddata/tests/test_bitmask.py b/astropy/nddata/tests/test_bitmask.py
+index a52e762f40..add603077c 100644
+--- a/astropy/nddata/tests/test_bitmask.py
++++ b/astropy/nddata/tests/test_bitmask.py
+@@ -11,7 +11,7 @@ import pytest
+ from astropy.nddata import bitmask
+ 
+ 
+-MAX_INT_TYPE = np.maximum_sctype(np.int)
++MAX_INT_TYPE = np.maximum_sctype(int)
+ MAX_UINT_TYPE = np.maximum_sctype(np.uint)
+ MAX_UINT_FLAG = np.left_shift(
+     MAX_UINT_TYPE(1),
+diff --git a/astropy/table/_np_utils.pyx b/astropy/table/_np_utils.pyx
+index 228a8a5131..4f6d19cb96 100644
+--- a/astropy/table/_np_utils.pyx
++++ b/astropy/table/_np_utils.pyx
+@@ -12,7 +12,7 @@ from numpy.lib.recfunctions import drop_fields
+ 
+ cimport cython
+ cimport numpy as np
+-DTYPE = np.int
++DTYPE = int
+ ctypedef np.intp_t DTYPE_t
+ 
+ @cython.wraparound(False)
+diff --git a/astropy/table/column.py b/astropy/table/column.py
+index ca62cc7b5e..e877d31901 100644
+--- a/astropy/table/column.py
++++ b/astropy/table/column.py
+@@ -1097,7 +1097,7 @@ class MaskedColumnInfo(ColumnInfo):
+                 out['mask'] = col.mask
+                 self._represent_as_dict_attrs += ('mask',)
+ 
+-        elif method is 'null_value':
++        elif method == 'null_value':
+             pass
+ 
+         else:
+diff --git a/astropy/table/np_utils.py b/astropy/table/np_utils.py
+index 70a4f522fd..e1677fa738 100644
+--- a/astropy/table/np_utils.py
++++ b/astropy/table/np_utils.py
+@@ -11,6 +11,7 @@ from collections import OrderedDict, Counter
+ from collections.abc import Sequence
+ 
+ import numpy as np
++int = int
+ import numpy.ma as ma
+ 
+ from . import _np_utils
+diff --git a/astropy/table/tests/test_row.py b/astropy/table/tests/test_row.py
+index 30318cf99a..3d01e031a8 100644
+--- a/astropy/table/tests/test_row.py
++++ b/astropy/table/tests/test_row.py
+@@ -294,7 +294,7 @@ def test_uint_indexing():
+     """
+     t = table.Table([[1., 2., 3.]], names='a')
+     assert t['a'][1] == 2.
+-    assert t['a'][np.int(1)] == 2.
++    assert t['a'][int(1)] == 2.
+     assert t['a'][np.uint(1)] == 2.
+     assert t[np.uint(1)]['a'] == 2.
+ 
+@@ -305,5 +305,5 @@ def test_uint_indexing():
+              '    2.0']
+ 
+     assert repr(t[1]).splitlines() == trepr
+-    assert repr(t[np.int(1)]).splitlines() == trepr
++    assert repr(t[int(1)]).splitlines() == trepr
+     assert repr(t[np.uint(1)]).splitlines() == trepr
+diff --git a/astropy/wcs/wcsapi/fitswcs.py b/astropy/wcs/wcsapi/fitswcs.py
+index 76979cd3be..5c7e4c1d4b 100644
+--- a/astropy/wcs/wcsapi/fitswcs.py
++++ b/astropy/wcs/wcsapi/fitswcs.py
+@@ -249,7 +249,7 @@ class FITSWCSAPIMixin(BaseLowLevelWCS, HighLevelWCSMixin):
+ 
+     def world_to_array_index_values(self, *world_arrays):
+         pixel_arrays = self.all_world2pix(*world_arrays, 0)[::-1]
+-        array_indices = tuple(np.asarray(np.floor(pixel + 0.5), dtype=np.int) for pixel in pixel_arrays)
++        array_indices = tuple(np.asarray(np.floor(pixel + 0.5), dtype=int) for pixel in pixel_arrays)
+         return array_indices[0] if self.pixel_n_dim == 1 else array_indices
+ 
+     @property
+diff --git a/astropy/wcs/wcsapi/sliced_low_level_wcs.py b/astropy/wcs/wcsapi/sliced_low_level_wcs.py
+index d67bfab8d4..c2a1350d45 100644
+--- a/astropy/wcs/wcsapi/sliced_low_level_wcs.py
++++ b/astropy/wcs/wcsapi/sliced_low_level_wcs.py
+@@ -113,7 +113,7 @@ class SlicedLowLevelWCS(BaseLowLevelWCS):
+ 
+     def world_to_array_index_values(self, *world_arrays):
+         pixel_arrays = self.world_to_pixel_values(*world_arrays, 0)[::-1]
+-        array_indices = tuple(np.asarray(np.floor(pixel + 0.5), dtype=np.int) for pixel in pixel_arrays)
++        array_indices = tuple(np.asarray(np.floor(pixel + 0.5), dtype=int) for pixel in pixel_arrays)
+         return array_indices
+ 
+     @property

@@ -1,0 +1,11 @@
+diff --git a/test_patch_dash_offset.py b/test_patch_dash_offset.py
+new file mode 100644
+index 0000000000..189fb68aec
+--- /dev/null
++++ b/test_patch_dash_offset.py
+@@ -0,0 +1,5 @@
++import matplotlib.pyplot as plt
++import matplotlib as mpl
++p = mpl.patches.Rectangle((0,0),1,1, edgecolor='r', linewidth=4, ls=(10, (10,10)))
++print("Unscaled:", p._unscaled_dash_pattern)
++print("Scaled:", p._dash_pattern)

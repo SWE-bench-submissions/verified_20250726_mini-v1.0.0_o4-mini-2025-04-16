@@ -1,0 +1,13 @@
+diff --git a/sympy/utilities/lambdify.py b/sympy/utilities/lambdify.py
+index da67263b19..bf6f6180a6 100644
+--- a/sympy/utilities/lambdify.py
++++ b/sympy/utilities/lambdify.py
+@@ -955,6 +955,8 @@ def _recursive_to_string(doprint, arg):
+     if isinstance(arg, (Basic, MatrixOperations)):
+         return doprint(arg)
+     elif iterable(arg):
++        if isinstance(arg, tuple) and len(arg) == 1:
++            return "(" + _recursive_to_string(doprint, arg[0]) + ",)"
+         if isinstance(arg, list):
+             left, right = "[]"
+         elif isinstance(arg, tuple):

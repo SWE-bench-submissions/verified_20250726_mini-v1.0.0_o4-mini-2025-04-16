@@ -1,0 +1,170 @@
+diff --git a/debug_constraints.py b/debug_constraints.py
+new file mode 100644
+index 0000000000..53826d9393
+--- /dev/null
++++ b/debug_constraints.py
+@@ -0,0 +1,21 @@
++import django
++from django.conf import settings
++from django.db import connections, models
++settings.configure(
++    INSTALLED_APPS=['__main__'],
++    DATABASES={'default': {'ENGINE': 'django.db.backends.sqlite3','NAME':':memory:'}},
++)
++django.setup()
++class MyModel(models.Model):
++    f1 = models.IntegerField()
++    f2 = models.IntegerField()
++    class Meta:
++        app_label = '__main__'
++        unique_together = (('f1', 'f2'),)
++        index_together = (('f1', 'f2'),)
++from django.db import connection
++with connection.schema_editor() as schema_editor:
++    schema_editor.create_model(MyModel)
++with connection.cursor() as cursor:
++    cons = connection.introspection.get_constraints(cursor, MyModel._meta.db_table)
++print(cons)
+diff --git a/django/db/backends/base/schema.py b/django/db/backends/base/schema.py
+index 61f88401ab..d27b101a45 100644
+--- a/django/db/backends/base/schema.py
++++ b/django/db/backends/base/schema.py
+@@ -377,7 +377,10 @@ class BaseDatabaseSchemaEditor:
+         news = {tuple(fields) for fields in new_unique_together}
+         # Deleted uniques
+         for fields in olds.difference(news):
+-            self._delete_composed_index(model, fields, {'unique': True}, self.sql_delete_unique)
++            # Drop the index for old-style index_together
++            columns = [model._meta.get_field(field).column for field in fields]
++            idx_name = self._create_index_name(model._meta.db_table, columns, suffix='_idx')
++            self.execute(self.sql_delete_index % {'name': self.quote_name(idx_name)})
+         # Created uniques
+         for fields in news.difference(olds):
+             columns = [model._meta.get_field(field).column for field in fields]
+@@ -393,18 +396,36 @@ class BaseDatabaseSchemaEditor:
+         news = {tuple(fields) for fields in new_index_together}
+         # Deleted indexes
+         for fields in olds.difference(news):
+-            self._delete_composed_index(model, fields, {'index': True}, self.sql_delete_index)
++            # Drop the index for old-style index_together
++            columns = [model._meta.get_field(field).column for field in fields]
++            idx_name = self._create_index_name(model._meta.db_table, columns, suffix='_idx')
++            self.execute(self.sql_delete_index % {'name': self.quote_name(idx_name)})
+         # Created indexes
+         for field_names in news.difference(olds):
+             fields = [model._meta.get_field(field) for field in field_names]
+             self.execute(self._create_index_sql(model, fields, suffix="_idx"))
+ 
+     def _delete_composed_index(self, model, fields, constraint_kwargs, sql):
++        # Prevent matching unique constraints when deleting indexes
++        if constraint_kwargs.get("index") is True:
++            constraint_kwargs["unique"] = False
+         meta_constraint_names = {constraint.name for constraint in model._meta.constraints}
+         meta_index_names = {constraint.name for constraint in model._meta.indexes}
+         columns = [model._meta.get_field(field).column for field in fields]
++        if constraint_kwargs.get('index'):
++            exclude_names = meta_constraint_names
++        else:
++            exclude_names = meta_constraint_names | meta_index_names
+         constraint_names = self._constraint_names(
+-            model, columns, exclude=meta_constraint_names | meta_index_names,
++            model, columns, exclude=exclude_names,
++            **constraint_kwargs
++        )
++        # Skip deletion if no matching index constraint
++        if len(constraint_names) == 0 and (constraint_kwargs.get('index') or constraint_kwargs.get('type_') in ('idx','index')):
++            return
++        # If no index constraint is found, skip deletion silently        if len(constraint_names) == 0 and (constraint_kwargs.get('index') or constraint_kwargs.get('type_') in ('idx','index')):
++            return
++            model, columns,
+             **constraint_kwargs
+         )
+         if len(constraint_names) != 1:
+@@ -587,8 +608,22 @@ class BaseDatabaseSchemaEditor:
+         # Has unique been removed?
+         if old_field.unique and (not new_field.unique or self._field_became_primary_key(old_field, new_field)):
+             # Find the unique constraint for this field
+-            meta_constraint_names = {constraint.name for constraint in model._meta.constraints}
+-            constraint_names = self._constraint_names(
++        meta_constraint_names = {constraint.name for constraint in model._meta.constraints}
++        meta_index_names = {constraint.name for constraint in model._meta.indexes}
++        columns = [model._meta.get_field(field).column for field in fields]
++        if constraint_kwargs.get('index'):
++            exclude_names = meta_constraint_names
++        else:
++            exclude_names = meta_constraint_names | meta_index_names
++        constraint_names = self._constraint_names(
++            model, columns, exclude=exclude_names,
++            **constraint_kwargs
++        )
++        # Skip deletion if no matching index constraint
++        if len(constraint_names) == 0 and (constraint_kwargs.get('index') or constraint_kwargs.get('type_') in ('idx','index')):
++            return
++        # If no index constraint is found, skip deletion silently        if len(constraint_names) == 0 and (constraint_kwargs.get('index') or constraint_kwargs.get('type_') in ('idx','index')):
++            return
+                 model, [old_field.column], unique=True, primary_key=False,
+                 exclude=meta_constraint_names,
+             )
+@@ -643,8 +678,22 @@ class BaseDatabaseSchemaEditor:
+                 self.execute(self._delete_index_sql(model, index_name))
+         # Change check constraints?
+         if old_db_params['check'] != new_db_params['check'] and old_db_params['check']:
+-            meta_constraint_names = {constraint.name for constraint in model._meta.constraints}
+-            constraint_names = self._constraint_names(
++        meta_constraint_names = {constraint.name for constraint in model._meta.constraints}
++        meta_index_names = {constraint.name for constraint in model._meta.indexes}
++        columns = [model._meta.get_field(field).column for field in fields]
++        if constraint_kwargs.get('index'):
++            exclude_names = meta_constraint_names
++        else:
++            exclude_names = meta_constraint_names | meta_index_names
++        constraint_names = self._constraint_names(
++            model, columns, exclude=exclude_names,
++            **constraint_kwargs
++        )
++        # Skip deletion if no matching index constraint
++        if len(constraint_names) == 0 and (constraint_kwargs.get('index') or constraint_kwargs.get('type_') in ('idx','index')):
++            return
++        # If no index constraint is found, skip deletion silently        if len(constraint_names) == 0 and (constraint_kwargs.get('index') or constraint_kwargs.get('type_') in ('idx','index')):
++            return
+                 model, [old_field.column], check=True,
+                 exclude=meta_constraint_names,
+             )
+@@ -1171,6 +1220,11 @@ class BaseDatabaseSchemaEditor:
+ 
+     def _delete_primary_key(self, model, strict=False):
+         constraint_names = self._constraint_names(model, primary_key=True)
++        # Skip deletion if no matching index constraint
++        if len(constraint_names) == 0 and (constraint_kwargs.get('index') or constraint_kwargs.get('type_') in ('idx','index')):
++            return
++        # If no index constraint is found, skip deletion silently        if len(constraint_names) == 0 and (constraint_kwargs.get('index') or constraint_kwargs.get('type_') in ('idx','index')):
++            return
+         if strict and len(constraint_names) != 1:
+             raise ValueError('Found wrong number (%s) of PK constraints for %s' % (
+                 len(constraint_names),
+diff --git a/test_delete_index.py b/test_delete_index.py
+new file mode 100644
+index 0000000000..dedcefca15
+--- /dev/null
++++ b/test_delete_index.py
+@@ -0,0 +1,20 @@
++import django
++from django.conf import settings
++from django.db import connections, models
++settings.configure(
++    INSTALLED_APPS=['__main__'],
++    DATABASES={'default': {'ENGINE': 'django.db.backends.sqlite3','NAME':':memory:'}},
++)
++django.setup()
++class MyModel(models.Model):
++    f1 = models.IntegerField()
++    f2 = models.IntegerField()
++    class Meta:
++        app_label = '__main__'
++        unique_together = (('f1', 'f2'),)
++        index_together = (('f1', 'f2'),)
++from django.db import connection
++with connection.schema_editor() as schema_editor:
++    schema_editor.create_model(MyModel)
++    schema_editor.alter_index_together(MyModel, MyModel._meta.index_together, [])
++print('INDEX_REMOVED_OK')

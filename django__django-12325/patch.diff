@@ -1,0 +1,33 @@
+diff --git a/django/db/models/base.py b/django/db/models/base.py
+index 8ea6c05ef9..6fc6093c20 100644
+--- a/django/db/models/base.py
++++ b/django/db/models/base.py
+@@ -204,7 +204,10 @@ class ModelBase(type):
+             for field in base._meta.local_fields:
+                 if isinstance(field, OneToOneField):
+                     related = resolve_relation(new_class, field.remote_field.model)
+-                    parent_links[make_model_tuple(related)] = field
++                    key = make_model_tuple(related)
++                    existing = parent_links.get(key)
++                    if not existing or (field.remote_field.parent_link and not existing.remote_field.parent_link):
++                        parent_links[key] = field
+ 
+         # Track fields inherited from base models.
+         inherited_attributes = set()
+diff --git a/django/db/models/options.py b/django/db/models/options.py
+index a375f6ba1d..f6b24dd0d9 100644
+--- a/django/db/models/options.py
++++ b/django/db/models/options.py
+@@ -240,9 +240,10 @@ class Options:
+ 
+         if self.pk is None:
+             if self.parents:
+-                # Promote the first parent link in lieu of adding yet another
++                # Promote the first parent link, preferring explicit parent_link
++                links = list(self.parents.values())
++                field = next((f for f in links if f.remote_field.parent_link), links[0])
+                 # field.
+-                field = next(iter(self.parents.values()))
+                 # Look for a local field with the same name as the
+                 # first parent link. If a local field has already been
+                 # created, use it instead of promoting the parent

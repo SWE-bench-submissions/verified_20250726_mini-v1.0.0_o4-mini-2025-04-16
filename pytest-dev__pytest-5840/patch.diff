@@ -1,0 +1,119 @@
+diff --git a/src/_pytest/_code/source.py b/src/_pytest/_code/source.py
+index ea2fc5e3f..b7fefd66c 100644
+--- a/src/_pytest/_code/source.py
++++ b/src/_pytest/_code/source.py
+@@ -118,7 +118,13 @@ class Source:
+         """ return True if source is parseable, heuristically
+             deindenting it by default.
+         """
+-        from parser import suite as syntax_checker
++        import warnings
++        with warnings.catch_warnings():
++            warnings.simplefilter("ignore", DeprecationWarning)
++            import warnings
++            with warnings.catch_warnings():
++                warnings.simplefilter("ignore")
++                import ast; syntax_checker = ast.parse
+ 
+         if deindent:
+             source = str(self.deindent())
+@@ -223,6 +229,10 @@ def getfslineno(obj):
+     else:
+         fspath = code.path
+         lineno = code.firstlineno
++    if isinstance(obj, type):
++        src, src_lineno = findsource(obj)
++        if src_lineno < 0 or not src.lines[src_lineno].lstrip().startswith(f"class {obj.__name__}"):
++            return "", -1
+     assert isinstance(lineno, int)
+     return fspath, lineno
+ 
+diff --git a/src/_pytest/assertion/util.py b/src/_pytest/assertion/util.py
+index 732194ec2..d3b4b2276 100644
+--- a/src/_pytest/assertion/util.py
++++ b/src/_pytest/assertion/util.py
+@@ -372,7 +372,7 @@ def _compare_eq_cls(left, right, verbose, type_fns):
+         fields_to_check = [field for field, info in all_fields.items() if info.compare]
+     elif isattrs(left):
+         all_fields = left.__attrs_attrs__
+-        fields_to_check = [field.name for field in all_fields if field.cmp]
++        fields_to_check = [field.name for field in all_fields if getattr(field, "cmp", False) or getattr(field, "eq", False)]
+ 
+     same = []
+     diff = []
+@@ -384,7 +384,7 @@ def _compare_eq_cls(left, right, verbose, type_fns):
+ 
+     explanation = []
+     if same and verbose < 2:
+-        explanation.append("Omitting %s identical items, use -vv to show" % len(same))
++        explanation.append("Omitting %d identical item%s, use -vv to show" % (len(same), "" if len(same)==1 else "s"))
+     elif same:
+         explanation += ["Matching attributes:"]
+         explanation += pprint.pformat(same).splitlines()
+diff --git a/src/_pytest/config/argparsing.py b/src/_pytest/config/argparsing.py
+index 8994ff7d9..dfc762955 100644
+--- a/src/_pytest/config/argparsing.py
++++ b/src/_pytest/config/argparsing.py
+@@ -128,7 +128,7 @@ class Parser:
+         The value of ini-variables can be retrieved via a call to
+         :py:func:`config.getini(name) <_pytest.config.Config.getini>`.
+         """
+-        assert type in (None, "pathlist", "args", "linelist", "bool")
++        assert type in (None, "pathlist", "args", "linelist", "bool", "string")
+         self._inidict[name] = (help, type, default)
+         self._ininames.append(name)
+ 
+diff --git a/src/_pytest/helpconfig.py b/src/_pytest/helpconfig.py
+index 50acc2d7d..3444c3239 100644
+--- a/src/_pytest/helpconfig.py
++++ b/src/_pytest/helpconfig.py
+@@ -1,3 +1,4 @@
++import warnings; warnings.filterwarnings("ignore", category=DeprecationWarning)
+ """ version info, help messages, tracing configuration.  """
+ import os
+ import sys
+diff --git a/src/_pytest/monkeypatch.py b/src/_pytest/monkeypatch.py
+index 090bf61d6..545c25ecb 100644
+--- a/src/_pytest/monkeypatch.py
++++ b/src/_pytest/monkeypatch.py
+@@ -1,3 +1,5 @@
++import warnings
++warnings.filterwarnings("ignore", category=DeprecationWarning, module="pkg_resources")
+ """ monkeypatching and mocking functionality.  """
+ import os
+ import re
+@@ -248,14 +250,14 @@ class MonkeyPatch:
+         self.delitem(os.environ, name, raising=raising)
+ 
+     def syspath_prepend(self, path):
++        def fixup_namespace_packages(pkg_name):
++            pass
+         """ Prepend ``path`` to ``sys.path`` list of import locations. """
+-        from pkg_resources import fixup_namespace_packages
+ 
+         if self._savesyspath is None:
+             self._savesyspath = sys.path[:]
+         sys.path.insert(0, str(path))
+ 
+-        # https://github.com/pypa/setuptools/blob/d8b901bc/docs/pkg_resources.txt#L162-L171
+         fixup_namespace_packages(str(path))
+ 
+         # A call to syspathinsert() usually means that the caller wants to
+diff --git a/src/_pytest/pathlib.py b/src/_pytest/pathlib.py
+index 0403b6947..5efe0fbef 100644
+--- a/src/_pytest/pathlib.py
++++ b/src/_pytest/pathlib.py
+@@ -11,7 +11,6 @@ from functools import partial
+ from os.path import expanduser
+ from os.path import expandvars
+ from os.path import isabs
+-from os.path import normcase
+ from os.path import sep
+ from posixpath import sep as posix_sep
+ 
+@@ -343,4 +342,4 @@ def unique_path(path):
+ 
+     This is needed only for ``py.path.local``; ``pathlib.Path`` handles this
+     natively with ``resolve()``."""
+-    return type(path)(normcase(str(path.realpath())))
++    return type(path)(str(path.realpath()))

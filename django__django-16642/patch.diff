@@ -1,0 +1,36 @@
+diff --git a/django/http/response.py b/django/http/response.py
+index f62dec8ce9..362c16c998 100644
+--- a/django/http/response.py
++++ b/django/http/response.py
+@@ -605,7 +605,14 @@ class FileResponse(StreamingHttpResponse):
+         filename = os.path.basename(self.filename or filename)
+         if self._no_explicit_content_type:
+             if filename:
+-                content_type, encoding = mimetypes.guess_type(filename)
++                # Strip .br and .Z suffixes for correct MIME guessing
++                name = filename
++                lower_name = name.lower()
++                if lower_name.endswith('.br'):
++                    name = name[:-3]
++                elif lower_name.endswith('.z'):
++                    name = name[:-2]
++                content_type, encoding = mimetypes.guess_type(name)
+                 # Encoding isn't set to prevent browsers from automatically
+                 # uncompressing files.
+                 content_type = {
+diff --git a/test.html.Z b/test.html.Z
+new file mode 100644
+index 0000000000..6c70bcfe4d
+--- /dev/null
++++ b/test.html.Z
+@@ -0,0 +1 @@
++<html></html>
+\ No newline at end of file
+diff --git a/test.html.br b/test.html.br
+new file mode 100644
+index 0000000000..6c70bcfe4d
+--- /dev/null
++++ b/test.html.br
+@@ -0,0 +1 @@
++<html></html>
+\ No newline at end of file

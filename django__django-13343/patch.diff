@@ -1,0 +1,45 @@
+diff --git a/django/db/models/fields/files.py b/django/db/models/fields/files.py
+index e10a5bb6d9..5ac0ef9d59 100644
+--- a/django/db/models/fields/files.py
++++ b/django/db/models/fields/files.py
+@@ -227,6 +227,7 @@ class FileField(Field):
+     def __init__(self, verbose_name=None, name=None, upload_to='', storage=None, **kwargs):
+         self._primary_key_set_explicitly = 'primary_key' in kwargs
+ 
++        self._storage_callable = storage if callable(storage) else None
+         self.storage = storage or default_storage
+         if callable(self.storage):
+             self.storage = self.storage()
+@@ -278,7 +279,9 @@ class FileField(Field):
+         if kwargs.get("max_length") == 100:
+             del kwargs["max_length"]
+         kwargs['upload_to'] = self.upload_to
+-        if self.storage is not default_storage:
++        if getattr(self, '_storage_callable', None) is not None:
++            kwargs['storage'] = self._storage_callable
++        elif self.storage is not default_storage:
+             kwargs['storage'] = self.storage
+         return name, path, args, kwargs
+ 
+diff --git a/fix_storage_callable.patch b/fix_storage_callable.patch
+new file mode 100644
+index 0000000000..10283e8e5d
+--- /dev/null
++++ b/fix_storage_callable.patch
+@@ -0,0 +1,16 @@
++*** Begin Patch
++*** Update File: django/db/models/fields/files.py
++@@ def __init__(self, verbose_name=None, name=None, upload_to='', storage=None, **kwargs):
++-        self.storage = storage or default_storage
+++        # Preserve callable storage for deconstruction
+++        self._storage_callable = storage if callable(storage) else None
+++        self.storage = storage or default_storage
++@@ def deconstruct(self):
++-        if self.storage is not default_storage:
++-            kwargs['storage'] = self.storage
+++        # Use original callable storage if provided, else inline storage
+++        if getattr(self, '_storage_callable', None) is not None:
+++            kwargs['storage'] = self._storage_callable
+++        elif self.storage is not default_storage:
+++            kwargs['storage'] = self.storage
++*** End Patch

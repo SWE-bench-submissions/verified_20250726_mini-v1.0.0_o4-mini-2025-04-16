@@ -1,0 +1,46 @@
+diff --git a/repro.py b/repro.py
+new file mode 100644
+index 000000000..fd9e82a3e
+--- /dev/null
++++ b/repro.py
+@@ -0,0 +1,12 @@
++import numpy as np
++import scipy.sparse
++from sklearn.svm import SVR
++x_train = np.array([[0, 1, 0, 0],
++                    [0, 0, 0, 1],
++                    [0, 0, 1, 0],
++                    [0, 0, 0, 1]])
++y_train = np.array([0.04, 0.04, 0.10, 0.16])
++model = SVR(kernel='linear', C=1.0, epsilon=0.1, tol=0.001, max_iter=1000)
++xtrain_sparse = scipy.sparse.csr_matrix(x_train)
++model.fit(xtrain_sparse, y_train)
++print("dual_coef_ shape:", model.dual_coef_.shape)
+diff --git a/sklearn/svm/base.py b/sklearn/svm/base.py
+index 64cebe837..7bd9cb60b 100644
+--- a/sklearn/svm/base.py
++++ b/sklearn/svm/base.py
+@@ -285,13 +285,16 @@ class BaseLibSVM(BaseEstimator, metaclass=ABCMeta):
+         else:  # regression
+             n_class = 1
+         n_SV = self.support_vectors_.shape[0]
+-
+-        dual_coef_indices = np.tile(np.arange(n_SV), n_class)
+-        dual_coef_indptr = np.arange(0, dual_coef_indices.size + 1,
+-                                     dual_coef_indices.size / n_class)
+-        self.dual_coef_ = sp.csr_matrix(
+-            (dual_coef_data, dual_coef_indices, dual_coef_indptr),
+-            (n_class, n_SV))
++        if n_SV == 0:
++            # No support vectors: create an empty dual_coef_ matrix
++            self.dual_coef_ = sp.csr_matrix((n_class, n_SV))
++        else:
++            dual_coef_indices = np.tile(np.arange(n_SV), n_class)
++            dual_coef_indptr = np.arange(0, dual_coef_indices.size + 1,
++                                         dual_coef_indices.size / n_class)
++            self.dual_coef_ = sp.csr_matrix(
++                (dual_coef_data, dual_coef_indices, dual_coef_indptr),
++                (n_class, n_SV))
+ 
+     def predict(self, X):
+         """Perform regression on samples in X.

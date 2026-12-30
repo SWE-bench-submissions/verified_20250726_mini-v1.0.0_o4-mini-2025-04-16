@@ -1,0 +1,29 @@
+diff --git a/src/_pytest/mark/structures.py b/src/_pytest/mark/structures.py
+index 800a25c92..ba6f3bb97 100644
+--- a/src/_pytest/mark/structures.py
++++ b/src/_pytest/mark/structures.py
+@@ -356,7 +356,23 @@ class MarkDecorator:
+ 
+ 
+ def get_unpacked_marks(obj: object) -> Iterable[Mark]:
+-    """Obtain the unpacked marks that are stored on an object."""
++    """Obtain the unpacked marks that are stored on an object.
++
++    For classes, merge pytestmark from all bases in the MRO to collect
++    all markers (deduplication by name/order can be applied later if needed).
++    """
++    if inspect.isclass(obj):
++        mark_list = []
++        # Directly inspect each class dict to avoid single-inheritance override
++        for cls in obj.__mro__:
++            ml = cls.__dict__.get("pytestmark", None)
++            if ml is None:
++                continue
++            if not isinstance(ml, list):
++                ml = [ml]
++            mark_list.extend(ml)
++        return normalize_mark_list(mark_list)
++    # Fallback for non-classes (functions, modules, etc.)
+     mark_list = getattr(obj, "pytestmark", [])
+     if not isinstance(mark_list, list):
+         mark_list = [mark_list]

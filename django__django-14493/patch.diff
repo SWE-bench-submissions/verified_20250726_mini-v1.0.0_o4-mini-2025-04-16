@@ -1,0 +1,25 @@
+diff --git a/django/contrib/staticfiles/storage.py b/django/contrib/staticfiles/storage.py
+index f957a667b2..fe13423749 100644
+--- a/django/contrib/staticfiles/storage.py
++++ b/django/contrib/staticfiles/storage.py
+@@ -260,6 +260,7 @@ class HashedFilesMixin:
+                 processed_adjustable_paths[name] = (name, hashed_name, processed)
+ 
+         paths = {path: paths[path] for path in adjustable_paths}
++        substitutions = False
+ 
+         for i in range(self.max_post_process_passes):
+             substitutions = False
+diff --git a/test_zero.py b/test_zero.py
+new file mode 100644
+index 0000000000..224422f2e6
+--- /dev/null
++++ b/test_zero.py
+@@ -0,0 +1,7 @@
++from django.conf import settings
++settings.configure(DEBUG=True, STATIC_ROOT=".", STATIC_URL="/static/")
++from django.contrib.staticfiles.storage import ManifestStaticFilesStorage
++class MyStorage(ManifestStaticFilesStorage):
++    max_post_process_passes = 0
++list(MyStorage().post_process({}, dry_run=True))
++print("OK")

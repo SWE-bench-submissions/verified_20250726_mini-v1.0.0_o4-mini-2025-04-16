@@ -1,0 +1,49 @@
+diff --git a/lib/matplotlib/text.py b/lib/matplotlib/text.py
+index 4591316cf9..c99bef97d0 100644
+--- a/lib/matplotlib/text.py
++++ b/lib/matplotlib/text.py
+@@ -151,6 +151,8 @@ class Text(Artist):
+             rotation_mode=rotation_mode,
+         )
+         self.update(kwargs)
++        self._antialiased = mpl.rcParams.get('text.antialiased', True)
++        # initialize antialiasing state per Text instance
+ 
+     def _reset_visual_defaults(
+         self,
+@@ -737,6 +739,7 @@ class Text(Artist):
+             gc.set_foreground(self.get_color())
+             gc.set_alpha(self.get_alpha())
+             gc.set_url(self._url)
++            gc.set_antialiased(self._antialiased)
+             self._set_gc_clip(gc)
+ 
+             angle = self.get_rotation()
+@@ -770,10 +773,24 @@ class Text(Artist):
+         renderer.close_group('text')
+         self.stale = False
+ 
+-    def get_color(self):
+-        """Return the color of the text."""
+-        return self._color
++    def get_color(self):    
++    
++        """Return the color of the text."""    
++    
++        return self._color    
++    def set_antialiased(self, b):
++        """
++        Set whether to use antialiased rendering for this Text instance.
++        """
++        if self._antialiased != b:
++            self.stale = True
++        self._antialiased = b
+ 
++    def get_antialiased(self):
++        """
++        Return the antialiasing state for this Text instance.
++        """
++        return self._antialiased
+     def get_fontproperties(self):
+         """Return the `.font_manager.FontProperties`."""
+         return self._fontproperties

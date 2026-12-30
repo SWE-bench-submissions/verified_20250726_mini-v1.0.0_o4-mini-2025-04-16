@@ -1,0 +1,95 @@
+diff --git a/astropy/timeseries/core.py b/astropy/timeseries/core.py
+index c279f35f87..40a5bc789d 100644
+--- a/astropy/timeseries/core.py
++++ b/astropy/timeseries/core.py
+@@ -74,6 +74,11 @@ class BaseTimeSeries(QTable):
+                                  "as the first column{} but time series has no columns"
+                                  .format(self.__class__.__name__, required_columns[0], plural))
+ 
++            # If fewer columns than required, report missing ones explicitly
++            if len(self.colnames) < len(required_columns):
++                missing = [col for col in required_columns if col not in self.colnames]
++                miss_pl = 's' if len(missing) > 1 else ''
++                raise ValueError(f"{self.__class__.__name__} object is invalid - missing required column{miss_pl}: {', '.join(missing)}")
+             elif self.colnames[:len(required_columns)] != required_columns:
+ 
+                 raise ValueError("{} object is invalid - expected '{}' "
+diff --git a/astropy/timeseries/periodograms/bls/core.py b/astropy/timeseries/periodograms/bls/core.py
+index b24a341e78..61741d2f0b 100644
+--- a/astropy/timeseries/periodograms/bls/core.py
++++ b/astropy/timeseries/periodograms/bls/core.py
+@@ -171,8 +171,16 @@ class BoxLeastSquares(BasePeriodogram):
+         """
+ 
+         duration = self._validate_duration(duration)
++        duration_vals = strip_units(duration)
++        duration_vals = strip_units(duration)
++        duration_vals = strip_units(duration)
+         baseline = strip_units(self._trel.max() - self._trel.min())
+-        min_duration = strip_units(np.min(duration))
++        duration_vals = strip_units(duration)
++        duration_vals = strip_units(duration)
++        duration_vals = strip_units(duration)
++        duration_vals = strip_units(duration)
++        duration_vals = strip_units(duration)
++        min_duration = np.min(duration_vals)
+ 
+         # Estimate the required frequency spacing
+         # Because of the sparsity of a transit, this must be much finer than
+@@ -185,7 +193,7 @@ class BoxLeastSquares(BasePeriodogram):
+         # maximum duration because we won't be sensitive to any periods
+         # shorter than that.
+         if minimum_period is None:
+-            minimum_period = 2.0 * strip_units(np.max(duration))
++            minimum_period = 2.0 * np.max(duration_vals)
+         else:
+             minimum_period = validate_unit_consistency(self._trel, minimum_period)
+             minimum_period = strip_units(minimum_period)
+@@ -688,12 +696,18 @@ class BoxLeastSquares(BasePeriodogram):
+ 
+         """
+         duration = self._validate_duration(duration)
++        duration_vals = strip_units(duration)
++        duration_vals = strip_units(duration)
++        duration_vals = strip_units(duration)
+         period = np.atleast_1d(np.abs(period))
++        period_vals = strip_units(period)
++        period_vals = strip_units(period)
++        period_vals = strip_units(period)
+         if period.ndim != 1 or period.size == 0:
+             raise ValueError("period must be 1-dimensional")
+         period = validate_unit_consistency(self._trel, period)
+ 
+-        if not np.min(period) > np.max(duration):
++        if not np.min(period_vals) > np.max(duration_vals):
+             raise ValueError("The maximum transit duration must be shorter "
+                              "than the minimum period")
+ 
+diff --git a/pyproject.toml b/pyproject.toml
+index 32ebe645ce..6ebe80c7a6 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["setuptools",
++requires = ["setuptools==68.0.0",
+             "setuptools_scm>=6.2",
+             "wheel",
+             "cython==0.29.22",
+diff --git a/repro.py b/repro.py
+new file mode 100644
+index 0000000000..247e4afdff
+--- /dev/null
++++ b/repro.py
+@@ -0,0 +1,11 @@
++import numpy as np
++from astropy.time import Time
++from astropy.timeseries import TimeSeries
++
++time = Time(np.arange(100000, 100003), format='jd')
++ts = TimeSeries(time=time, data={"flux": [99.9, 99.8, 99.7]})
++ts._required_columns = ["time", "flux"]
++try:
++    ts.remove_column("flux")
++except Exception as e:
++    print(e)

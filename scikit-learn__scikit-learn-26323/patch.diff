@@ -1,0 +1,57 @@
+diff --git a/fix_remainder.patch b/fix_remainder.patch
+new file mode 100644
+index 000000000..d686ee841
+--- /dev/null
++++ b/fix_remainder.patch
+@@ -0,0 +1,13 @@
++*** Begin Patch
++*** Update File: sklearn/compose/_column_transformer.py
++@@ def set_output(self, *, transform=None):
++-        for trans in transformers:
++-            _safe_set_output(trans, transform=transform)
+++        for trans in transformers:
+++            _safe_set_output(trans, transform=transform)
+++
+++        # Handle remainder estimator if it is an estimator
+++        rem = getattr(self, "remainder_", self.remainder)
+++        if rem not in ("passthrough", "drop") and rem is not None:
+++            _safe_set_output(rem, transform=transform)
++*** End Patch
+diff --git a/remainder.patch b/remainder.patch
+new file mode 100644
+index 000000000..5c2c989e9
+--- /dev/null
++++ b/remainder.patch
+@@ -0,0 +1,17 @@
++*** Begin Patch
++*** Update File: sklearn/compose/_column_transformer.py
++@@ def set_output(self, *, transform=None):
++-        for trans in transformers:
++-            _safe_set_output(trans, transform=transform)
++-
++-        return self
+++        for trans in transformers:
+++            _safe_set_output(trans, transform=transform)
+++
+++        # Handle remainder estimator if it's an estimator
+++        rem = getattr(self, "remainder_", self.remainder)
+++        if rem not in ("passthrough", "drop") and rem is not None:
+++            _safe_set_output(rem, transform=transform)
+++
+++        return self
++*** End Patch
+diff --git a/sklearn/compose/_column_transformer.py b/sklearn/compose/_column_transformer.py
+index 4eddd12b1..56927f169 100644
+--- a/sklearn/compose/_column_transformer.py
++++ b/sklearn/compose/_column_transformer.py
+@@ -303,6 +303,10 @@ class ColumnTransformer(TransformerMixin, _BaseComposition):
+         for trans in transformers:
+             _safe_set_output(trans, transform=transform)
+ 
++        # Handle remainder estimator if it is an estimator
++        rem = getattr(self, "remainder_", self.remainder)
++        if rem not in ("passthrough", "drop") and rem is not None:
++            _safe_set_output(rem, transform=transform)
+         return self
+ 
+     def get_params(self, deep=True):

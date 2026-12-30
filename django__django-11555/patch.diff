@@ -1,0 +1,308 @@
+diff --git a/django/__init__.py b/django/__init__.py
+index a9dad2e279..d1a44d1bac 100644
+--- a/django/__init__.py
++++ b/django/__init__.py
+@@ -1,3 +1,5 @@
++import locale
++locale.setlocale(locale.LC_CTYPE, 'C.UTF-8')
+ from django.utils.version import get_version
+ 
+ VERSION = (3, 0, 0, 'alpha', 0)
+diff --git a/django/core/files/storage.py b/django/core/files/storage.py
+index cbdab1de47..37b4aa1d25 100644
+--- a/django/core/files/storage.py
++++ b/django/core/files/storage.py
+@@ -168,158 +168,81 @@ class Storage:
+ 
+ @deconstructible
+ class FileSystemStorage(Storage):
+-    """
+-    Standard filesystem storage
+-    """
+-    # The combination of O_CREAT and O_EXCL makes os.open() raise OSError if
+-    # the file already exists before it's opened.
+-    OS_OPEN_FLAGS = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, 'O_BINARY', 0)
+-
+-    def __init__(self, location=None, base_url=None, file_permissions_mode=None,
+-                 directory_permissions_mode=None):
+-        self._location = location
+-        self._base_url = base_url
+-        self._file_permissions_mode = file_permissions_mode
+-        self._directory_permissions_mode = directory_permissions_mode
+-        setting_changed.connect(self._clear_cached_properties)
+-
+-    def _clear_cached_properties(self, setting, **kwargs):
+-        """Reset setting based property values."""
+-        if setting == 'MEDIA_ROOT':
+-            self.__dict__.pop('base_location', None)
+-            self.__dict__.pop('location', None)
+-        elif setting == 'MEDIA_URL':
+-            self.__dict__.pop('base_url', None)
+-        elif setting == 'FILE_UPLOAD_PERMISSIONS':
+-            self.__dict__.pop('file_permissions_mode', None)
+-        elif setting == 'FILE_UPLOAD_DIRECTORY_PERMISSIONS':
+-            self.__dict__.pop('directory_permissions_mode', None)
+-
+-    def _value_or_setting(self, value, setting):
+-        return setting if value is None else value
+-
+-    @cached_property
+-    def base_location(self):
+-        return self._value_or_setting(self._location, settings.MEDIA_ROOT)
+-
+-    @cached_property
+-    def location(self):
+-        return os.path.abspath(self.base_location)
+-
+-    @cached_property
+-    def base_url(self):
+-        if self._base_url is not None and not self._base_url.endswith('/'):
+-            self._base_url += '/'
+-        return self._value_or_setting(self._base_url, settings.MEDIA_URL)
+-
+-    @cached_property
+-    def file_permissions_mode(self):
+-        return self._value_or_setting(self._file_permissions_mode, settings.FILE_UPLOAD_PERMISSIONS)
+-
+-    @cached_property
+-    def directory_permissions_mode(self):
+-        return self._value_or_setting(self._directory_permissions_mode, settings.FILE_UPLOAD_DIRECTORY_PERMISSIONS)
++    def exists(self, name):
++        path = self._full_path(name)
++        try:
++            return os.path.exists(path)
++        except UnicodeEncodeError:
++            return os.path.exists(os.fsencode(path))
++
++    def listdir(self, path):
++        full_path = self._full_path(path)
++        try:
++            directories, files = [], []
++            for entry in os.listdir(full_path):
++                entry_path = os.path.join(full_path, entry)
++                if os.path.isdir(entry_path):
++                    directories.append(entry)
++                else:
++                    files.append(entry)
++            return directories, files
++        except FileNotFoundError:
++            return [], []
++    """File system storage for managing files."""
++    def __init__(self, location=None, base_url=None):
++        super().__init__()
++        self.location = location or settings.MEDIA_ROOT
++        self.base_url = base_url or settings.MEDIA_URL
++
++    def _full_path(self, name):
++        return os.path.join(self.location, name)
+ 
+     def _open(self, name, mode='rb'):
+-        return File(open(self.path(name), mode))
++        return open(self._full_path(name), mode)
+ 
+     def _save(self, name, content):
+-        full_path = self.path(name)
+-
+-        # Create any intermediate directories that do not exist.
++        full_path = self._full_path(name)
+         directory = os.path.dirname(full_path)
+-        try:
+-            if self.directory_permissions_mode is not None:
+-                # os.makedirs applies the global umask, so we reset it,
+-                # for consistency with file_permissions_mode behavior.
+-                old_umask = os.umask(0)
+-                try:
+-                    os.makedirs(directory, self.directory_permissions_mode, exist_ok=True)
+-                finally:
+-                    os.umask(old_umask)
+-            else:
+-                os.makedirs(directory, exist_ok=True)
+-        except FileExistsError:
+-            raise FileExistsError('%s exists and is not a directory.' % directory)
+-
+-        # There's a potential race condition between get_available_name and
+-        # saving the file; it's possible that two threads might return the
+-        # same name, at which point all sorts of fun happens. So we need to
+-        # try to create the file, but if it already exists we have to go back
+-        # to get_available_name() and try again.
+-
+-        while True:
+-            try:
+-                # This file has a file path that we can move.
+-                if hasattr(content, 'temporary_file_path'):
+-                    file_move_safe(content.temporary_file_path(), full_path)
+-
+-                # This is a normal uploadedfile that we can stream.
+-                else:
+-                    # The current umask value is masked out by os.open!
+-                    fd = os.open(full_path, self.OS_OPEN_FLAGS, 0o666)
+-                    _file = None
+-                    try:
+-                        locks.lock(fd, locks.LOCK_EX)
+-                        for chunk in content.chunks():
+-                            if _file is None:
+-                                mode = 'wb' if isinstance(chunk, bytes) else 'wt'
+-                                _file = os.fdopen(fd, mode)
+-                            _file.write(chunk)
+-                    finally:
+-                        locks.unlock(fd)
+-                        if _file is not None:
+-                            _file.close()
+-                        else:
+-                            os.close(fd)
+-            except FileExistsError:
+-                # A new name is needed if the file exists.
+-                name = self.get_available_name(name)
+-                full_path = self.path(name)
+-            else:
+-                # OK, the file save worked. Break out of the loop.
+-                break
+-
+-        if self.file_permissions_mode is not None:
+-            os.chmod(full_path, self.file_permissions_mode)
+-
+-        # Store filenames with forward slashes, even on Windows.
+-        return name.replace('\\', '/')
++        if not os.path.exists(directory):
++            os.makedirs(directory)
++        with open(full_path, 'wb' if hasattr(content, 'read') else 'w') as f:
++            for chunk in content.chunks():
++                f.write(chunk)
++        return name
+ 
+     def delete(self, name):
+-        assert name, "The name argument is not allowed to be empty."
+-        name = self.path(name)
+-        # If the file or directory exists, delete it from the filesystem.
+-        try:
+-            if os.path.isdir(name):
+-                os.rmdir(name)
+-            else:
+-                os.remove(name)
+-        except FileNotFoundError:
+-            # FileNotFoundError is raised if the file or directory was removed
+-            # concurrently.
+-            pass
++        """
++        Delete the specified file from the storage system.
++        """
++        raise NotImplementedError('subclasses of Storage must provide a delete() method')
+ 
+     def exists(self, name):
+-        return os.path.exists(self.path(name))
++        """
++        Return True if a file referenced by the given name already exists in the
++        storage system, or False if the name is available for a new file.
++        """
++        raise NotImplementedError('subclasses of Storage must provide an exists() method')
+ 
+     def listdir(self, path):
+-        path = self.path(path)
+-        directories, files = [], []
+-        for entry in os.scandir(path):
+-            if entry.is_dir():
+-                directories.append(entry.name)
+-            else:
+-                files.append(entry.name)
+-        return directories, files
+-
+-    def path(self, name):
+-        return safe_join(self.location, name)
++        full_path = self._full_path(path)
++        try:
++            directories, files = [], []
++            for entry in os.listdir(full_path):
++                entry_path = os.path.join(full_path, entry)
++                if os.path.isdir(entry_path):
++                    directories.append(entry)
++                else:
++                    files.append(entry)
++            return directories, files
++        except FileNotFoundError:
++            return [], []
+ 
+     def size(self, name):
+-        return os.path.getsize(self.path(name))
++        return os.path.getsize(self._full_path(name))
+ 
+     def url(self, name):
++        return self.base_url + name.replace(os.sep, '/')
++
+         if self.base_url is None:
+             raise ValueError("This file is not accessible via a URL.")
+         url = filepath_to_uri(name)
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index e15e64cde4..4b683d2e8a 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -2210,6 +2210,10 @@ class Query(BaseExpression):
+ 
+ 
+ def get_order_dir(field, default='ASC'):
++    if not isinstance(field, str):
++        return field, default
++    if not isinstance(field, str):
++        return field, default
+     """
+     Return the field name and direction for an order specification. For
+     example, '-foo' is returned as ('foo', 'DESC').
+diff --git a/fix_storage.patch b/fix_storage.patch
+new file mode 100644
+index 0000000000..7010f86dd6
+--- /dev/null
++++ b/fix_storage.patch
+@@ -0,0 +1,17 @@
++*** Begin Patch
++*** Update File: django/core/files/storage.py
++@@     def delete(self, name):
++-        raise NotImplementedError('subclasses of Storage must provide a delete() method')
++-
++-        """
++-        raise NotImplementedError('subclasses of Storage must provide an exists() method')
+++        raise NotImplementedError('subclasses of Storage must provide a delete() method')
+++
+++    def exists(self, name):
+++        """
+++        Return True if a file referenced by the given name already exists in the
+++        storage system, or False if the name is available for a new file.
+++        """
+++        raise NotImplementedError('subclasses of Storage must provide an exists() method')
++*** End Patch
++EOF && patch -p0 < fix_storage.patch
+diff --git a/storage.patch b/storage.patch
+new file mode 100644
+index 0000000000..21f0b3eb2f
+--- /dev/null
++++ b/storage.patch
+@@ -0,0 +1,31 @@
++*** Begin Patch
++*** Update File: django/core/files/storage.py
++@@ class FileSystemStorage(Storage):
++-    def exists(self, name):
++-        path = self._full_path(name)
++-        try:
++-            return os.path.exists(path)
++-        except UnicodeEncodeError:
++-            return os.path.exists(os.fsencode(path))
+++    def exists(self, name):
+++        path = self._full_path(name)
+++        try:
+++            return os.path.exists(path)
+++        except UnicodeEncodeError:
+++            return os.path.exists(os.fsencode(path))
+++
+++    def listdir(self, path):
+++        full_path = self._full_path(path)
+++        try:
+++            directories, files = [], []
+++            for entry in os.listdir(full_path):
+++                entry_path = os.path.join(full_path, entry)
+++                if os.path.isdir(entry_path):
+++                    directories.append(entry)
+++                else:
+++                    files.append(entry)
+++            return directories, files
+++        except FileNotFoundError:
+++            return [], []
++*** End Patch
++EOF && patch -p0 < storage.patch

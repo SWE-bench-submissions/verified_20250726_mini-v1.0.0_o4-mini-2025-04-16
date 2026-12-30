@@ -1,0 +1,394 @@
+diff --git a/modify.sed b/modify.sed
+new file mode 100644
+index 0000000000..d61cae53a9
+--- /dev/null
++++ b/modify.sed
+@@ -0,0 +1,18 @@
++/return BlockMatrix(self\.blocks\*other\.blocks)/{
++c\
++            # block multiplication preserving zero blocks\
++            from sympy.matrices.immutable import ImmutableDenseMatrix\
++            blocks = self.blocks * other.blocks\
++            new_blocks = []\
++            for i in range(self.blockshape[0]):\
++                for j in range(self.blockshape[1]):\
++                    entry = blocks[i, j]\
++                    if not getattr(entry, 'is_Matrix', False) and entry == 0:\
++                        rows = self.blocks[i, 0].rows\
++                        cols = other.blocks[0, j].cols\
++                        entry = ZeroMatrix(rows, cols)\
++                    new_blocks.append(entry)\
++            mat = ImmutableDenseMatrix(self.blockshape[0], self.blockshape[1], new_blocks)\
++            return BlockMatrix(mat)\
++}
++EOF && sed -i -f modify.sed sympy/matrices/expressions/blockmatrix.py && rm modify.sed
+diff --git a/patch.diff b/patch.diff
+new file mode 100644
+index 0000000000..634cfb5c4b
+--- /dev/null
++++ b/patch.diff
+@@ -0,0 +1,24 @@
++--- a/sympy/matrices/expressions/blockmatrix.py
+++++ b/sympy/matrices/expressions/blockmatrix.py
++@@ -164,7 +164,21 @@
++-        if (isinstance(other, BlockMatrix) and
++-                self.colblocksizes == other.rowblocksizes):
++-            return BlockMatrix(self.blocks*other.blocks)
+++        if (isinstance(other, BlockMatrix) and
+++                self.colblocksizes == other.rowblocksizes):
+++            # block multiplication preserving zero blocks
+++            from sympy.matrices.immutable import ImmutableDenseMatrix
+++            blocks = self.blocks * other.blocks
+++            new_blocks = []
+++            for i in range(self.blockshape[0]):
+++                for j in range(self.blockshape[1]):
+++                    entry = blocks[i, j]
+++                    if not getattr(entry, 'is_Matrix', False) and entry == 0:
+++                        rows = self.blocks[i, 0].rows
+++                        cols = other.blocks[0, j].cols
+++                        entry = ZeroMatrix(rows, cols)
+++                    new_blocks.append(entry)
+++            mat = ImmutableDenseMatrix(self.blockshape[0], self.blockshape[1], new_blocks)
+++            return BlockMatrix(mat)
++         return self * other
++*** End Patch
+diff --git a/repl.sed b/repl.sed
+new file mode 100644
+index 0000000000..a1f2d8c0d3
+--- /dev/null
++++ b/repl.sed
+@@ -0,0 +1,22 @@
++/if (isinstance(other, BlockMatrix) and/{
++N
++N
++s@if (isinstance(other, BlockMatrix) and
++                self.colblocksizes == other.rowblocksizes):
++            return BlockMatrix(self.blocks*other.blocks)@if (isinstance(other, BlockMatrix) and
++                self.colblocksizes == other.rowblocksizes):
++            # block multiplication preserving zero blocks
++            from sympy.matrices.immutable import ImmutableDenseMatrix
++            blocks = self.blocks * other.blocks
++            new_blocks = []
++            for i in range(self.blockshape[0]):
++                for j in range(self.blockshape[1]):
++                    entry = blocks[i, j]
++                    if not getattr(entry, 'is_Matrix', False) and entry == 0:
++                        rows = self.blocks[i, 0].rows
++                        cols = other.blocks[0, j].cols
++                        entry = ZeroMatrix(rows, cols)
++                    new_blocks.append(entry)
++            mat = ImmutableDenseMatrix(self.blockshape[0], self.blockshape[1], new_blocks)
++            return BlockMatrix(mat)@
++}
+diff --git a/scratch b/scratch
+new file mode 100644
+index 0000000000..ff063ad97d
+--- /dev/null
++++ b/scratch
+@@ -0,0 +1,6 @@
++from sympy.strategies import exhaust, flatten, do_one, switch, switch_lift
++def block_collapse(expr):
++    """Evaluates a block matrix expression"""
++    from sympy.strategies.core import switch_rl, chain_rl, do_one, conditioned_rl, switch_lift
++    return None
++EOF && mv scratch sympy/matrices/expressions/blockmatrix.py
+diff --git a/sympy/matrices/expressions/blockmatrix.py b/sympy/matrices/expressions/blockmatrix.py
+index 95302a05ca..88e8681d9d 100644
+--- a/sympy/matrices/expressions/blockmatrix.py
++++ b/sympy/matrices/expressions/blockmatrix.py
+@@ -164,8 +164,20 @@ def structurally_equal(self, other):
+     def _blockmul(self, other):
+         if (isinstance(other, BlockMatrix) and
+                 self.colblocksizes == other.rowblocksizes):
+-            return BlockMatrix(self.blocks*other.blocks)
+-
++            # block multiplication preserving zero blocks
++            from sympy.matrices.immutable import ImmutableDenseMatrix
++            blocks = self.blocks * other.blocks
++            new_blocks = []
++            for i in range(self.blockshape[0]):
++                for j in range(self.blockshape[1]):
++                    entry = blocks[i, j]
++                    if not getattr(entry, 'is_Matrix', False) and entry == 0:
++                        rows = self.blocks[i, 0].rows
++                        cols = other.blocks[0, j].cols
++                        entry = ZeroMatrix(rows, cols)
++                    new_blocks.append(entry)
++            mat = ImmutableDenseMatrix(self.blockshape[0], self.blockshape[1], new_blocks)
++            return BlockMatrix(mat)
+         return self * other
+ 
+     def _blockadd(self, other):
+@@ -329,244 +341,20 @@ def _eval_transpose(self):
+         return BlockDiagMatrix(*[mat.transpose() for mat in self.args])
+ 
+     def _blockmul(self, other):
+-        if (isinstance(other, BlockDiagMatrix) and
++        if (isinstance(other, BlockMatrix) and
+                 self.colblocksizes == other.rowblocksizes):
+-            return BlockDiagMatrix(*[a*b for a, b in zip(self.args, other.args)])
+-        else:
+-            return BlockMatrix._blockmul(self, other)
+-
+-    def _blockadd(self, other):
+-        if (isinstance(other, BlockDiagMatrix) and
+-                self.blockshape == other.blockshape and
+-                self.rowblocksizes == other.rowblocksizes and
+-                self.colblocksizes == other.colblocksizes):
+-            return BlockDiagMatrix(*[a + b for a, b in zip(self.args, other.args)])
+-        else:
+-            return BlockMatrix._blockadd(self, other)
+-
+-
+-def block_collapse(expr):
+-    """Evaluates a block matrix expression
+-
+-    >>> from sympy import MatrixSymbol, BlockMatrix, symbols, \
+-                          Identity, Matrix, ZeroMatrix, block_collapse
+-    >>> n,m,l = symbols('n m l')
+-    >>> X = MatrixSymbol('X', n, n)
+-    >>> Y = MatrixSymbol('Y', m ,m)
+-    >>> Z = MatrixSymbol('Z', n, m)
+-    >>> B = BlockMatrix([[X, Z], [ZeroMatrix(m, n), Y]])
+-    >>> print(B)
+-    Matrix([
+-    [X, Z],
+-    [0, Y]])
+-
+-    >>> C = BlockMatrix([[Identity(n), Z]])
+-    >>> print(C)
+-    Matrix([[I, Z]])
+-
+-    >>> print(block_collapse(C*B))
+-    Matrix([[X, Z + Z*Y]])
+-    """
+-    from sympy.strategies.util import expr_fns
+-
+-    hasbm = lambda expr: isinstance(expr, MatrixExpr) and expr.has(BlockMatrix)
+-
+-    conditioned_rl = condition(
+-        hasbm,
+-        typed(
+-            {MatAdd: do_one(bc_matadd, bc_block_plus_ident),
+-             MatMul: do_one(bc_matmul, bc_dist),
+-             MatPow: bc_matmul,
+-             Transpose: bc_transpose,
+-             Inverse: bc_inverse,
+-             BlockMatrix: do_one(bc_unpack, deblock)}
+-        )
+-    )
+-
+-    rule = exhaust(
+-        bottom_up(
+-            exhaust(conditioned_rl),
+-            fns=expr_fns
+-        )
+-    )
+-
+-    result = rule(expr)
+-    doit = getattr(result, 'doit', None)
+-    if doit is not None:
+-        return doit()
+-    else:
+-        return result
+-
+-def bc_unpack(expr):
+-    if expr.blockshape == (1, 1):
+-        return expr.blocks[0, 0]
+-    return expr
+-
+-def bc_matadd(expr):
+-    args = sift(expr.args, lambda M: isinstance(M, BlockMatrix))
+-    blocks = args[True]
+-    if not blocks:
+-        return expr
+-
+-    nonblocks = args[False]
+-    block = blocks[0]
+-    for b in blocks[1:]:
+-        block = block._blockadd(b)
+-    if nonblocks:
+-        return MatAdd(*nonblocks) + block
+-    else:
+-        return block
+-
+-def bc_block_plus_ident(expr):
+-    idents = [arg for arg in expr.args if arg.is_Identity]
+-    if not idents:
+-        return expr
+-
+-    blocks = [arg for arg in expr.args if isinstance(arg, BlockMatrix)]
+-    if (blocks and all(b.structurally_equal(blocks[0]) for b in blocks)
+-               and blocks[0].is_structurally_symmetric):
+-        block_id = BlockDiagMatrix(*[Identity(k)
+-                                        for k in blocks[0].rowblocksizes])
+-        return MatAdd(block_id * len(idents), *blocks).doit()
+-
+-    return expr
+-
+-def bc_dist(expr):
+-    """ Turn  a*[X, Y] into [a*X, a*Y] """
+-    factor, mat = expr.as_coeff_mmul()
+-    if factor == 1:
+-        return expr
+-
+-    unpacked = unpack(mat)
+-
+-    if isinstance(unpacked, BlockDiagMatrix):
+-        B = unpacked.diag
+-        new_B = [factor * mat for mat in B]
+-        return BlockDiagMatrix(*new_B)
+-    elif isinstance(unpacked, BlockMatrix):
+-        B = unpacked.blocks
+-        new_B = [
+-            [factor * B[i, j] for j in range(B.cols)] for i in range(B.rows)]
+-        return BlockMatrix(new_B)
+-    return unpacked
+-
+-
+-def bc_matmul(expr):
+-    if isinstance(expr, MatPow):
+-        if expr.args[1].is_Integer:
+-            factor, matrices = (1, [expr.args[0]]*expr.args[1])
+-        else:
+-            return expr
+-    else:
+-        factor, matrices = expr.as_coeff_matrices()
+-
+-    i = 0
+-    while (i+1 < len(matrices)):
+-        A, B = matrices[i:i+2]
+-        if isinstance(A, BlockMatrix) and isinstance(B, BlockMatrix):
+-            matrices[i] = A._blockmul(B)
+-            matrices.pop(i+1)
+-        elif isinstance(A, BlockMatrix):
+-            matrices[i] = A._blockmul(BlockMatrix([[B]]))
+-            matrices.pop(i+1)
+-        elif isinstance(B, BlockMatrix):
+-            matrices[i] = BlockMatrix([[A]])._blockmul(B)
+-            matrices.pop(i+1)
+-        else:
+-            i+=1
+-    return MatMul(factor, *matrices).doit()
+-
+-def bc_transpose(expr):
+-    collapse = block_collapse(expr.arg)
+-    return collapse._eval_transpose()
+-
+-
+-def bc_inverse(expr):
+-    if isinstance(expr.arg, BlockDiagMatrix):
+-        return expr._eval_inverse()
+-
+-    expr2 = blockinverse_1x1(expr)
+-    if expr != expr2:
+-        return expr2
+-    return blockinverse_2x2(Inverse(reblock_2x2(expr.arg)))
+-
+-def blockinverse_1x1(expr):
+-    if isinstance(expr.arg, BlockMatrix) and expr.arg.blockshape == (1, 1):
+-        mat = Matrix([[expr.arg.blocks[0].inverse()]])
+-        return BlockMatrix(mat)
+-    return expr
+-
+-def blockinverse_2x2(expr):
+-    if isinstance(expr.arg, BlockMatrix) and expr.arg.blockshape == (2, 2):
+-        # Cite: The Matrix Cookbook Section 9.1.3
+-        [[A, B],
+-         [C, D]] = expr.arg.blocks.tolist()
+-
+-        return BlockMatrix([[ (A - B*D.I*C).I,  (-A).I*B*(D - C*A.I*B).I],
+-                            [-(D - C*A.I*B).I*C*A.I,     (D - C*A.I*B).I]])
+-    else:
+-        return expr
+-
+-def deblock(B):
+-    """ Flatten a BlockMatrix of BlockMatrices """
+-    if not isinstance(B, BlockMatrix) or not B.blocks.has(BlockMatrix):
+-        return B
+-    wrap = lambda x: x if isinstance(x, BlockMatrix) else BlockMatrix([[x]])
+-    bb = B.blocks.applyfunc(wrap)  # everything is a block
+-
+-    from sympy import Matrix
+-    try:
+-        MM = Matrix(0, sum(bb[0, i].blocks.shape[1] for i in range(bb.shape[1])), [])
+-        for row in range(0, bb.shape[0]):
+-            M = Matrix(bb[row, 0].blocks)
+-            for col in range(1, bb.shape[1]):
+-                M = M.row_join(bb[row, col].blocks)
+-            MM = MM.col_join(M)
+-
+-        return BlockMatrix(MM)
+-    except ShapeError:
+-        return B
+-
+-
+-
+-def reblock_2x2(B):
+-    """ Reblock a BlockMatrix so that it has 2x2 blocks of block matrices """
+-    if not isinstance(B, BlockMatrix) or not all(d > 2 for d in B.blocks.shape):
+-        return B
+-
+-    BM = BlockMatrix  # for brevity's sake
+-    return BM([[   B.blocks[0,  0],  BM(B.blocks[0,  1:])],
+-               [BM(B.blocks[1:, 0]), BM(B.blocks[1:, 1:])]])
+-
+-
+-def bounds(sizes):
+-    """ Convert sequence of numbers into pairs of low-high pairs
+-
+-    >>> from sympy.matrices.expressions.blockmatrix import bounds
+-    >>> bounds((1, 10, 50))
+-    [(0, 1), (1, 11), (11, 61)]
+-    """
+-    low = 0
+-    rv = []
+-    for size in sizes:
+-        rv.append((low, low + size))
+-        low += size
+-    return rv
+-
+-def blockcut(expr, rowsizes, colsizes):
+-    """ Cut a matrix expression into Blocks
+-
+-    >>> from sympy import ImmutableMatrix, blockcut
+-    >>> M = ImmutableMatrix(4, 4, range(16))
+-    >>> B = blockcut(M, (1, 3), (1, 3))
+-    >>> type(B).__name__
+-    'BlockMatrix'
+-    >>> ImmutableMatrix(B.blocks[0, 1])
+-    Matrix([[1, 2, 3]])
+-    """
+-
+-    rowbounds = bounds(rowsizes)
+-    colbounds = bounds(colsizes)
+-    return BlockMatrix([[MatrixSlice(expr, rowbound, colbound)
+-                         for colbound in colbounds]
+-                         for rowbound in rowbounds])
++            # block multiplication preserving zero blocks
++            from sympy.matrices.immutable import ImmutableDenseMatrix
++            blocks = self.blocks * other.blocks
++            new_blocks = []
++            for i in range(self.blockshape[0]):
++                for j in range(self.blockshape[1]):
++                    entry = blocks[i, j]
++                    if not getattr(entry, 'is_Matrix', False) and entry == 0:
++                        rows = self.blocks[i, 0].rows
++                        cols = other.blocks[0, j].cols
++                        entry = ZeroMatrix(rows, cols)
++                    new_blocks.append(entry)
++            mat = ImmutableDenseMatrix(self.blockshape[0], self.blockshape[1], new_blocks)
++            return BlockMatrix(mat)
++        return self * other
+diff --git a/test_blockmul.py b/test_blockmul.py
+new file mode 100644
+index 0000000000..8065642051
+--- /dev/null
++++ b/test_blockmul.py
+@@ -0,0 +1,6 @@
++from sympy import *
++a = MatrixSymbol("a", 2, 2)
++z = ZeroMatrix(2, 2)
++b = BlockMatrix([[a, z], [z, z]])
++print(block_collapse(b * b))
++print(block_collapse(b * b * b))

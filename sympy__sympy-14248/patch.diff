@@ -1,0 +1,152 @@
+diff --git a/fix.patch b/fix.patch
+new file mode 100644
+index 0000000000..8f1ec6177b
+--- /dev/null
++++ b/fix.patch
+@@ -0,0 +1,31 @@
++--- sympy/printing/str.py
+++++ sympy/printing/str.py
++@@ def _print_Add(self, expr, order=None):
++-        for term in terms:
++-            t = self._print(term)
++-            if t.startswith('-'):
++-                sign = "-"
++-                t = t[1:]
++-            else:
++-                sign = "+"
++-            if precedence(term) < PREC:
++-                l.extend([sign, "(%s)" % t])
++-            else:
++-                l.extend([sign, t])
+++        for term in terms:
+++            # handle noncommutative negative terms like (-1)*X
+++            if isinstance(term, Mul) and term.args and term.args[0] == S.NegativeOne:
+++                sign = "-"
+++                new_term = Mul(*term.args[1:], evaluate=False)
+++                t = self._print(new_term)
+++            else:
+++                t = self._print(term)
+++                if t.startswith("-"):
+++                    sign = "-"
+++                    t = t[1:]
+++                else:
+++                    sign = "+"
+++            if precedence(term) < PREC:
+++                l.extend([sign, "(%s)" % t])
+++            else:
+++                l.extend([sign, t])
+diff --git a/patch.diff b/patch.diff
+new file mode 100644
+index 0000000000..3cd2aa2dd0
+--- /dev/null
++++ b/patch.diff
+@@ -0,0 +1,32 @@
++*** Begin Patch
++*** Update File: sympy/printing/str.py
++@@ def _print_Add(self, expr, order=None):
++-        for term in terms:
++-            t = self._print(term)
++-            if t.startswith('-'):
++-                sign = "-"
++-                t = t[1:]
++-            else:
++-                sign = "+"
++-            if precedence(term) < PREC:
++-                l.extend([sign, "(%s)" % t])
++-            else:
++-                l.extend([sign, t])
+++        for term in terms:
+++            # handle noncommutative negative terms like (-1)*X
+++            if isinstance(term, Mul) and term.args and term.args[0] == S.NegativeOne:
+++                sign = "-"
+++                new_term = Mul(*term.args[1:], evaluate=False)
+++                t = self._print(new_term)
+++            else:
+++                t = self._print(term)
+++                if t.startswith("-"):
+++                    sign = "-"
+++                    t = t[1:]
+++                else:
+++                    sign = "+"
+++            if precedence(term) < PREC:
+++                l.extend([sign, "(%s)" % t])
+++            else:
+++                l.extend([sign, t])
++*** End Patch
+diff --git a/sympy/printing/str.py b/sympy/printing/str.py
+index 0baefe0f7f..3ff01ad41e 100644
+--- a/sympy/printing/str.py
++++ b/sympy/printing/str.py
+@@ -49,23 +49,45 @@ def emptyPrinter(self, expr):
+     def _print_Add(self, expr, order=None):
+         if self.order == 'none':
+             terms = list(expr.args)
++# handle noncommutative negatives like (-1)*X by rewriting to -X        terms = [(-t.args[1] if isinstance(t, Mul) and t.args and t.args[0] == S.NegativeOne and not t.args[1].is_commutative else t) for t in terms]
+         else:
+             terms = self._as_ordered_terms(expr, order=order)
+ 
+-        PREC = precedence(expr)
+-        l = []
+         for term in terms:
+-            t = self._print(term)
+-            if t.startswith('-'):
+-                sign = "-"
+-                t = t[1:]
++        for term in terms:
++            # handle noncommutative negative terms like (-1)*X
++            if isinstance(term, Mul):
++                c, r = term.as_coeff_Mul()
++                if c == -1 and not r.is_commutative:
++                    sign = "-"
++                    t = self._print(r)
++                else:
++                    t = self._print(term)
++                    if t.startswith("-"):
++                        sign = "-"
++                        t = t[1:]
++                    else:
++                        sign = "+"
++            else:
++                t = self._print(term)
++                if t.startswith("-"):
++                    sign = "-"
++                    t = t[1:]
++                else:
++                    sign = "+"
++            if precedence(term) < PREC:
++                l.extend([sign, "(%s)" % t])
+             else:
+-                sign = "+"
++                l.extend([sign, t])
++                    sign = "+"
++            if precedence(term) < PREC:
++                l.extend([sign, "(%s)" % t])
++            else:
++                l.extend([sign, t])
+             if precedence(term) < PREC:
+                 l.extend([sign, "(%s)" % t])
+             else:
+                 l.extend([sign, t])
+-        sign = l.pop(0)
+         if sign == '+':
+             sign = ""
+         return sign + ' '.join(l)
+@@ -257,6 +279,18 @@ def _print_DeferredVector(self, expr):
+         return expr.name
+ 
+     def _print_Mul(self, expr):
++        # handle noncommutative -1*X as -X
++        c, e = expr.as_coeff_Mul()
++        if c == -1 and not expr.is_commutative:
++            return "-" + self._print(e)
++        # handle noncommutative -1*X printing as -X
++        if not expr.is_commutative:
++            c, e = expr.as_coeff_Mul()
++            if c == -1:
++                return "-" + self._print(e)
++        # handle noncommutative (-1)*X as -X
++        if expr.args and expr.args[0] == S.NegativeOne and len(expr.args) == 2 and not expr.args[1].is_commutative:
++            return "-" + self._print(expr.args[1])
+ 
+         prec = precedence(expr)
+ 

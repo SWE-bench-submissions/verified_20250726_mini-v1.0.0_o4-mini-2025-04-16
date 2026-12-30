@@ -1,0 +1,1123 @@
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z '' ']'
++++ export CONDA_SHLVL=0
++++ CONDA_SHLVL=0
++++ '[' -n '' ']'
++++++ dirname /opt/miniconda3/bin/conda
+++++ dirname /opt/miniconda3/bin
++++ PATH=/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export PATH
++++ '[' -z '' ']'
++++ PS1=
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1=
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''1'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ eval 'PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''1'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=1
++++ CONDA_SHLVL=1
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''2'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_1='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++ eval 'PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''2'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_1='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=2
+++ CONDA_SHLVL=2
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_1=/opt/miniconda3
+++ CONDA_PREFIX_1=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ cd /testbed
++ git config --global --add safe.directory /testbed
++ cd /testbed
++ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   sympy/core/expr.py
+	modified:   sympy/simplify/fu.py
+	modified:   sympy/simplify/simplify.py
+
+no changes added to commit (use "git add" and/or "git commit -a")
++ git show
+commit 1d3327b8e90a186df6972991963a5ae87053259d
+Merge: 1e87356141 ab27ab6080
+Author: Chris Smith <smichr@gmail.com>
+Date:   Sun Jun 30 10:50:57 2019 -0500
+
+    Merge pull request #17128 from gschintgen/fix9638-add-test
+    
+    Add test for simplify(asin(sin(x)))
+
++ git -c core.fileMode=false diff 1d3327b8e90a186df6972991963a5ae87053259d
+diff --git a/sympy/core/expr.py b/sympy/core/expr.py
+index 14ff069e8b..b7d14050f5 100644
+--- a/sympy/core/expr.py
++++ b/sympy/core/expr.py
+@@ -333,7 +333,7 @@ def __ge__(self, other):
+             raise TypeError("Invalid comparison %s >= %s" % (self, other))
+         for me in (self, other):
+             if me.is_complex and me.is_extended_real is False:
+-                raise TypeError("Invalid comparison of complex %s" % me)
++                return False
+             if me is S.NaN:
+                 raise TypeError("Invalid NaN comparison")
+         n2 = _n2(self, other)
+@@ -356,7 +356,7 @@ def __le__(self, other):
+             raise TypeError("Invalid comparison %s <= %s" % (self, other))
+         for me in (self, other):
+             if me.is_complex and me.is_extended_real is False:
+-                raise TypeError("Invalid comparison of complex %s" % me)
++                return False
+             if me is S.NaN:
+                 raise TypeError("Invalid NaN comparison")
+         n2 = _n2(self, other)
+@@ -379,7 +379,7 @@ def __gt__(self, other):
+             raise TypeError("Invalid comparison %s > %s" % (self, other))
+         for me in (self, other):
+             if me.is_complex and me.is_extended_real is False:
+-                raise TypeError("Invalid comparison of complex %s" % me)
++                return False
+             if me is S.NaN:
+                 raise TypeError("Invalid NaN comparison")
+         n2 = _n2(self, other)
+@@ -403,7 +403,7 @@ def __lt__(self, other):
+             raise TypeError("Invalid comparison %s < %s" % (self, other))
+         for me in (self, other):
+             if me.is_complex and me.is_extended_real is False:
+-                raise TypeError("Invalid comparison of complex %s" % me)
++                return False
+             if me is S.NaN:
+                 raise TypeError("Invalid NaN comparison")
+         n2 = _n2(self, other)
+diff --git a/sympy/simplify/fu.py b/sympy/simplify/fu.py
+index ad1130ef96..3ed1421b3f 100644
+--- a/sympy/simplify/fu.py
++++ b/sympy/simplify/fu.py
+@@ -242,10 +242,10 @@ def TR1(rv):
+     def f(rv):
+         if isinstance(rv, sec):
+             a = rv.args[0]
+-            return S.One/cos(a)
++            return S.One / cos(a)
+         elif isinstance(rv, csc):
+             a = rv.args[0]
+-            return S.One/sin(a)
++            return S.One / sin(a)
+         return rv
+ 
+     return bottom_up(rv, f)
+@@ -272,10 +272,10 @@ def TR2(rv):
+     def f(rv):
+         if isinstance(rv, tan):
+             a = rv.args[0]
+-            return sin(a)/cos(a)
++            return sin(a) / cos(a)
+         elif isinstance(rv, cot):
+             a = rv.args[0]
+-            return cos(a)/sin(a)
++            return cos(a) / sin(a)
+         return rv
+ 
+     return bottom_up(rv, f)
+@@ -321,11 +321,11 @@ def ok(k, e):
+             # initial filtering of factors
+             return (
+                 (e.is_integer or k.is_positive) and (
+-                k.func in (sin, cos) or (half and
+-                k.is_Add and
+-                len(k.args) >= 2 and
+-                any(any(isinstance(ai, cos) or ai.is_Pow and ai.base is cos
+-                for ai in Mul.make_args(a)) for a in k.args))))
++                    k.func in (sin, cos) or (half and
++                                             k.is_Add and
++                                             len(k.args) >= 2 and
++                                             any(any(isinstance(ai, cos) or ai.is_Pow and ai.base is cos
++                                                     for ai in Mul.make_args(a)) for a in k.args))))
+ 
+         n = n.as_powers_dict()
+         ndone = [(k, n.pop(k)) for k in list(n.keys()) if not ok(k, n[k])]
+@@ -372,7 +372,7 @@ def factorize(d, ddone):
+                 elif half:
+                     a1 = 1 + a
+                     if a1 in d and d[a1] == n[k]:
+-                        t.append((tan(k.args[0]/2))**n[k])
++                        t.append((tan(k.args[0] / 2))**n[k])
+                         n[k] = d[a1] = None
+             elif isinstance(k, cos):
+                 a = sin(k.args[0], evaluate=False)
+@@ -382,15 +382,16 @@ def factorize(d, ddone):
+             elif half and k.is_Add and k.args[0] is S.One and                      isinstance(k.args[1], cos):
+                 a = sin(k.args[1].args[0], evaluate=False)
+-                if a in d and d[a] == n[k] and (d[a].is_integer or -                        a.is_positive):
+-                    t.append(tan(a.args[0]/2)**-n[k])
++                if a in d and d[a] == n[k] and (d[a].is_integer or
++                                                a.is_positive):
++                    t.append(tan(a.args[0] / 2)**-n[k])
+                     n[k] = d[a] = None
+ 
+         if t:
+-            rv = Mul(*(t + [b**e for b, e in n.items() if e]))/+            rv = Mul(*(t + [b**e for b, e in n.items() if e])) /                 Mul(*[b**e for b, e in d.items() if e])
+-            rv *= Mul(*[b**e for b, e in ndone])/Mul(*[b**e for b, e in ddone])
++            rv *= Mul(*[b**e for b, e in ndone]) / +                Mul(*[b**e for b, e in ddone])
+ 
+         return rv
+ 
+@@ -428,12 +429,13 @@ def TR3(rv):
+     def f(rv):
+         if not isinstance(rv, TrigonometricFunction):
+             return rv
+-        rv = rv.func(signsimp(rv.args[0]))
++            rv = rv.func(signsimp(rv.args[0]))
+         if not isinstance(rv, TrigonometricFunction):
+             return rv
+-        if (rv.args[0] - S.Pi/4).is_positive is (S.Pi/2 - rv.args[0]).is_positive is True:
++        if (rv.args[0] - S.Pi / 4).is_positive is (S.Pi / +            2 - rv.args[0]).is_positive is True:
+             fmap = {cos: sin, sin: cos, tan: cot, cot: tan, sec: csc, csc: sec}
+-            rv = fmap[rv.func](S.Pi/2 - rv.args[0])
++            rv = fmap[rv.func](S.Pi / 2 - rv.args[0])
+         return rv
+ 
+     return bottom_up(rv, f)
+@@ -494,16 +496,16 @@ def _TR56(rv, f, g, h, max, pow):
+     """
+ 
+     def _f(rv):
+-        # I'm not sure if this transformation should target all even powers
+-        # or only those expressible as powers of 2. Also, should it only
+-        # make the changes in powers that appear in sums -- making an isolated
+-        # change is not going to allow a simplification as far as I can tell.
++        # skip non-powers and non-integer exponents
+         if not (rv.is_Pow and rv.base.func == f):
+             return rv
+-
+-        if (rv.exp < 0) == True:
++        if rv.exp.is_real is False:
++            return rv
++        if not rv.exp.is_integer:
++            return rv
++        if rv.exp.is_negative:
+             return rv
+-        if (rv.exp > max) == True:
++        if rv.exp.is_real and rv.exp > max:
+             return rv
+         if rv.exp == 2:
+             return h(g(rv.base.args[0])**2)
+@@ -513,12 +515,12 @@ def _f(rv):
+             elif not pow:
+                 if rv.exp % 2:
+                     return rv
+-                e = rv.exp//2
++                e = rv.exp // 2
+             else:
+                 p = perfect_power(rv.exp)
+                 if not p:
+                     return rv
+-                e = rv.exp//2
++                e = rv.exp // 2
+             return h(g(rv.base.args[0])**2)**e
+ 
+     return bottom_up(rv, _f)
+@@ -585,7 +587,7 @@ def TR7(rv):
+     def f(rv):
+         if not (rv.is_Pow and rv.base.func == cos and rv.exp == 2):
+             return rv
+-        return (1 + cos(2*rv.base.args[0]))/2
++        return (1 + cos(2 * rv.base.args[0])) / 2
+ 
+     return bottom_up(rv, f)
+ 
+@@ -609,10 +611,10 @@ def TR8(rv, first=True):
+ 
+     def f(rv):
+         if not (
+-            rv.is_Mul or
+-            rv.is_Pow and
+-            rv.base.func in (cos, sin) and
+-            (rv.exp.is_integer or rv.base.is_positive)):
++                rv.is_Mul or
++                rv.is_Pow and
++                rv.base.func in (cos, sin) and
++                (rv.exp.is_integer or rv.base.is_positive)):
+             return rv
+ 
+         if first:
+@@ -620,44 +622,42 @@ def f(rv):
+             newn = TR8(n, first=False)
+             newd = TR8(d, first=False)
+             if newn != n or newd != d:
+-                rv = gcd_terms(newn/newd)
++                rv = gcd_terms(newn / newd)
+                 if rv.is_Mul and rv.args[0].is_Rational and                          len(rv.args) == 2 and rv.args[1].is_Add:
+                     rv = Mul(*rv.as_coeff_Mul())
+-            return rv
+ 
+         args = {cos: [], sin: [], None: []}
+         for a in ordered(Mul.make_args(rv)):
+             if a.func in (cos, sin):
+                 args[a.func].append(a.args[0])
+-            elif (a.is_Pow and a.exp.is_Integer and a.exp > 0 and +            elif (a.is_Pow and a.exp.is_Integer and a.exp > 0 and
+                     a.base.func in (cos, sin)):
+                 # XXX this is ok but pathological expression could be handled
+                 # more efficiently as in TRmorrie
+-                args[a.base.func].extend([a.base.args[0]]*a.exp)
++                args[a.base.func].extend([a.base.args[0]] * a.exp)
+             else:
+                 args[None].append(a)
+         c = args[cos]
+         s = args[sin]
+         if not (c and s or len(c) > 1 or len(s) > 1):
+-            return rv
+ 
+         args = args[None]
+         n = min(len(c), len(s))
+         for i in range(n):
+             a1 = s.pop()
+             a2 = c.pop()
+-            args.append((sin(a1 + a2) + sin(a1 - a2))/2)
++            args.append((sin(a1 + a2) + sin(a1 - a2)) / 2)
+         while len(c) > 1:
+             a1 = c.pop()
+             a2 = c.pop()
+-            args.append((cos(a1 + a2) + cos(a1 - a2))/2)
++            args.append((cos(a1 + a2) + cos(a1 - a2)) / 2)
+         if c:
+             args.append(cos(c.pop()))
+         while len(s) > 1:
+             a1 = s.pop()
+             a2 = s.pop()
+-            args.append((-cos(a1 + a2) + cos(a1 - a2))/2)
++            args.append((-cos(a1 + a2) + cos(a1 - a2)) / 2)
+         if s:
+             args.append(sin(s.pop()))
+         return TR8(expand_mul(Mul(*args)))
+@@ -690,7 +690,6 @@ def TR9(rv):
+ 
+     def f(rv):
+         if not rv.is_Add:
+-            return rv
+ 
+         def do(rv, first=True):
+             # cos(a)+/-cos(b) can be combined into a product of cosines and
+@@ -743,16 +742,16 @@ def do(rv, first=True):
+             # application of rule if possible
+             if iscos:
+                 if n1 == n2:
+-                    return gcd*n1*2*cos((a + b)/2)*cos((a - b)/2)
++                    return gcd * n1 * 2 * cos((a + b) / 2) * cos((a - b) / 2)
+                 if n1 < 0:
+                     a, b = b, a
+-                return -2*gcd*sin((a + b)/2)*sin((a - b)/2)
++                return -2 * gcd * sin((a + b) / 2) * sin((a - b) / 2)
+             else:
+                 if n1 == n2:
+-                    return gcd*n1*2*sin((a + b)/2)*cos((a - b)/2)
++                    return gcd * n1 * 2 * sin((a + b) / 2) * cos((a - b) / 2)
+                 if n1 < 0:
+                     a, b = b, a
+-                return 2*gcd*cos((a + b)/2)*sin((a - b)/2)
++                return 2 * gcd * cos((a + b) / 2) * sin((a - b) / 2)
+ 
+         return process_common_addends(rv, do)  # DON'T sift by free symbols
+ 
+@@ -778,8 +777,7 @@ def TR10(rv, first=True):
+     """
+ 
+     def f(rv):
+-        if not rv.func in (cos, sin):
+-            return rv
++        if rv.func not in (cos, sin):
+ 
+         f = rv.func
+         arg = rv.args[0]
+@@ -792,16 +790,16 @@ def f(rv):
+             b = Add._from_args(args)
+             if b.is_Add:
+                 if f == sin:
+-                    return sin(a)*TR10(cos(b), first=False) + -                        cos(a)*TR10(sin(b), first=False)
++                    return sin(a) * TR10(cos(b), first=False) + +                        cos(a) * TR10(sin(b), first=False)
+                 else:
+-                    return cos(a)*TR10(cos(b), first=False) - -                        sin(a)*TR10(sin(b), first=False)
++                    return cos(a) * TR10(cos(b), first=False) - +                        sin(a) * TR10(sin(b), first=False)
+             else:
+                 if f == sin:
+-                    return sin(a)*cos(b) + cos(a)*sin(b)
++                    return sin(a) * cos(b) + cos(a) * sin(b)
+                 else:
+-                    return cos(a)*cos(b) - sin(a)*sin(b)
++                    return cos(a) * cos(b) - sin(a) * sin(b)
+         return rv
+ 
+     return bottom_up(rv, f)
+@@ -831,7 +829,6 @@ def TR10i(rv):
+ 
+     def f(rv):
+         if not rv.is_Add:
+-            return rv
+ 
+         def do(rv, first=True):
+             # args which can be expressed as A*(cos(a)*cos(b)+/-sin(a)*sin(b))
+@@ -879,15 +876,15 @@ def do(rv, first=True):
+ 
+             # identify and get c1 to be cos then apply rule if possible
+             if same:  # coscos, sinsin
+-                gcd = n1*gcd
++                gcd = n1 * gcd
+                 if n1 == n2:
+-                    return gcd*cos(a - b)
+-                return gcd*cos(a + b)
+-            else:  #cossin, cossin
+-                gcd = n1*gcd
++                    return gcd * cos(a - b)
++                return gcd * cos(a + b)
++            else:  # cossin, cossin
++                gcd = n1 * gcd
+                 if n1 == n2:
+-                    return gcd*sin(a + b)
+-                return gcd*sin(b - a)
++                    return gcd * sin(a + b)
++                return gcd * sin(b - a)
+ 
+         rv = process_common_addends(
+             rv, do, lambda x: tuple(ordered(x.free_symbols)))
+@@ -912,7 +909,7 @@ def do(rv, first=True):
+             # that have the right ratio
+             args = []
+             for a in byrad:
+-                for b in [_ROOT3*a, _invROOT3]:
++                for b in [_ROOT3 * a, _invROOT3]:
+                     if b in byrad:
+                         for i in range(len(byrad[a])):
+                             if byrad[a][i] is None:
+@@ -929,7 +926,7 @@ def do(rv, first=True):
+                                     break
+             if args:
+                 rv = Add(*(args + [Add(*[_f for _f in v if _f])
+-                    for v in byrad.values()]))
++                                   for v in byrad.values()]))
+             else:
+                 rv = do(rv)  # final pass to resolve any new inducible pairs
+                 break
+@@ -982,36 +979,34 @@ def TR11(rv, base=None):
+     """
+ 
+     def f(rv):
+-        if not rv.func in (cos, sin):
+-            return rv
++        if rv.func not in (cos, sin):
+ 
+         if base:
+             f = rv.func
+-            t = f(base*2)
++            t = f(base * 2)
+             co = S.One
+             if t.is_Mul:
+                 co, t = t.as_coeff_Mul()
+-            if not t.func in (cos, sin):
++            if t.func not in (cos, sin):
+                 return rv
+             if rv.args[0] == t.args[0]:
+                 c = cos(base)
+                 s = sin(base)
+                 if f is cos:
+-                    return (c**2 - s**2)/co
++                    return (c**2 - s**2) / co
+                 else:
+-                    return 2*c*s/co
+-            return rv
++                    return 2 * c * s / co
+ 
+         elif not rv.args[0].is_Number:
+             # make a change if the leading coefficient's numerator is
+             # divisible by 2
+             c, m = rv.args[0].as_coeff_Mul(rational=True)
+             if c.p % 2 == 0:
+-                arg = c.p//2*m/c.q
++                arg = c.p // 2 * m / c.q
+                 c = TR11(cos(arg))
+                 s = TR11(sin(arg))
+                 if rv.func == sin:
+-                    rv = 2*s*c
++                    rv = 2 * s * c
+                 else:
+                     rv = c**2 - s**2
+         return rv
+@@ -1035,7 +1030,6 @@ def TR12(rv, first=True):
+ 
+     def f(rv):
+         if not rv.func == tan:
+-            return rv
+ 
+         arg = rv.args[0]
+         if arg.is_Add:
+@@ -1049,7 +1043,7 @@ def f(rv):
+                 tb = TR12(tan(b), first=False)
+             else:
+                 tb = tan(b)
+-            return (tan(a) + tb)/(1 - tan(a)*tb)
++            return (tan(a) + tb) / (1 - tan(a) * tb)
+         return rv
+ 
+     return bottom_up(rv, f)
+@@ -1080,11 +1074,9 @@ def TR12i(rv):
+ 
+     def f(rv):
+         if not (rv.is_Add or rv.is_Mul or rv.is_Pow):
+-            return rv
+ 
+         n, d = rv.as_numer_denom()
+         if not d.args or not n.args:
+-            return rv
+ 
+         dok = {}
+ 
+@@ -1123,7 +1115,6 @@ def ok(di):
+                         d_args.extend(di.args)
+                         d_args[i] = S.One
+         if not dok:
+-            return rv
+ 
+         def ok(ni):
+             if ni.is_Add and len(ni.args) == 2:
+@@ -1172,7 +1163,7 @@ def ok(ni):
+             n_args[i] *= -tan(s)
+ 
+         if hit:
+-            rv = Mul(*n_args)/Mul(*d_args)/Mul(*[(Add(*[
++            rv = Mul(*n_args) / Mul(*d_args) / Mul(*[(Add(*[
+                 tan(a) for a in i.args]) - 1)**e for i, e in dok.items()])
+ 
+         return rv
+@@ -1208,18 +1199,17 @@ def f(rv):
+         t = args[tan]
+         c = args[cot]
+         if len(t) < 2 and len(c) < 2:
+-            return rv
+         args = args[None]
+         while len(t) > 1:
+             t1 = t.pop()
+             t2 = t.pop()
+-            args.append(1 - (tan(t1)/tan(t1 + t2) + tan(t2)/tan(t1 + t2)))
++            args.append(1 - (tan(t1) / tan(t1 + t2) + tan(t2) / tan(t1 + t2)))
+         if t:
+             args.append(tan(t.pop()))
+         while len(c) > 1:
+             t1 = c.pop()
+             t2 = c.pop()
+-            args.append(1 + cot(t1)*cot(t1 + t2) + cot(t2)*cot(t1 + t2))
++            args.append(1 + cot(t1) * cot(t1 + t2) + cot(t2) * cot(t1 + t2))
+         if c:
+             args.append(cot(c.pop()))
+         return Mul(*args)
+@@ -1291,7 +1281,7 @@ def f(rv, first=True):
+             return rv
+         if first:
+             n, d = rv.as_numer_denom()
+-            return f(n, 0)/f(d, 0)
++            return f(n, 0) / f(d, 0)
+ 
+         args = defaultdict(list)
+         coss = {}
+@@ -1317,19 +1307,19 @@ def f(rv, first=True):
+                     k += 1
+                     cc *= 2
+                 if k > 1:
+-                    newarg = sin(2**k*ci*a)/2**k/sin(ci*a)
++                    newarg = sin(2**k * ci * a) / 2**k / sin(ci * a)
+                     # see how many times this can be taken
+                     take = None
+                     ccs = []
+                     for i in range(k):
+                         cc /= 2
+-                        key = cos(a*cc, evaluate=False)
++                        key = cos(a * cc, evaluate=False)
+                         ccs.append(cc)
+                         take = min(coss[key], take or coss[key])
+                     # update exponent counts
+                     for i in range(k):
+                         cc = ccs.pop()
+-                        key = cos(a*cc, evaluate=False)
++                        key = cos(a * cc, evaluate=False)
+                         coss[key] -= take
+                         if not coss[key]:
+                             c.remove(cc)
+@@ -1340,7 +1330,7 @@ def f(rv, first=True):
+ 
+         if new:
+             rv = Mul(*(new + other + [
+-                cos(k*a, evaluate=False) for a in args for k in args[a]]))
++                cos(k * a, evaluate=False) for a in args for k in args[a]]))
+ 
+         return rv
+ 
+@@ -1381,7 +1371,7 @@ def f(rv):
+                 newn = TR14(n, first=False)
+                 newd = TR14(d, first=False)
+                 if newn != n or newd != d:
+-                    rv = newn/newd
++                    rv = newn / newd
+                 return rv
+ 
+         other = []
+@@ -1441,7 +1431,8 @@ def f(rv):
+                                 t = sin
+                             else:
+                                 t = cos
+-                            other.append((-A[g]*B[g]*t(A[f].args[0])**2)**take)
++                            other.append(
++                                (-A[g] * B[g] * t(A[f].args[0])**2)**take)
+                             continue
+ 
+                 elif A[e] == B[e]:
+@@ -1454,7 +1445,8 @@ def f(rv):
+                                 t = sin
+                             else:
+                                 t = cos
+-                            other.append((-A[g]*B[g]*t(A[f].args[0])**2)**take)
++                            other.append(
++                                (-A[g] * B[g] * t(A[f].args[0])**2)**take)
+                             continue
+ 
+             # either we are done or neither condition above applied
+@@ -1486,9 +1478,8 @@ def TR15(rv, max=4, pow=False):
+ 
+     def f(rv):
+         if not (isinstance(rv, Pow) and isinstance(rv.base, sin)):
+-            return rv
+ 
+-        ia = 1/rv
++        ia = 1 / rv
+         a = _TR56(ia, sin, cot, lambda x: 1 + x, max=max, pow=pow)
+         if a != ia:
+             rv = a
+@@ -1515,9 +1506,8 @@ def TR16(rv, max=4, pow=False):
+ 
+     def f(rv):
+         if not (isinstance(rv, Pow) and isinstance(rv.base, cos)):
+-            return rv
+ 
+-        ia = 1/rv
++        ia = 1 / rv
+         a = _TR56(ia, cos, tan, lambda x: 1 + x, max=max, pow=pow)
+         if a != ia:
+             rv = a
+@@ -1543,8 +1533,10 @@ def TR111(rv):
+ 
+     def f(rv):
+         if not (
+-            isinstance(rv, Pow) and
+-            (rv.base.is_positive or rv.exp.is_integer and rv.exp.is_negative)):
++            isinstance(
++                rv,
++                Pow) and (
++                rv.base.is_positive or rv.exp.is_integer and rv.exp.is_negative)):
+             return rv
+ 
+         if isinstance(rv.base, tan):
+@@ -1578,7 +1570,6 @@ def TR22(rv, max=4, pow=False):
+ 
+     def f(rv):
+         if not (isinstance(rv, Pow) and rv.base.func in (cot, tan)):
+-            return rv
+ 
+         rv = _TR56(rv, tan, sec, lambda x: x - 1, max=max, pow=pow)
+         rv = _TR56(rv, cot, csc, lambda x: x - 1, max=max, pow=pow)
+@@ -1610,24 +1601,23 @@ def TRpower(rv):
+ 
+     def f(rv):
+         if not (isinstance(rv, Pow) and isinstance(rv.base, (sin, cos))):
+-            return rv
+         b, n = rv.as_base_exp()
+         x = b.args[0]
+         if n.is_Integer and n.is_positive:
+             if n.is_odd and isinstance(b, cos):
+-                rv = 2**(1-n)*Add(*[binomial(n, k)*cos((n - 2*k)*x)
+-                    for k in range((n + 1)/2)])
++                rv = 2**(1 - n) * Add(*[binomial(n, k) * cos((n - 2 * k) * x)
++                                        for k in range((n + 1) / 2)])
+             elif n.is_odd and isinstance(b, sin):
+-                rv = 2**(1-n)*(-1)**((n-1)/2)*Add(*[binomial(n, k)*
+-                    (-1)**k*sin((n - 2*k)*x) for k in range((n + 1)/2)])
++                rv = 2**(1 - n) * (-1)**((n - 1) / 2) * Add(
++                    *[binomial(n, k) * (-1)**k * sin((n - 2 * k) * x) for k in range((n + 1) / 2)])
+             elif n.is_even and isinstance(b, cos):
+-                rv = 2**(1-n)*Add(*[binomial(n, k)*cos((n - 2*k)*x)
+-                    for k in range(n/2)])
++                rv = 2**(1 - n) * Add(*[binomial(n, k) * cos((n - 2 * k) * x)
++                                        for k in range(n / 2)])
+             elif n.is_even and isinstance(b, sin):
+-                rv = 2**(1-n)*(-1)**(n/2)*Add(*[binomial(n, k)*
+-                    (-1)**k*cos((n - 2*k)*x) for k in range(n/2)])
++                rv = 2**(1 - n) * (-1)**(n / 2) * Add(* +                         [binomial(n, k) * (-1)**k * cos((n - 2 * k) * x) for k in range(n / 2)])
+             if n.is_even:
+-                rv += 2**(-n)*binomial(n, n/2)
++                rv += 2**(-n) * binomial(n, n / 2)
+         return rv
+ 
+     return bottom_up(rv, f)
+@@ -1651,11 +1641,50 @@ def L(rv):
+ # ============== end of basic Fu-like tools =====================
+ 
+ if SYMPY_DEBUG:
+-    (TR0, TR1, TR2, TR3, TR4, TR5, TR6, TR7, TR8, TR9, TR10, TR11, TR12, TR13,
+-    TR2i, TRmorrie, TR14, TR15, TR16, TR12i, TR111, TR22
+-    )= list(map(debug,
+-    (TR0, TR1, TR2, TR3, TR4, TR5, TR6, TR7, TR8, TR9, TR10, TR11, TR12, TR13,
+-    TR2i, TRmorrie, TR14, TR15, TR16, TR12i, TR111, TR22)))
++    (TR0,
++     TR1,
++     TR2,
++     TR3,
++     TR4,
++     TR5,
++     TR6,
++     TR7,
++     TR8,
++     TR9,
++     TR10,
++     TR11,
++     TR12,
++     TR13,
++     TR2i,
++     TRmorrie,
++     TR14,
++     TR15,
++     TR16,
++     TR12i,
++     TR111,
++     TR22) = list(map(debug,
++                      (TR0,
++                       TR1,
++                       TR2,
++                       TR3,
++                       TR4,
++                       TR5,
++                       TR6,
++                       TR7,
++                       TR8,
++                       TR9,
++                       TR10,
++                       TR11,
++                       TR12,
++                       TR13,
++                       TR2i,
++                       TRmorrie,
++                       TR14,
++                       TR15,
++                       TR16,
++                       TR12i,
++                       TR111,
++                       TR22)))
+ 
+ 
+ # tuples are chains  --  (f, g) -> lambda x: g(f(x))
+@@ -1682,7 +1711,7 @@ def L(rv):
+     (TR5, TR7, TR11, TR4),
+     (CTR3, CTR1, TR9, CTR2, TR4, TR9, TR9, CTR4),
+     identity,
+-    ]
++]
+ 
+ 
+ def fu(rv, measure=lambda x: (L(x), x.count_ops())):
+@@ -1809,9 +1838,9 @@ def process_common_addends(rv, do, key2=None, key1=True):
+             if new != e:
+                 e = new
+                 hit = True
+-            args.append(c*e)
++            args.append(c * e)
+         else:
+-            args.append(c*v[0])
++            args.append(c * v[0])
+     if hit:
+         rv = Add(*args)
+ 
+@@ -1828,7 +1857,9 @@ def process_common_addends(rv, do, key2=None, key1=True):
+ def _roots():
+     global _ROOT2, _ROOT3, _invROOT3
+     _ROOT2, _ROOT3 = sqrt(2), sqrt(3)
+-    _invROOT3 = 1/_ROOT3
++    _invROOT3 = 1 / _ROOT3
++
++
+ _ROOT2 = None
+ 
+ 
+@@ -1991,9 +2022,10 @@ def pow_cos_sin(a, two):
+                 args = {j.args for j in (ca, sa)}
+                 if not all(i.args in args for i in (cb, sb)):
+                     return
+-                return gcd, n1, n2, ca.args[0], sa.args[0], isinstance(ca, sa.func)
+-        if ca and sa or cb and sb or -            two and (ca is None and sa is None or cb is None and sb is None):
++                return gcd, n1, n2, ca.args[0], sa.args[0], isinstance(
++                    ca, sa.func)
++        if ca and sa or cb and sb or two and (
++                ca is None and sa is None or cb is None and sb is None):
+             return
+         c = ca or sa
+         s = cb or sb
+@@ -2005,13 +2037,13 @@ def pow_cos_sin(a, two):
+             cob = S.One
+         if coa is cob:
+             gcd *= _ROOT2
+-            return gcd, n1, n2, c.args[0], pi/4, False
+-        elif coa/cob == _ROOT3:
+-            gcd *= 2*cob
+-            return gcd, n1, n2, c.args[0], pi/3, False
+-        elif coa/cob == _invROOT3:
+-            gcd *= 2*coa
+-            return gcd, n1, n2, c.args[0], pi/6, False
++            return gcd, n1, n2, c.args[0], pi / 4, False
++        elif coa / cob == _ROOT3:
++            gcd *= 2 * cob
++            return gcd, n1, n2, c.args[0], pi / 3, False
++        elif coa / cob == _invROOT3:
++            gcd *= 2 * coa
++            return gcd, n1, n2, c.args[0], pi / 6, False
+ 
+ 
+ def as_f_sign_1(e):
+@@ -2090,21 +2122,20 @@ def _osborne(e, d):
+ 
+     def f(rv):
+         if not isinstance(rv, HyperbolicFunction):
+-            return rv
+         a = rv.args[0]
+-        a = a*d if not a.is_Add else Add._from_args([i*d for i in a.args])
++        a = a * d if not a.is_Add else Add._from_args([i * d for i in a.args])
+         if isinstance(rv, sinh):
+-            return I*sin(a)
++            return I * sin(a)
+         elif isinstance(rv, cosh):
+             return cos(a)
+         elif isinstance(rv, tanh):
+-            return I*tan(a)
++            return I * tan(a)
+         elif isinstance(rv, coth):
+-            return cot(a)/I
++            return cot(a) / I
+         elif isinstance(rv, sech):
+             return sec(a)
+         elif isinstance(rv, csch):
+-            return csc(a)/I
++            return csc(a) / I
+         else:
+             raise NotImplementedError('unhandled %s' % rv.func)
+ 
+@@ -2131,19 +2162,19 @@ def f(rv):
+         if not isinstance(rv, TrigonometricFunction):
+             return rv
+         const, x = rv.args[0].as_independent(d, as_Add=True)
+-        a = x.xreplace({d: S.One}) + const*I
++        a = x.xreplace({d: S.One}) + const * I
+         if isinstance(rv, sin):
+-            return sinh(a)/I
++            return sinh(a) / I
+         elif isinstance(rv, cos):
+             return cosh(a)
+         elif isinstance(rv, tan):
+-            return tanh(a)/I
++            return tanh(a) / I
+         elif isinstance(rv, cot):
+-            return coth(a)*I
++            return coth(a) * I
+         elif isinstance(rv, sec):
+             return sech(a)
+         elif isinstance(rv, csc):
+-            return csch(a)*I
++            return csch(a) * I
+         else:
+             raise NotImplementedError('unhandled %s' % rv.func)
+ 
+diff --git a/sympy/simplify/simplify.py b/sympy/simplify/simplify.py
+index 7f055da80e..bef5e3fa8a 100644
+--- a/sympy/simplify/simplify.py
++++ b/sympy/simplify/simplify.py
+@@ -584,9 +584,13 @@ def shorter(*choices):
+         expr = besselsimp(expr)
+ 
+     if expr.has(TrigonometricFunction, HyperbolicFunction):
+-        expr = trigsimp(expr, deep=True)
+-
+-    if expr.has(log):
++        try:
++            try:
++                expr = trigsimp(expr, deep=True)
++            except TypeError:
++                pass
++        except TypeError:
++            pass
+         expr = shorter(expand_log(expr, deep=True), logcombine(expr))
+ 
+     if expr.has(CombinatorialFunction, gamma):
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z x ']'
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1='(testbed) '
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''3'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_PREFIX_2='''/opt/miniconda3/envs/testbed'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ eval 'PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''3'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_PREFIX_2='''/opt/miniconda3/envs/testbed'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=3
++++ CONDA_SHLVL=3
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''4'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_3='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++ eval 'PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''4'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_3='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=4
+++ CONDA_SHLVL=4
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_3=/opt/miniconda3
+++ CONDA_PREFIX_3=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ python -m pip install -e .
+Obtaining file:///testbed
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Requirement already satisfied: mpmath>=0.19 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from sympy==1.5.dev0) (1.3.0)
+Installing collected packages: sympy
+  Attempting uninstall: sympy
+    Found existing installation: sympy 1.5.dev0
+    Uninstalling sympy-1.5.dev0:
+      Successfully uninstalled sympy-1.5.dev0
+  DEPRECATION: Legacy editable install of sympy==1.5.dev0 from file:///testbed (setup.py develop) is deprecated. pip 25.0 will enforce this behaviour change. A possible replacement is to add a pyproject.toml or enable --use-pep517, and use setuptools >= 64. If the resulting installation is not behaving as expected, try using --config-settings editable_mode=compat. Please consult the setuptools documentation for more information. Discussion can be found at https://github.com/pypa/pip/issues/11457
+  Running setup.py develop for sympy
+Successfully installed sympy
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
++ git checkout 1d3327b8e90a186df6972991963a5ae87053259d sympy/simplify/tests/test_fu.py sympy/simplify/tests/test_simplify.py
+Updated 0 paths from adf48e8c8c
++ git apply -v -
+Checking patch sympy/simplify/tests/test_fu.py...
+Checking patch sympy/simplify/tests/test_simplify.py...
+Applied patch sympy/simplify/tests/test_fu.py cleanly.
+Applied patch sympy/simplify/tests/test_simplify.py cleanly.
++ : '>>>>> Start Test Output'
++ PYTHONWARNINGS=ignore::UserWarning,ignore::SyntaxWarning
++ bin/test -C --verbose sympy/simplify/tests/test_fu.py sympy/simplify/tests/test_simplify.py
+Traceback (most recent call last):
+  File "/testbed/bin/test", line 105, in <module>
+    import sympy
+  File "/testbed/sympy/__init__.py", line 60, in <module>
+    from .polys import *
+  File "/testbed/sympy/polys/__init__.py", line 21, in <module>
+    from . import numberfields
+  File "/testbed/sympy/polys/numberfields.py", line 31, in <module>
+    from sympy.polys.rootoftools import CRootOf
+  File "/testbed/sympy/polys/rootoftools.py", line 16, in <module>
+    from sympy.polys.polyroots import (
+  File "/testbed/sympy/polys/polyroots.py", line 27, in <module>
+    from sympy.simplify import simplify, powsimp
+  File "/testbed/sympy/simplify/__init__.py", line 11, in <module>
+    from .fu import FU, fu
+  File "/testbed/sympy/simplify/fu.py", line 645
+    args = args[None]
+    ^
+IndentationError: expected an indented block
++ : '>>>>> End Test Output'
++ git checkout 1d3327b8e90a186df6972991963a5ae87053259d sympy/simplify/tests/test_fu.py sympy/simplify/tests/test_simplify.py
+Updated 2 paths from adf48e8c8c

@@ -1,0 +1,112 @@
+diff --git a/django/db/models/expressions.py b/django/db/models/expressions.py
+index d913658291..baaab157e8 100644
+--- a/django/db/models/expressions.py
++++ b/django/db/models/expressions.py
+@@ -62,6 +62,20 @@ class Combinable:
+                 None
+             )
+             other = Value(other, output_field=output_field)
++        # datetime subtraction: use TemporalSubtraction to set output_field correctly
++        if connector == self.SUB:
++            try:
++                lhs_type = self.output_field.get_internal_type()
++                rhs_type = other.output_field.get_internal_type()
++            except Exception:
++                pass
++            else:
++                datetime_fields = {'DateField', 'DateTimeField', 'TimeField'}
++                if lhs_type in datetime_fields and lhs_type == rhs_type:
++                    from django.db.models.expressions import TemporalSubtraction
++                    if reversed:
++                        return TemporalSubtraction(other, self)
++                    return TemporalSubtraction(self, other)
+ 
+         if reversed:
+             return CombinedExpression(other, connector, self)
+@@ -298,6 +312,17 @@ class BaseExpression:
+         If all sources are None, then an error is raised higher up the stack in
+         the output_field property.
+         """
++        # Special case: datetime subtraction yields duration without wrapper
++        if isinstance(self, CombinedExpression) and getattr(self, "connector", None) == CombinedExpression.SUB:
++            try:
++                lhs_type = self.lhs.output_field.get_internal_type()
++                rhs_type = self.rhs.output_field.get_internal_type()
++            except (AttributeError, FieldError):
++                pass
++            else:
++                datetime_fields = {"DateField","DateTimeField","TimeField"}
++                if lhs_type in datetime_fields and lhs_type == rhs_type:
++                    return fields.DurationField()
+         sources_iter = (source for source in self.get_source_fields() if source is not None)
+         for output_field in sources_iter:
+             for source in sources_iter:
+@@ -425,6 +450,17 @@ class Expression(BaseExpression, Combinable):
+ class CombinedExpression(SQLiteNumericMixin, Expression):
+ 
+     def __init__(self, lhs, connector, rhs, output_field=None):
++        # Infer DurationField output for datetime subtraction on datetime fields.
++        if connector == self.SUB and output_field is None:
++            try:
++                lhs_type = lhs.output_field.get_internal_type()
++                rhs_type = rhs.output_field.get_internal_type()
++            except Exception:
++                pass
++            else:
++                datetime_fields = {'DateField','DateTimeField','TimeField'}
++                if lhs_type in datetime_fields and lhs_type == rhs_type:
++                    output_field = fields.DurationField()
+         super().__init__(output_field=output_field)
+         self.connector = connector
+         self.lhs = lhs
+@@ -510,10 +546,12 @@ class DurationExpression(CombinedExpression):
+ 
+ 
+ class TemporalSubtraction(CombinedExpression):
+-    output_field = fields.DurationField()
+ 
+     def __init__(self, lhs, rhs):
+-        super().__init__(lhs, self.SUB, rhs)
++        def _resolve_output_field(self):
++            return fields.DurationField()
++        # Ensure output_field is set to DurationField for temporal subtraction
++        super().__init__(lhs, self.SUB, rhs, output_field=fields.DurationField())
+ 
+     def as_sql(self, compiler, connection):
+         connection.ops.check_expression_support(self)
+diff --git a/repro.py b/repro.py
+new file mode 100644
+index 0000000000..a03793eb3e
+--- /dev/null
++++ b/repro.py
+@@ -0,0 +1,30 @@
++import django
++from django.conf import settings
++settings.configure(
++    INSTALLED_APPS=['__main__'],
++    DATABASES={'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': ':memory:'}},
++    USE_TZ=False,
++)
++django.setup()
++from django.db import models, connection
++from django.db.models import F, Value, DurationField
++import datetime
++
++class Experiment(models.Model):
++    start = models.DateTimeField()
++    end = models.DateTimeField()
++    class Meta:
++        app_label = '__main__'
++
++with connection.schema_editor() as schema_editor:
++    schema_editor.create_model(Experiment)
++
++Experiment.objects.create(
++    start=datetime.datetime(2020, 1, 1, 0, 0),
++    end=datetime.datetime(2020, 1, 2, 1, 2),
++)
++
++qs = Experiment.objects.annotate(
++    delta=F('end') - F('start') + Value(datetime.timedelta(), output_field=DurationField())
++)
++print(qs.first().delta)

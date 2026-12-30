@@ -1,0 +1,28 @@
+diff --git a/sympy/logic/boolalg.py b/sympy/logic/boolalg.py
+index fbcba1f8d4..3fb9135ba0 100644
+--- a/sympy/logic/boolalg.py
++++ b/sympy/logic/boolalg.py
+@@ -348,6 +348,13 @@ def as_set(self):
+ 
+ 
+ class BooleanFalse(BooleanAtom, metaclass=Singleton):
++    def __eq__(self, other):
++        from sympy import sympify
++        other = sympify(other)
++        if other.is_Float and other.is_zero:
++            return True
++        return super().__eq__(other)
++
+     """
+     SymPy version of False, a singleton that can be accessed via S.false.
+ 
+diff --git a/test_eq.py b/test_eq.py
+new file mode 100644
+index 0000000000..74bea40fa0
+--- /dev/null
++++ b/test_eq.py
+@@ -0,0 +1,4 @@
++from sympy import S
++print("S(0.0) == S.false:", S(0.0) == S.false)
++print("S.false == S(0.0):", S.false == S(0.0))
++EOF && python3 test_eq.py

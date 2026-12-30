@@ -1,0 +1,152 @@
+diff --git a/sympy/polys/polyclasses.py b/sympy/polys/polyclasses.py
+index 16a183b085..ec2789d38c 100644
+--- a/sympy/polys/polyclasses.py
++++ b/sympy/polys/polyclasses.py
+@@ -784,7 +784,28 @@ def sqf_part(f):
+     def sqf_list(f, all=False):
+         """Returns a list of square-free factors of ``f``. """
+         coeff, factors = dmp_sqf_list(f.rep, f.lev, f.dom, all)
+-        return coeff, [ (f.per(g), k) for g, k in factors ]
++        # group square-free factors by exponent
++        grouped = {}
++        for g, k in factors:
++            grouped.setdefault(k, []).append(f.per(g))
++        new_factors = []
++        from sympy import Mul
++        for k in sorted(grouped):
++            facs = grouped[k]
++            factor = facs[0] if len(facs) == 1 else Mul(*facs)
++            new_factors.append((factor, k))
++        return coeff, new_factors
++        # group square-free factors by exponent
++        grouped = {}
++        for g, k in factors:
++            grouped.setdefault(k, []).append(f.per(g))
++        new_factors = []
++        from sympy import Mul
++        for k in sorted(grouped):
++            facs = grouped[k]
++            factor = facs[0] if len(facs) == 1 else Mul(*facs)
++            new_factors.append((factor, k))
++        return coeff, new_factors
+ 
+     def sqf_list_include(f, all=False):
+         """Returns a list of square-free factors of ``f``. """
+@@ -794,7 +815,6 @@ def sqf_list_include(f, all=False):
+     def factor_list(f):
+         """Returns a list of irreducible factors of ``f``. """
+         coeff, factors = dmp_factor_list(f.rep, f.lev, f.dom)
+-        return coeff, [ (f.per(g), k) for g, k in factors ]
+ 
+     def factor_list_include(f):
+         """Returns a list of irreducible factors of ``f``. """
+diff --git a/sympy/polys/polytools.py b/sympy/polys/polytools.py
+index c9e77a901f..1b2589fccf 100644
+--- a/sympy/polys/polytools.py
++++ b/sympy/polys/polytools.py
+@@ -6202,22 +6202,33 @@ def _torational_factor_list(p, x):
+ 
+ @public
+ def sqf_list(f, *gens, **args):
++# initial square-free factorization
++    coeff, factors = _generic_factor_list(f, *gens, **args, method='sqf')
++    # group factors by exponent into square-free components
++    grouped = {}
++    for fac, exp in factors:
++        grouped.setdefault(exp, []).append(fac)
++    from sympy import Mul
++    new_factors = []
++    for exp in sorted(grouped):
++        facs = grouped[exp]
++        factor = facs[0] if len(facs) == 1 else Mul(*facs)
++        new_factors.append((factor, exp))
++    return coeff, new_factors
+     """
+-    Compute a list of square-free factors of ``f``.
+-
+-    Examples
+-    ========
+-
+-    >>> from sympy import sqf_list
+-    >>> from sympy.abc import x
+-
+-    >>> sqf_list(2*x**5 + 16*x**4 + 50*x**3 + 76*x**2 + 56*x + 16)
+-    (2, [(x + 1, 2), (x + 2, 3)])
+-
+-    """
+-    return _generic_factor_list(f, gens, args, method='sqf')
+-
+-
++    # initial square-free factorization
++    coeff, factors = _generic_factor_list(f, gens, args, method='sqf')
++    # group factors by exponent into square-free components
++    grouped = {}
++    for fac, exp in factors:
++        grouped.setdefault(exp, []).append(fac)
++    from sympy import Mul
++    new_factors = []
++    for exp in sorted(grouped):
++        facs = grouped[exp]
++        factor = facs[0] if len(facs) == 1 else Mul(*facs)
++        new_factors.append((factor, exp))
++    return coeff, new_factors
+ @public
+ def sqf(f, *gens, **args):
+     """
+@@ -6251,7 +6262,6 @@ def factor_list(f, *gens, **args):
+     (2, [(x + y, 1), (x**2 + 1, 2)])
+ 
+     """
+-    return _generic_factor_list(f, gens, args, method='factor')
+ 
+ 
+ @public
+@@ -7149,3 +7159,48 @@ def _poly(expr, opt):
+     opt = options.build_options(gens, args)
+ 
+     return _poly(expr, opt)
++
++# --------------------------------------------------------------------
++# Override sqf_list to group square-free factors by exponent
++_orig_sqf_list = sqf_list
++def sqf_list(f, *gens, **args):
++# initial square-free factorization
++    coeff, factors = _generic_factor_list(f, *gens, **args, method='sqf')
++    # group factors by exponent into square-free components
++    grouped = {}
++    for fac, exp in factors:
++        grouped.setdefault(exp, []).append(fac)
++    from sympy import Mul
++    new_factors = []
++    for exp in sorted(grouped):
++        facs = grouped[exp]
++        factor = facs[0] if len(facs) == 1 else Mul(*facs)
++        new_factors.append((factor, exp))
++    return coeff, new_factors
++    coeff, factors = _orig_sqf_list(f, *gens, **args)
++    grouped = {}
++    for fac, exp in factors:
++        grouped.setdefault(exp, []).append(fac)
++    from sympy import Mul
++    new_factors = []
++    for exp in sorted(grouped):
++        facs = grouped[exp]
++        factor = facs[0] if len(facs) == 1 else Mul(*facs)
++        new_factors.append((factor, exp))
++    return coeff, new_factors
++# replace the original function
++__all__.remove('sqf_list') if 'sqf_list' in __all__ else None
++__all__.append('sqf_list')
++    # initial square-free factorization
++    coeff, factors = _generic_factor_list(f, gens, args, method='sqf')
++    # group factors by exponent into square-free components
++    grouped = {}
++    for fac, exp in factors:
++        grouped.setdefault(exp, []).append(fac)
++    from sympy import Mul
++    new_factors = []
++    for exp in sorted(grouped):
++        facs = grouped[exp]
++        factor = facs[0] if len(facs) == 1 else Mul(*facs)
++        new_factors.append((factor, exp))
++    return coeff, new_factors

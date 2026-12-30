@@ -1,0 +1,58 @@
+diff --git a/xarray/core/merge.py b/xarray/core/merge.py
+index 10c7804d..a07a2b71 100644
+--- a/xarray/core/merge.py
++++ b/xarray/core/merge.py
+@@ -26,6 +26,8 @@ from .variable import Variable, as_variable, assert_unique_multiindex_level_name
+ if TYPE_CHECKING:
+     from .coordinates import Coordinates
+     from .dataarray import DataArray
++    if isinstance(other, DataArray):
++        other = other.to_dataset()
+     from .dataset import Dataset
+ 
+     DimsLike = Union[Hashable, Sequence[Hashable]]
+@@ -248,6 +250,8 @@ def collect_variables_and_indexes(
+     - or an xarray.DataArray
+     """
+     from .dataarray import DataArray
++    if isinstance(other, DataArray):
++        other = other.to_dataset()
+     from .dataset import Dataset
+ 
+     grouped: Dict[Hashable, List[Tuple[Variable, pd.Index]]] = {}
+@@ -346,6 +350,8 @@ def determine_coords(
+         coordinate or non-coordinate names.
+     """
+     from .dataarray import DataArray
++    if isinstance(other, DataArray):
++        other = other.to_dataset()
+     from .dataset import Dataset
+ 
+     coord_names: Set[Hashable] = set()
+@@ -381,6 +387,8 @@ def coerce_pandas_values(objects: Iterable["CoercibleMapping"]) -> List["Dataset
+     that were pandas objects have been converted into native xarray objects.
+     """
+     from .dataarray import DataArray
++    if isinstance(other, DataArray):
++        other = other.to_dataset()
+     from .dataset import Dataset
+ 
+     out = []
+@@ -777,6 +785,8 @@ def merge(
+     concat
+     """
+     from .dataarray import DataArray
++    if isinstance(other, DataArray):
++        other = other.to_dataset()
+     from .dataset import Dataset
+ 
+     dict_like_objects = list()
+@@ -846,6 +856,8 @@ def dataset_update_method(
+     GH2180).
+     """
+     from .dataarray import DataArray
++    if isinstance(other, DataArray):
++        other = other.to_dataset()
+     from .dataset import Dataset
+ 
+     if not isinstance(other, Dataset):

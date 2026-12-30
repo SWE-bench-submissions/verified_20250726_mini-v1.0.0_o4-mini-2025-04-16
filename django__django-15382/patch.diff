@@ -1,0 +1,129 @@
+diff --git a/django/db/models/expressions.py b/django/db/models/expressions.py
+index 81f8f79c71..d2a4fc72e7 100644
+--- a/django/db/models/expressions.py
++++ b/django/db/models/expressions.py
+@@ -1210,28 +1210,28 @@ class Exists(Subquery):
+         return clone
+ 
+     def as_sql(self, compiler, connection, template=None, **extra_context):
+-        query = self.query.exists(using=connection.alias)
+-        sql, params = super().as_sql(
+-            compiler,
+-            connection,
+-            template=template,
+-            query=query,
+-            **extra_context,
++        # Handle empty subqueries: EXISTS(empty) is always false; NOT EXISTS(empty) always true.
++        query_obj = self.query.exists(using=connection.alias)
++        if query_obj.is_empty():
++            if self.negated:
++                # Always true: omit predicate
++                return '', []
++            # Always false
++            return '0 = 1', []
++        # Compile non-empty subquery without eliding inner WHERE emptiness
++        subcompiler = query_obj.get_compiler(
++            using=connection.alias,
++            connection=connection,
++            elide_empty=False,
+         )
++        subquery_sql, params = subcompiler.as_sql()
++        # Remove wrapping parentheses
++        if subquery_sql.startswith('(') and subquery_sql.endswith(')'):
++            subquery_sql = subquery_sql[1:-1]
++        sql_fragment = (template or self.template) % {'subquery': subquery_sql}
+         if self.negated:
+-            sql = 'NOT {}'.format(sql)
+-        return sql, params
+-
+-    def select_format(self, compiler, sql, params):
+-        # Wrap EXISTS() with a CASE WHEN expression if a database backend
+-        # (e.g. Oracle) doesn't support boolean expression in SELECT or GROUP
+-        # BY list.
+-        if not compiler.connection.features.supports_boolean_expr_in_select_clause:
+-            sql = 'CASE WHEN {} THEN 1 ELSE 0 END'.format(sql)
+-        return sql, params
+-
+-
+-@deconstructible(path='django.db.models.OrderBy')
++            sql_fragment = f'NOT {sql_fragment}'
++        return sql_fragment, params
+ class OrderBy(Expression):
+     template = '%(expression)s %(ordering)s'
+     conditional = False
+diff --git a/fix_exists_empty.patch b/fix_exists_empty.patch
+new file mode 100644
+index 0000000000..8560cb651d
+--- /dev/null
++++ b/fix_exists_empty.patch
+@@ -0,0 +1,39 @@
++*** Begin Patch
++*** Update File: django/db/models/expressions.py
++@@ class Exists(Subquery):
++-    def as_sql(self, compiler, connection, template=None, **extra_context):
++-        query = self.query.exists(using=connection.alias)
++-        sql, params = super().as_sql(
++-            compiler,
++-            connection,
++-            template=template,
++-            query=query,
++-            **extra_context,
++-        )
++-        if self.negated:
++-            sql = 'NOT {}'.format(sql)
++-        return sql, params
+++    def as_sql(self, compiler, connection, template=None, **extra_context):
+++        # Handle empty subqueries: EXISTS(empty) is always false; NOT EXISTS(empty) is always true.
+++        query_obj = self.query.exists(using=connection.alias)
+++        if hasattr(query_obj, 'is_empty') and query_obj.is_empty():
+++            if self.negated:
+++                # Always true: omit this predicate.
+++                return '', []
+++            # Always false.
+++            return '0 = 1', []
+++        # Compile non-empty subquery with elide_empty=False so empty inner WHERE yields "0 = 1".
+++        subcompiler = query_obj.get_compiler(
+++            using=connection.alias,
+++            connection=connection,
+++            elide_empty=False
+++        )
+++        subquery_sql, params = subcompiler.as_sql()
+++        # Strip outer parentheses if present.
+++        if subquery_sql.startswith('(') and subquery_sql.endswith(')'):
+++            subquery_sql = subquery_sql[1:-1]
+++        sql_fragment = (template or self.template) % {'subquery': subquery_sql}
+++        if self.negated:
+++            sql_fragment = f'NOT {sql_fragment}'
+++        return sql_fragment, params
++*** End Patch
+diff --git a/tmp.sed b/tmp.sed
+new file mode 100644
+index 0000000000..9c4a88166a
+--- /dev/null
++++ b/tmp.sed
+@@ -0,0 +1,25 @@
++1212,1223c\
++    def as_sql(self, compiler, connection, template=None, **extra_context):\
++        # Handle empty subqueries: EXISTS(empty) is always false; NOT EXISTS(empty) always true.\
++        query_obj = self.query.exists(using=connection.alias)\
++        if query_obj.is_empty():\
++            if self.negated:\
++                # Always true: omit predicate\
++                return '', []\
++            # Always false\
++            return '0 = 1', []\
++        # Compile non-empty subquery without eliding inner WHERE emptiness\
++        subcompiler = query_obj.get_compiler(\
++            using=connection.alias,\
++            connection=connection,\
++            elide_empty=False\
++        )\
++        subquery_sql, params = subcompiler.as_sql()\
++        # Remove wrapping parentheses\
++        if subquery_sql.startswith('(') and subquery_sql.endswith(')'):\
++            subquery_sql = subquery_sql[1:-1]\
++        sql_fragment = (template or self.template) % {'subquery': subquery_sql}\
++        if self.negated:\
++            sql_fragment = f'NOT {sql_fragment}'\
++        return sql_fragment, params
++EOF && sed -i -f tmp.sed django/db/models/expressions.py && rm tmp.sed

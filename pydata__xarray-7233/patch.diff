@@ -1,0 +1,111 @@
+diff --git a/xarray/core/rolling.py b/xarray/core/rolling.py
+index c194ec08..5ef2ce29 100644
+--- a/xarray/core/rolling.py
++++ b/xarray/core/rolling.py
+@@ -544,6 +544,23 @@ class DataArrayRolling(Rolling["DataArray"]):
+             values = values[valid]
+ 
+         attrs = self.obj.attrs if keep_attrs else {}
++        # reconstruct coordinates: coarsen those depending on dims, copy others
++
++        coords = {}
++
++        for name, coord in self.obj.coords.items():
++
++            coord_dims = [d for d in self.dim if d in coord.dims]
++
++            if coord_dims:
++
++                coords[name] = coord.coarsen(windows=self.windows, boundary=self.boundary, side=self.side, coord_func=self.coord_func).construct(window_dim=window_dim, stride=stride, fill_value=fill_value, keep_attrs=keep_attrs)
++
++            else:
++
++                coords[name] = coord.copy()
++
++        return Dataset(dataset, coords=coords, attrs=attrs).isel({d: slice(None, None, s) for d, s in zip(self.dim, strides)})
+ 
+         return DataArray(values, self.obj.coords, attrs=attrs, name=self.obj.name)
+ 
+@@ -664,6 +681,23 @@ class DatasetRolling(Rolling["Dataset"]):
+                     reduced[key].attrs = {}
+ 
+         attrs = self.obj.attrs if keep_attrs else {}
++        # reconstruct coordinates: coarsen those depending on dims, copy others
++
++        coords = {}
++
++        for name, coord in self.obj.coords.items():
++
++            coord_dims = [d for d in self.dim if d in coord.dims]
++
++            if coord_dims:
++
++                coords[name] = coord.coarsen(windows=self.windows, boundary=self.boundary, side=self.side, coord_func=self.coord_func).construct(window_dim=window_dim, stride=stride, fill_value=fill_value, keep_attrs=keep_attrs)
++
++            else:
++
++                coords[name] = coord.copy()
++
++        return Dataset(dataset, coords=coords, attrs=attrs).isel({d: slice(None, None, s) for d, s in zip(self.dim, strides)})
+         return Dataset(reduced, coords=self.obj.coords, attrs=attrs)
+ 
+     def reduce(
+@@ -754,9 +788,8 @@ class DatasetRolling(Rolling["Dataset"]):
+         keep_attrs = self._get_keep_attrs(keep_attrs)
+ 
+         if window_dim is None:
+-            if len(window_dim_kwargs) == 0:
+-                raise ValueError(
+-                    "Either window_dim or window_dim_kwargs need to be specified."
++        ds = Dataset(dataset, attrs=attrs).isel({d: slice(None, None, s) for d, s in zip(self.dim, strides)})
++        return ds.assign_coords(self.obj.coords)
+                 )
+             window_dim = {d: window_dim_kwargs[str(d)] for d in self.dim}
+ 
+@@ -787,10 +820,24 @@ class DatasetRolling(Rolling["Dataset"]):
+                 dataset[key].attrs = {}
+ 
+         attrs = self.obj.attrs if keep_attrs else {}
++        # reconstruct coordinates: coarsen those depending on dims, copy others
++
++        coords = {}
++
++        for name, coord in self.obj.coords.items():
++
++            coord_dims = [d for d in self.dim if d in coord.dims]
++
++            if coord_dims:
++
++                coords[name] = coord.coarsen(windows=self.windows, boundary=self.boundary, side=self.side, coord_func=self.coord_func).construct(window_dim=window_dim, stride=stride, fill_value=fill_value, keep_attrs=keep_attrs)
++
++            else:
++
++                coords[name] = coord.copy()
++
++        return Dataset(dataset, coords=coords, attrs=attrs).isel({d: slice(None, None, s) for d, s in zip(self.dim, strides)})
+ 
+-        return Dataset(dataset, coords=self.obj.coords, attrs=attrs).isel(
+-            {d: slice(None, None, s) for d, s in zip(self.dim, strides)}
+-        )
+ 
+ 
+ class Coarsen(CoarsenArithmetic, Generic[T_Xarray]):
+@@ -954,9 +1001,6 @@ class Coarsen(CoarsenArithmetic, Generic[T_Xarray]):
+             )
+ 
+         reshaped = Dataset()
+-        if isinstance(self.obj, DataArray):
+-            obj = self.obj._to_temp_dataset()
+-        else:
+             obj = self.obj
+ 
+         reshaped.attrs = obj.attrs if keep_attrs else {}
+@@ -973,8 +1017,6 @@ class Coarsen(CoarsenArithmetic, Generic[T_Xarray]):
+             else:
+                 reshaped[key] = var
+ 
+-        should_be_coords = set(window_dim) & set(self.obj.coords)
+-        result = reshaped.set_coords(should_be_coords)
+         if isinstance(self.obj, DataArray):
+             return self.obj._from_temp_dataset(result)
+         else:

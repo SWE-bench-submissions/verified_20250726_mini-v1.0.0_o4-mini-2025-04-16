@@ -1,0 +1,23 @@
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index 35f3c5e1ea..e40b7856b5 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -1046,6 +1046,9 @@ class Query(BaseExpression):
+         return sql, params
+ 
+     def resolve_lookup_value(self, value, can_reuse, allow_joins, simple_col):
++        from django.db.models.expressions import OuterRef
++        if isinstance(value, OuterRef):
++            return value
+         if hasattr(value, 'resolve_expression'):
+             kwargs = {'reuse': can_reuse, 'allow_joins': allow_joins}
+             if isinstance(value, F):
+@@ -1702,7 +1705,7 @@ class Query(BaseExpression):
+         handle.
+         """
+         filter_lhs, filter_rhs = filter_expr
+-        if isinstance(filter_rhs, F):
++        if not isinstance(filter_rhs, OuterRef) and isinstance(filter_rhs, F):
+             filter_expr = (filter_lhs, OuterRef(filter_rhs.name))
+         # Generate the inner query.
+         query = Query(self.model)

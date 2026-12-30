@@ -1,0 +1,1091 @@
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z '' ']'
++++ export CONDA_SHLVL=0
++++ CONDA_SHLVL=0
++++ '[' -n '' ']'
++++++ dirname /opt/miniconda3/bin/conda
+++++ dirname /opt/miniconda3/bin
++++ PATH=/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export PATH
++++ '[' -z '' ']'
++++ PS1=
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1=
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''1'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ eval 'PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''1'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=1
++++ CONDA_SHLVL=1
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''2'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_1='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++ eval 'PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''2'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_1='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=2
+++ CONDA_SHLVL=2
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_1=/opt/miniconda3
+++ CONDA_PREFIX_1=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ cd /testbed
++ git config --global --add safe.directory /testbed
++ cd /testbed
++ git status
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   pylint/lint/expand_modules.py
+	modified:   pylint/lint/pylinter.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	out.txt
+	pylint/lint/pylinter.py.orig
+	pylint/lint/pylinter.py.rej
+	tmp_test/
+
+no changes added to commit (use "git add" and/or "git commit -a")
++ git show
+commit 3c5eca2ded3dd2b59ebaf23eb289453b5d2930f0
+Author: Julthep Nandakwang <julthep@nandakwang.com>
+Date:   Tue Jun 28 02:20:09 2022 +0700
+
+    Add documentation examples for `too-many-ancestors` (#7067)
+    
+    
+    Co-authored-by: Vladyslav Krylasov <vladyslav.krylasov@gmail.com>
+    Co-authored-by: Pierre Sassoulas <pierre.sassoulas@gmail.com>
+
+diff --git a/doc/data/messages/t/too-many-ancestors/bad.py b/doc/data/messages/t/too-many-ancestors/bad.py
+new file mode 100644
+index 000000000..dfe70b83e
+--- /dev/null
++++ b/doc/data/messages/t/too-many-ancestors/bad.py
+@@ -0,0 +1,24 @@
++class Animal: ...
++class BeakyAnimal(Animal): ...
++class FurryAnimal(Animal): ...
++class Swimmer(Animal): ...
++class EggLayer(Animal): ...
++class VenomousAnimal(Animal): ...
++class ProtectedSpecie(Animal): ...
++class BeaverTailedAnimal(Animal): ...
++class Vertebrate(Animal): ...
++
++
++# max of 7 by default, can be configured
++# each edge of a diamond inheritance counts
++class Playtypus(  # [too-many-ancestors]
++    BeakyAnimal,
++    FurryAnimal,
++    Swimmer,
++    EggLayer,
++    VenomousAnimal,
++    ProtectedSpecie,
++    BeaverTailedAnimal,
++    Vertebrate,
++):
++    pass
+diff --git a/doc/data/messages/t/too-many-ancestors/details.rst b/doc/data/messages/t/too-many-ancestors/details.rst
+deleted file mode 100644
+index ab8204529..000000000
+--- a/doc/data/messages/t/too-many-ancestors/details.rst
++++ /dev/null
+@@ -1 +0,0 @@
+-You can help us make the doc better `by contributing <https://github.com/PyCQA/pylint/issues/5953>`_ !
+diff --git a/doc/data/messages/t/too-many-ancestors/good.py b/doc/data/messages/t/too-many-ancestors/good.py
+index c40beb573..5853b25c9 100644
+--- a/doc/data/messages/t/too-many-ancestors/good.py
++++ b/doc/data/messages/t/too-many-ancestors/good.py
+@@ -1 +1,33 @@
+-# This is a placeholder for correct code for this message.
++class Animal:
++    beaver_tailed: bool
++    can_swim: bool
++    has_beak: bool
++    has_fur: bool
++    has_vertebrae: bool
++    lays_egg: bool
++    protected_specie: bool
++    venomous: bool
++
++
++class Invertebrate(Animal):
++    has_vertebrae = False
++
++
++class Vertebrate(Animal):
++    has_vertebrae = True
++
++
++class Mammal(Vertebrate):
++    has_beak = False
++    has_fur = True
++    lays_egg = False
++    venomous = False
++
++
++class Playtypus(Mammal):
++    beaver_tailed = True
++    can_swim = True
++    has_beak = True
++    lays_egg = False
++    protected_specie = True
++    venomous = True
++ git -c core.fileMode=false diff 3c5eca2ded3dd2b59ebaf23eb289453b5d2930f0
+diff --git a/pylint/lint/expand_modules.py b/pylint/lint/expand_modules.py
+index 5cacc0371..3fed405f3 100644
+--- a/pylint/lint/expand_modules.py
++++ b/pylint/lint/expand_modules.py
+@@ -53,10 +53,11 @@ def _is_ignored_file(
+     ignore_list_paths_re: list[Pattern[str]],
+ ) -> bool:
+     basename = os.path.basename(element)
++    normalized_element = element.replace(os.path.sep, "/")
+     return (
+         basename in ignore_list
+         or _is_in_ignore_list_re(basename, ignore_list_re)
+-        or _is_in_ignore_list_re(element, ignore_list_paths_re)
++        or _is_in_ignore_list_re(normalized_element, ignore_list_paths_re)
+     )
+ 
+ 
+diff --git a/pylint/lint/pylinter.py b/pylint/lint/pylinter.py
+index e2bbf061e..2bd7137ff 100644
+--- a/pylint/lint/pylinter.py
++++ b/pylint/lint/pylinter.py
+@@ -65,260 +65,6 @@ from pylint.utils import ASTWalker, FileState, LinterStats, utils
+ 
+ if sys.version_info >= (3, 8):
+     from typing import Protocol
+-else:
+-    from typing_extensions import Protocol
+-
+-
+-MANAGER = astroid.MANAGER
+-
+-
+-class GetAstProtocol(Protocol):
+-    def __call__(
+-        self, filepath: str, modname: str, data: str | None = None
+-    ) -> nodes.Module:
+-        ...
+-
+-
+-def _read_stdin() -> str:
+-    # See https://github.com/python/typeshed/pull/5623 for rationale behind assertion
+-    assert isinstance(sys.stdin, TextIOWrapper)
+-    sys.stdin = TextIOWrapper(sys.stdin.detach(), encoding="utf-8")
+-    return sys.stdin.read()
+-
+-
+-def _load_reporter_by_class(reporter_class: str) -> type[BaseReporter]:
+-    qname = reporter_class
+-    module_part = astroid.modutils.get_module_part(qname)
+-    module = astroid.modutils.load_module_from_name(module_part)
+-    class_name = qname.split(".")[-1]
+-    klass = getattr(module, class_name)
+-    assert issubclass(klass, BaseReporter), f"{klass} is not a BaseReporter"
+-    return klass
+-
+-
+-# Python Linter class #########################################################
+-
+-# pylint: disable-next=consider-using-namedtuple-or-dataclass
+-MSGS: dict[str, MessageDefinitionTuple] = {
+-    "F0001": (
+-        "%s",
+-        "fatal",
+-        "Used when an error occurred preventing the analysis of a -              module (unable to find it for instance).",
+-        {"scope": WarningScope.LINE},
+-    ),
+-    "F0002": (
+-        "%s: %s",
+-        "astroid-error",
+-        "Used when an unexpected error occurred while building the "
+-        "Astroid  representation. This is usually accompanied by a "
+-        "traceback. Please report such errors !",
+-        {"scope": WarningScope.LINE},
+-    ),
+-    "F0010": (
+-        "error while code parsing: %s",
+-        "parse-error",
+-        "Used when an exception occurred while building the Astroid "
+-        "representation which could be handled by astroid.",
+-        {"scope": WarningScope.LINE},
+-    ),
+-    "F0011": (
+-        "error while parsing the configuration: %s",
+-        "config-parse-error",
+-        "Used when an exception occurred while parsing a pylint configuration file.",
+-        {"scope": WarningScope.LINE},
+-    ),
+-    "I0001": (
+-        "Unable to run raw checkers on built-in module %s",
+-        "raw-checker-failed",
+-        "Used to inform that a built-in module has not been checked "
+-        "using the raw checkers.",
+-        {"scope": WarningScope.LINE},
+-    ),
+-    "I0010": (
+-        "Unable to consider inline option %r",
+-        "bad-inline-option",
+-        "Used when an inline option is either badly formatted or can't "
+-        "be used inside modules.",
+-        {"scope": WarningScope.LINE},
+-    ),
+-    "I0011": (
+-        "Locally disabling %s (%s)",
+-        "locally-disabled",
+-        "Used when an inline option disables a message or a messages category.",
+-        {"scope": WarningScope.LINE},
+-    ),
+-    "I0013": (
+-        "Ignoring entire file",
+-        "file-ignored",
+-        "Used to inform that the file will not be checked",
+-        {"scope": WarningScope.LINE},
+-    ),
+-    "I0020": (
+-        "Suppressed %s (from line %d)",
+-        "suppressed-message",
+-        "A message was triggered on a line, but suppressed explicitly "
+-        "by a disable= comment in the file. This message is not "
+-        "generated for messages that are ignored due to configuration "
+-        "settings.",
+-        {"scope": WarningScope.LINE},
+-    ),
+-    "I0021": (
+-        "Useless suppression of %s",
+-        "useless-suppression",
+-        "Reported when a message is explicitly disabled for a line or "
+-        "a block of code, but never triggered.",
+-        {"scope": WarningScope.LINE},
+-    ),
+-    "I0022": (
+-        'Pragma "%s" is deprecated, use "%s" instead',
+-        "deprecated-pragma",
+-        "Some inline pylint options have been renamed or reworked, "
+-        "only the most recent form should be used. "
+-        "NOTE:skip-all is only available with pylint >= 0.26",
+-        {
+-            "old_names": [("I0014", "deprecated-disable-all")],
+-            "scope": WarningScope.LINE,
+-        },
+-    ),
+-    "E0001": (
+-        "%s",
+-        "syntax-error",
+-        "Used when a syntax error is raised for a module.",
+-        {"scope": WarningScope.LINE},
+-    ),
+-    "E0011": (
+-        "Unrecognized file option %r",
+-        "unrecognized-inline-option",
+-        "Used when an unknown inline option is encountered.",
+-        {"scope": WarningScope.LINE},
+-    ),
+-    "W0012": (
+-        "Unknown option value for '%s', expected a valid pylint message and got '%s'",
+-        "unknown-option-value",
+-        "Used when an unknown value is encountered for an option.",
+-        {
+-            "scope": WarningScope.LINE,
+-            "old_names": [("E0012", "bad-option-value")],
+-        },
+-    ),
+-    "R0022": (
+-        "Useless option value for '%s', %s",
+-        "useless-option-value",
+-        "Used when a value for an option that is now deleted from pylint"
+-        " is encountered.",
+-        {
+-            "scope": WarningScope.LINE,
+-            "old_names": [("E0012", "bad-option-value")],
+-        },
+-    ),
+-    "E0013": (
+-        "Plugin '%s' is impossible to load, is it installed ? ('%s')",
+-        "bad-plugin-value",
+-        "Used when a bad value is used in 'load-plugins'.",
+-        {"scope": WarningScope.LINE},
+-    ),
+-    "E0014": (
+-        "Out-of-place setting encountered in top level configuration-section '%s' : '%s'",
+-        "bad-configuration-section",
+-        "Used when we detect a setting in the top level of a toml configuration that shouldn't be there.",
+-        {"scope": WarningScope.LINE},
+-    ),
+-    "E0015": (
+-        "Unrecognized option found: %s",
+-        "unrecognized-option",
+-        "Used when we detect an option that we do not recognize.",
+-        {"scope": WarningScope.LINE},
+-    ),
+-}
+-
+-
+-# pylint: disable=too-many-instance-attributes,too-many-public-methods
+-class PyLinter(
+-    _ArgumentsManager,
+-    _MessageStateHandler,
+-    reporters.ReportsHandlerMixIn,
+-    checkers.BaseChecker,
+-):
+-    """Lint Python modules using external checkers.
+-
+-    This is the main checker controlling the other ones and the reports
+-    generation. It is itself both a raw checker and an astroid checker in order
+-    to:
+-    * handle message activation / deactivation at the module level
+-    * handle some basic but necessary stats' data (number of classes, methods...)
+-
+-    IDE plugin developers: you may have to call
+-    `astroid.MANAGER.clear_cache()` across runs if you want
+-    to ensure the latest code version is actually checked.
+-
+-    This class needs to support pickling for parallel linting to work. The exception
+-    is reporter member; see check_parallel function for more details.
+-    """
+-
+-    name = MAIN_CHECKER_NAME
+-    msgs = MSGS
+-    # Will be used like this : datetime.now().strftime(crash_file_path)
+-    crash_file_path: str = "pylint-crash-%Y-%m-%d-%H.txt"
+-
+-    option_groups_descs = {
+-        "Messages control": "Options controlling analysis messages",
+-        "Reports": "Options related to output formatting and reporting",
+-    }
+-
+-    def __init__(
+-        self,
+-        options: Options = (),
+-        reporter: reporters.BaseReporter | reporters.MultiReporter | None = None,
+-        option_groups: tuple[tuple[str, str], ...] = (),
+-        # TODO: Deprecate passing the pylintrc parameter
+-        pylintrc: str | None = None,  # pylint: disable=unused-argument
+-    ) -> None:
+-        _ArgumentsManager.__init__(self, prog="pylint")
+-        _MessageStateHandler.__init__(self, self)
+-
+-        # Some stuff has to be done before initialization of other ancestors...
+-        # messages store / checkers / reporter / astroid manager
+-
+-        # Attributes for reporters
+-        self.reporter: reporters.BaseReporter | reporters.MultiReporter
+-        if reporter:
+-            self.set_reporter(reporter)
+-        else:
+-            self.set_reporter(TextReporter())
+-        self._reporters: dict[str, type[reporters.BaseReporter]] = {}
+-        """Dictionary of possible but non-initialized reporters."""
+-
+-        # Attributes for checkers and plugins
+-        self._checkers: defaultdict[
+-            str, list[checkers.BaseChecker]
+-        ] = collections.defaultdict(list)
+-        """Dictionary of registered and initialized checkers."""
+-        self._dynamic_plugins: set[str] = set()
+-        """Set of loaded plugin names."""
+-
+-        # Attributes related to registering messages and their handling
+-        self.msgs_store = MessageDefinitionStore()
+-        self.msg_status = 0
+-        self._by_id_managed_msgs: list[ManagedMessage] = []
+-
+-        # Attributes related to visiting files
+-        self.file_state = FileState("", self.msgs_store, is_base_filestate=True)
+-        self.current_name: str | None = None
+-        self.current_file: str | None = None
+-        self._ignore_file = False
+-
+-        # Attributes related to stats
+-        self.stats = LinterStats()
+-
+-        # Attributes related to (command-line) options and their parsing
+-        self.options: Options = options + _make_linter_options(self)
+-        for opt_group in option_groups:
+-            self.option_groups_descs[opt_group[0]] = opt_group[1]
+-        self._option_groups: tuple[tuple[str, str], ...] = option_groups + (
+-            ("Messages control", "Options controlling analysis messages"),
+-            ("Reports", "Options related to output formatting and reporting"),
+-        )
+         self.fail_on_symbols: list[str] = []
+         """List of message symbols on which pylint should fail, set by --fail-on."""
+         self._error_mode = False
+@@ -414,126 +160,6 @@ class PyLinter(
+                     close_output_files,
+                 )
+             )
+-        else:
+-            self.set_reporter(sub_reporters[0])
+-
+-    def _load_reporter_by_name(self, reporter_name: str) -> reporters.BaseReporter:
+-        name = reporter_name.lower()
+-        if name in self._reporters:
+-            return self._reporters[name]()
+-
+-        try:
+-            reporter_class = _load_reporter_by_class(reporter_name)
+-        except (ImportError, AttributeError, AssertionError) as e:
+-            raise exceptions.InvalidReporterError(name) from e
+-        else:
+-            return reporter_class()
+-
+-    def set_reporter(
+-        self, reporter: reporters.BaseReporter | reporters.MultiReporter
+-    ) -> None:
+-        """Set the reporter used to display messages and reports."""
+-        self.reporter = reporter
+-        reporter.linter = self
+-
+-    def register_reporter(self, reporter_class: type[reporters.BaseReporter]) -> None:
+-        """Registers a reporter class on the _reporters attribute."""
+-        self._reporters[reporter_class.name] = reporter_class
+-
+-    def report_order(self) -> list[BaseChecker]:
+-        reports = sorted(self._reports, key=lambda x: getattr(x, "name", ""))
+-        try:
+-            # Remove the current reporter and add it
+-            # at the end of the list.
+-            reports.pop(reports.index(self))
+-        except ValueError:
+-            pass
+-        else:
+-            reports.append(self)
+-        return reports
+-
+-    # checkers manipulation methods ############################################
+-
+-    def register_checker(self, checker: checkers.BaseChecker) -> None:
+-        """This method auto registers the checker."""
+-        self._checkers[checker.name].append(checker)
+-        for r_id, r_title, r_cb in checker.reports:
+-            self.register_report(r_id, r_title, r_cb, checker)
+-        if hasattr(checker, "msgs"):
+-            self.msgs_store.register_messages_from_checker(checker)
+-        # Register the checker, but disable all of its messages.
+-        if not getattr(checker, "enabled", True):
+-            self.disable(checker.name)
+-
+-    def enable_fail_on_messages(self) -> None:
+-        """Enable 'fail on' msgs.
+-
+-        Convert values in config.fail_on (which might be msg category, msg id,
+-        or symbol) to specific msgs, then enable and flag them for later.
+-        """
+-        fail_on_vals = self.config.fail_on
+-        if not fail_on_vals:
+-            return
+-
+-        fail_on_cats = set()
+-        fail_on_msgs = set()
+-        for val in fail_on_vals:
+-            # If value is a category, add category, else add message
+-            if val in MSG_TYPES:
+-                fail_on_cats.add(val)
+-            else:
+-                fail_on_msgs.add(val)
+-
+-        # For every message in every checker, if cat or msg flagged, enable check
+-        for all_checkers in self._checkers.values():
+-            for checker in all_checkers:
+-                for msg in checker.messages:
+-                    if msg.msgid in fail_on_msgs or msg.symbol in fail_on_msgs:
+-                        # message id/symbol matched, enable and flag it
+-                        self.enable(msg.msgid)
+-                        self.fail_on_symbols.append(msg.symbol)
+-                    elif msg.msgid[0] in fail_on_cats:
+-                        # message starts with a category value, flag (but do not enable) it
+-                        self.fail_on_symbols.append(msg.symbol)
+-
+-    def any_fail_on_issues(self) -> bool:
+-        return any(x in self.fail_on_symbols for x in self.stats.by_msg.keys())
+-
+-    def disable_reporters(self) -> None:
+-        """Disable all reporters."""
+-        for _reporters in self._reports.values():
+-            for report_id, _, _ in _reporters:
+-                self.disable_report(report_id)
+-
+-    def _parse_error_mode(self) -> None:
+-        """Parse the current state of the error mode.
+-
+-        Error mode: enable only errors; no reports, no persistent.
+-        """
+-        if not self._error_mode:
+-            return
+-
+-        self.disable_noerror_messages()
+-        self.disable("miscellaneous")
+-        self.set_option("reports", False)
+-        self.set_option("persistent", False)
+-        self.set_option("score", False)
+-
+-    # code checking methods ###################################################
+-
+-    def get_checkers(self) -> list[BaseChecker]:
+-        """Return all available checkers as an ordered list."""
+-        return sorted(c for _checkers in self._checkers.values() for c in _checkers)
+-
+-    def get_checker_names(self) -> list[str]:
+-        """Get all the checker names that this linter knows about."""
+-        return sorted(
+-            {
+-                checker.name
+-                for checker in self.get_checkers()
+-                if checker.name != MAIN_CHECKER_NAME
+-            }
+-        )
+ 
+     def prepare_checkers(self) -> list[BaseChecker]:
+         """Return checkers needed for activated messages and reports."""
+@@ -609,30 +235,21 @@ class PyLinter(
+                     if "__init__.py" in files:
+                         skip_subtrees.append(root)
+                         yield root
+-                    else:
+-                        yield from (
+-                            os.path.join(root, file)
+-                            for file in files
+-                            if file.endswith(".py")
+-                        )
+-            else:
+-                yield something
+-
+-    def check(self, files_or_modules: Sequence[str] | str) -> None:
+-        """Main checking entry: check a list of files or modules from their name.
+-
+-        files_or_modules is either a string or list of strings presenting modules to check.
+-        """
+-        self.initialize()
+-        if not isinstance(files_or_modules, (list, tuple)):
+-            # TODO: 3.0: Remove deprecated typing and update docstring
+-            warnings.warn(
+-                "In pylint 3.0, the checkers check function will only accept sequence of string",
+-                DeprecationWarning,
+-            )
+             files_or_modules = (files_or_modules,)  # type: ignore[assignment]
+         if self.config.recursive:
+-            files_or_modules = tuple(self._discover_files(files_or_modules))
++            files_or_modules = tuple(
++                f for f in files_or_modules if not _is_ignored_file(f, self.config.ignore, self.config.ignore_patterns, self.config.ignore_paths)
++            )
++            files = list(self._discover_files(files_or_modules))
++            files_or_modules = tuple(
++                f for f in files
++                if not _is_ignored_file(
++                    f,
++                    self.config.ignore,
++                    self.config.ignore_patterns,
++                    self.config.ignore_paths,
++                )
++            )
+         if self.config.from_stdin:
+             if len(files_or_modules) != 1:
+                 raise exceptions.InvalidArgsError(
+@@ -650,13 +267,6 @@ class PyLinter(
+                 self._check_files(
+                     self.get_ast, self._iterate_file_descrs(files_or_modules)
+                 )
+-        else:
+-            check_parallel(
+-                self,
+-                self.config.jobs,
+-                self._iterate_file_descrs(files_or_modules),
+-                files_or_modules,
+-            )
+ 
+     def check_single_file(self, name: str, filepath: str, modname: str) -> None:
+         warnings.warn(
+@@ -694,47 +304,6 @@ class PyLinter(
+                     if isinstance(ex, AstroidError):
+                         symbol = "astroid-error"
+                         self.add_message(symbol, args=(file.filepath, msg))
+-                    else:
+-                        symbol = "fatal"
+-                        self.add_message(symbol, args=msg)
+-
+-    def _check_file(
+-        self,
+-        get_ast: GetAstProtocol,
+-        check_astroid_module: Callable[[nodes.Module], bool | None],
+-        file: FileItem,
+-    ) -> None:
+-        """Check a file using the passed utility functions (get_ast and
+-        check_astroid_module).
+-
+-        :param callable get_ast: callable returning AST from defined file taking the following arguments
+-        - filepath: path to the file to check
+-        - name: Python module name
+-        :param callable check_astroid_module: callable checking an AST taking the following arguments
+-        - ast: AST of the module
+-        :param FileItem file: data about the file
+-        :raises AstroidError: for any failures stemming from astroid
+-        """
+-        self.set_current_module(file.name, file.filepath)
+-        # get the module representation
+-        ast_node = get_ast(file.filepath, file.name)
+-        if ast_node is None:
+-            return
+-
+-        self._ignore_file = False
+-
+-        self.file_state = FileState(file.modpath, self.msgs_store, ast_node)
+-        # fix the current file (if the source file was not available or
+-        # if it's actually a c extension)
+-        self.current_file = ast_node.file
+-        try:
+-            check_astroid_module(ast_node)
+-        except Exception as e:  # pragma: no cover
+-            raise astroid.AstroidError from e
+-        # warn about spurious inline messages handling
+-        spurious_messages = self.file_state.iter_spurious_suppression_messages(
+-            self.msgs_store
+-        )
+         for msgid, line, args in spurious_messages:
+             self.add_message(msgid, line, None, args)
+ 
+@@ -985,31 +554,6 @@ class PyLinter(
+ 
+         if not node.pure_python:
+             self.add_message("raw-checker-failed", args=node.name)
+-        else:
+-            # assert astroid.file.endswith('.py')
+-            # Parse module/block level option pragma's
+-            self.process_tokens(tokens)
+-            if self._ignore_file:
+-                return False
+-            # run raw and tokens checkers
+-            for raw_checker in rawcheckers:
+-                raw_checker.process_module(node)
+-            for token_checker in tokencheckers:
+-                token_checker.process_tokens(tokens)
+-        # generate events to astroid checkers
+-        walker.walk(node)
+-        return True
+-
+-    def open(self) -> None:
+-        """Initialize counters."""
+-        self.stats = LinterStats()
+-        MANAGER.always_load_extensions = self.config.unsafe_load_any_extension
+-        MANAGER.max_inferable_values = self.config.limit_inference_results
+-        MANAGER.extension_package_whitelist.update(self.config.extension_pkg_allow_list)
+-        if self.config.extension_pkg_whitelist:
+-            MANAGER.extension_package_whitelist.update(
+-                self.config.extension_pkg_whitelist
+-            )
+         self.stats.reset_message_count()
+         self._ignore_paths = self.linter.config.ignore_paths
+ 
+@@ -1031,105 +575,6 @@ class PyLinter(
+             self.reporter.on_close(self.stats, previous_stats)
+             if self.config.reports:
+                 sect = self.make_reports(self.stats, previous_stats)
+-            else:
+-                sect = report_nodes.Section()
+-
+-            if self.config.reports:
+-                self.reporter.display_reports(sect)
+-            score_value = self._report_evaluation()
+-            # save results if persistent run
+-            if self.config.persistent:
+-                save_results(self.stats, self.file_state.base_name)
+-        else:
+-            self.reporter.on_close(self.stats, LinterStats())
+-            score_value = None
+-        return score_value
+-
+-    def _report_evaluation(self) -> int | None:
+-        """Make the global evaluation report."""
+-        # check with at least check 1 statements (usually 0 when there is a
+-        # syntax error preventing pylint from further processing)
+-        note = None
+-        # TODO: 3.0: Remove assertion
+-        assert self.file_state.base_name is not None
+-        previous_stats = load_results(self.file_state.base_name)
+-        if self.stats.statement == 0:
+-            return note
+-
+-        # get a global note for the code
+-        evaluation = self.config.evaluation
+-        try:
+-            stats_dict = {
+-                "fatal": self.stats.fatal,
+-                "error": self.stats.error,
+-                "warning": self.stats.warning,
+-                "refactor": self.stats.refactor,
+-                "convention": self.stats.convention,
+-                "statement": self.stats.statement,
+-                "info": self.stats.info,
+-            }
+-            note = eval(evaluation, {}, stats_dict)  # pylint: disable=eval-used
+-        except Exception as ex:  # pylint: disable=broad-except
+-            msg = f"An exception occurred while rating: {ex}"
+-        else:
+-            self.stats.global_note = note
+-            msg = f"Your code has been rated at {note:.2f}/10"
+-            if previous_stats:
+-                pnote = previous_stats.global_note
+-                if pnote is not None:
+-                    msg += f" (previous run: {pnote:.2f}/10, {note - pnote:+.2f})"
+-
+-        if self.config.score:
+-            sect = report_nodes.EvaluationSection(msg)
+-            self.reporter.display_reports(sect)
+-        return note
+-
+-    def _add_one_message(
+-        self,
+-        message_definition: MessageDefinition,
+-        line: int | None,
+-        node: nodes.NodeNG | None,
+-        args: Any | None,
+-        confidence: interfaces.Confidence | None,
+-        col_offset: int | None,
+-        end_lineno: int | None,
+-        end_col_offset: int | None,
+-    ) -> None:
+-        """After various checks have passed a single Message is
+-        passed to the reporter and added to stats.
+-        """
+-        message_definition.check_message_definition(line, node)
+-
+-        # Look up "location" data of node if not yet supplied
+-        if node:
+-            if node.position:
+-                if not line:
+-                    line = node.position.lineno
+-                if not col_offset:
+-                    col_offset = node.position.col_offset
+-                if not end_lineno:
+-                    end_lineno = node.position.end_lineno
+-                if not end_col_offset:
+-                    end_col_offset = node.position.end_col_offset
+-            else:
+-                if not line:
+-                    line = node.fromlineno
+-                if not col_offset:
+-                    col_offset = node.col_offset
+-                if not end_lineno:
+-                    end_lineno = node.end_lineno
+-                if not end_col_offset:
+-                    end_col_offset = node.end_col_offset
+-
+-        # should this message be displayed
+-        if not self.is_message_enabled(message_definition.msgid, line, confidence):
+-            self.file_state.handle_ignored_message(
+-                self._get_message_state_scope(
+-                    message_definition.msgid, line, confidence
+-                ),
+-                message_definition.msgid,
+-                line,
+-            )
+             return
+ 
+         # update stats
+@@ -1153,31 +598,6 @@ class PyLinter(
+         if node is None:
+             module, obj = self.current_name, ""
+             abspath = self.current_file
+-        else:
+-            module, obj = utils.get_module_and_frameid(node)
+-            abspath = node.root().file
+-        if abspath is not None:
+-            path = abspath.replace(self.reporter.path_strip_prefix, "", 1)
+-        else:
+-            path = "configuration"
+-        # add the message
+-        self.reporter.handle_message(
+-            Message(
+-                message_definition.msgid,
+-                message_definition.symbol,
+-                MessageLocationTuple(
+-                    abspath or "",
+-                    path,
+-                    module or "",
+-                    obj,
+-                    line or 1,
+-                    col_offset or 0,
+-                    end_lineno,
+-                    end_col_offset,
+-                ),
+-                msg,
+-                confidence,
+-            )
+         )
+ 
+     def add_message(
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z x ']'
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1='(testbed) '
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''3'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_PREFIX_2='''/opt/miniconda3/envs/testbed'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ eval 'PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''3'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_PREFIX_2='''/opt/miniconda3/envs/testbed'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=3
++++ CONDA_SHLVL=3
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''4'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_3='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++ eval 'PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''4'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_3='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=4
+++ CONDA_SHLVL=4
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_3=/opt/miniconda3
+++ CONDA_PREFIX_3=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ python -m pip install -e .
+Obtaining file:///testbed
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Requirement already satisfied: dill>=0.2 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pylint==2.15.0.dev0) (0.3.9)
+Requirement already satisfied: platformdirs>=2.2.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pylint==2.15.0.dev0) (4.3.6)
+Requirement already satisfied: astroid<=2.12.0-dev0,>=2.11.6 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pylint==2.15.0.dev0) (2.11.7)
+Requirement already satisfied: isort<6,>=4.2.5 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pylint==2.15.0.dev0) (5.10.1)
+Requirement already satisfied: mccabe<0.8,>=0.6 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pylint==2.15.0.dev0) (0.7.0)
+Requirement already satisfied: tomlkit>=0.10.1 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pylint==2.15.0.dev0) (0.13.2)
+Requirement already satisfied: typing-extensions>=3.10.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pylint==2.15.0.dev0) (4.12.2)
+Requirement already satisfied: tomli>=1.1.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pylint==2.15.0.dev0) (2.0.2)
+Requirement already satisfied: lazy-object-proxy>=1.4.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from astroid<=2.12.0-dev0,>=2.11.6->pylint==2.15.0.dev0) (1.10.0)
+Requirement already satisfied: wrapt<2,>=1.11 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from astroid<=2.12.0-dev0,>=2.11.6->pylint==2.15.0.dev0) (1.16.0)
+Requirement already satisfied: setuptools>=20.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from astroid<=2.12.0-dev0,>=2.11.6->pylint==2.15.0.dev0) (75.1.0)
+Installing collected packages: pylint
+  Attempting uninstall: pylint
+    Found existing installation: pylint 2.15.0.dev0
+    Uninstalling pylint-2.15.0.dev0:
+      Successfully uninstalled pylint-2.15.0.dev0
+  DEPRECATION: Legacy editable install of pylint==2.15.0.dev0 from file:///testbed (setup.py develop) is deprecated. pip 25.0 will enforce this behaviour change. A possible replacement is to add a pyproject.toml or enable --use-pep517, and use setuptools >= 64. If the resulting installation is not behaving as expected, try using --config-settings editable_mode=compat. Please consult the setuptools documentation for more information. Discussion can be found at https://github.com/pypa/pip/issues/11457
+  Running setup.py develop for pylint
+Successfully installed pylint
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
++ git checkout 3c5eca2ded3dd2b59ebaf23eb289453b5d2930f0 tests/test_self.py
+Updated 0 paths from bd33b01d1
++ git apply -v -
+Checking patch tests/test_self.py...
+Applied patch tests/test_self.py cleanly.
++ : '>>>>> Start Test Output'
++ pytest -rA tests/test_self.py
+/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/_pytest/config/__init__.py:331: PluggyTeardownRaisedWarning: A plugin raised an exception during an old-style hookwrapper teardown.
+Plugin: helpconfig, Hook: pytest_cmdline_parse
+ConftestImportFailure: IndentationError: unexpected indent (pylinter.py, line 68) (from /testbed/tests/conftest.py)
+For more information see https://pluggy.readthedocs.io/en/stable/api_reference.html#pluggy.PluggyTeardownRaisedWarning
+  config = pluginmanager.hook.pytest_cmdline_parse(
+ImportError while loading conftest '/testbed/tests/conftest.py'.
+tests/conftest.py:15: in <module>
+    from pylint.lint import PyLinter
+pylint/lint/__init__.py:22: in <module>
+    from pylint.lint.pylinter import PyLinter
+E     File "/testbed/pylint/lint/pylinter.py", line 68
+E       self.fail_on_symbols: list[str] = []
+E   IndentationError: unexpected indent
++ : '>>>>> End Test Output'
++ git checkout 3c5eca2ded3dd2b59ebaf23eb289453b5d2930f0 tests/test_self.py
+Updated 1 path from bd33b01d1

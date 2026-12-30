@@ -1,0 +1,20 @@
+diff --git a/lib/matplotlib/__init__.py b/lib/matplotlib/__init__.py
+index c268a56724..9d94bd07c8 100644
+--- a/lib/matplotlib/__init__.py
++++ b/lib/matplotlib/__init__.py
+@@ -1175,9 +1175,12 @@ def get_backend():
+     --------
+     matplotlib.use
+     """
+-    return rcParams['backend']
+-
+-
++    # Get the raw backend without invoking __getitem__ side-effects
++    backend = dict.__getitem__(rcParams, 'backend')
++    # If still the auto sentinel, return the resolved backend
++    if backend is rcsetup._auto_backend_sentinel:
++        return rcParamsOrig['backend']
++    return backend
+ def interactive(b):
+     """
+     Set whether to redraw after every plotting command (e.g. `.pyplot.xlabel`).

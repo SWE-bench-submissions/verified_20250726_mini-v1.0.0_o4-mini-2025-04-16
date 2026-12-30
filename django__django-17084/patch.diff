@@ -1,0 +1,21 @@
+diff --git a/django/db/models/query.py b/django/db/models/query.py
+index 395ba6e404..5eab1cb4c0 100644
+--- a/django/db/models/query.py
++++ b/django/db/models/query.py
+@@ -581,6 +581,16 @@ class QuerySet(AltersData):
+                 raise TypeError("Complex aggregates require an alias")
+             kwargs[arg.default_alias] = arg
+ 
++        from django.db.models.expressions import Window
++        def _has_window(expr):
++            if isinstance(expr, Window):
++                return True
++            for subexpr in expr.get_source_expressions():
++                if _has_window(subexpr):
++                    return True
++            return False
++        if any(_has_window(expr) for expr in kwargs.values()):
++            raise ValueError("aggregate() queries can't contain window expressions since Django 4.2")
+         return self.query.chain().get_aggregation(self.db, kwargs)
+ 
+     async def aaggregate(self, *args, **kwargs):

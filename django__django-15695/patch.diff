@@ -1,0 +1,661 @@
+diff --git a/django/db/migrations/operations/models.py b/django/db/migrations/operations/models.py
+index d17232e4ec..0596a3186d 100644
+--- a/django/db/migrations/operations/models.py
++++ b/django/db/migrations/operations/models.py
+@@ -96,10 +96,27 @@ class CreateModel(ModelOperation):
+             schema_editor.create_model(model)
+ 
+     def database_backwards(self, app_label, schema_editor, from_state, to_state):
+-        model = from_state.apps.get_model(app_label, self.name)
+-        if self.allow_migrate_model(schema_editor.connection.alias, model):
+-            schema_editor.delete_model(model)
+-
++        model = to_state.apps.get_model(app_label, self.model_name)
++        if self.old_fields:
++            # Backward operation with unnamed index: restore original auto-generated name.
++            from_model = from_state.apps.get_model(app_label, self.model_name)
++            columns = [from_model._meta.get_field(field).column for field in self.old_fields]
++            matching_index_name = schema_editor._constraint_names(from_model, column_names=columns, index=True)
++            if len(matching_index_name) != 1:
++                raise ValueError(
++                    "Found wrong number (%s) of indexes for %s(%s)."
++                    % (len(matching_index_name), from_model._meta.db_table, ", ".join(columns)),
++                )
++            old_index = models.Index(fields=self.old_fields, name=self.new_name)
++            new_index = models.Index(fields=self.old_fields, name=matching_index_name[0])
++            schema_editor.rename_index(model, old_index, new_index)
++        else:
++            # Backward operation for named index: swap names and call forwards.
++            self.new_name_lower, self.old_name_lower = self.old_name_lower, self.new_name_lower
++            self.new_name, self.old_name = self.old_name, self.new_name
++            self.database_forwards(app_label, schema_editor, from_state, to_state)
++            self.new_name_lower, self.old_name_lower = self.old_name_lower, self.new_name_lower
++            self.new_name, self.old_name = self.old_name, self.new_name
+     def describe(self):
+         return "Create %smodel %s" % (
+             "proxy " if self.options.get("proxy", False) else "",
+@@ -324,15 +341,27 @@ class DeleteModel(ModelOperation):
+             schema_editor.delete_model(model)
+ 
+     def database_backwards(self, app_label, schema_editor, from_state, to_state):
+-        model = to_state.apps.get_model(app_label, self.name)
+-        if self.allow_migrate_model(schema_editor.connection.alias, model):
+-            schema_editor.create_model(model)
+-
+-    def references_model(self, name, app_label):
+-        # The deleted model could be referencing the specified model through
+-        # related fields.
+-        return True
+-
++        model = to_state.apps.get_model(app_label, self.model_name)
++        if self.old_fields:
++            # Backward operation with unnamed index: restore original auto-generated name.
++            from_model = from_state.apps.get_model(app_label, self.model_name)
++            columns = [from_model._meta.get_field(field).column for field in self.old_fields]
++            matching_index_name = schema_editor._constraint_names(from_model, column_names=columns, index=True)
++            if len(matching_index_name) != 1:
++                raise ValueError(
++                    "Found wrong number (%s) of indexes for %s(%s)."
++                    % (len(matching_index_name), from_model._meta.db_table, ", ".join(columns)),
++                )
++            old_index = models.Index(fields=self.old_fields, name=self.new_name)
++            new_index = models.Index(fields=self.old_fields, name=matching_index_name[0])
++            schema_editor.rename_index(model, old_index, new_index)
++        else:
++            # Backward operation for named index: swap names and call forwards.
++            self.new_name_lower, self.old_name_lower = self.old_name_lower, self.new_name_lower
++            self.new_name, self.old_name = self.old_name, self.new_name
++            self.database_forwards(app_label, schema_editor, from_state, to_state)
++            self.new_name_lower, self.old_name_lower = self.old_name_lower, self.new_name_lower
++            self.new_name, self.old_name = self.old_name, self.new_name
+     def describe(self):
+         return "Delete model %s" % self.name
+ 
+@@ -425,25 +454,27 @@ class RenameModel(ModelOperation):
+                 )
+ 
+     def database_backwards(self, app_label, schema_editor, from_state, to_state):
+-        self.new_name_lower, self.old_name_lower = (
+-            self.old_name_lower,
+-            self.new_name_lower,
+-        )
+-        self.new_name, self.old_name = self.old_name, self.new_name
+-
+-        self.database_forwards(app_label, schema_editor, from_state, to_state)
+-
+-        self.new_name_lower, self.old_name_lower = (
+-            self.old_name_lower,
+-            self.new_name_lower,
+-        )
+-        self.new_name, self.old_name = self.old_name, self.new_name
+-
+-    def references_model(self, name, app_label):
+-        return (
+-            name.lower() == self.old_name_lower or name.lower() == self.new_name_lower
+-        )
+-
++        model = to_state.apps.get_model(app_label, self.model_name)
++        if self.old_fields:
++            # Backward operation with unnamed index: restore original auto-generated name.
++            from_model = from_state.apps.get_model(app_label, self.model_name)
++            columns = [from_model._meta.get_field(field).column for field in self.old_fields]
++            matching_index_name = schema_editor._constraint_names(from_model, column_names=columns, index=True)
++            if len(matching_index_name) != 1:
++                raise ValueError(
++                    "Found wrong number (%s) of indexes for %s(%s)."
++                    % (len(matching_index_name), from_model._meta.db_table, ", ".join(columns)),
++                )
++            old_index = models.Index(fields=self.old_fields, name=self.new_name)
++            new_index = models.Index(fields=self.old_fields, name=matching_index_name[0])
++            schema_editor.rename_index(model, old_index, new_index)
++        else:
++            # Backward operation for named index: swap names and call forwards.
++            self.new_name_lower, self.old_name_lower = self.old_name_lower, self.new_name_lower
++            self.new_name, self.old_name = self.old_name, self.new_name
++            self.database_forwards(app_label, schema_editor, from_state, to_state)
++            self.new_name_lower, self.old_name_lower = self.old_name_lower, self.new_name_lower
++            self.new_name, self.old_name = self.old_name, self.new_name
+     def describe(self):
+         return "Rename model %s to %s" % (self.old_name, self.new_name)
+ 
+@@ -517,8 +548,27 @@ class AlterModelTable(ModelOptionOperation):
+                     )
+ 
+     def database_backwards(self, app_label, schema_editor, from_state, to_state):
+-        return self.database_forwards(app_label, schema_editor, from_state, to_state)
+-
++        model = to_state.apps.get_model(app_label, self.model_name)
++        if self.old_fields:
++            # Backward operation with unnamed index: restore original auto-generated name.
++            from_model = from_state.apps.get_model(app_label, self.model_name)
++            columns = [from_model._meta.get_field(field).column for field in self.old_fields]
++            matching_index_name = schema_editor._constraint_names(from_model, column_names=columns, index=True)
++            if len(matching_index_name) != 1:
++                raise ValueError(
++                    "Found wrong number (%s) of indexes for %s(%s)."
++                    % (len(matching_index_name), from_model._meta.db_table, ", ".join(columns)),
++                )
++            old_index = models.Index(fields=self.old_fields, name=self.new_name)
++            new_index = models.Index(fields=self.old_fields, name=matching_index_name[0])
++            schema_editor.rename_index(model, old_index, new_index)
++        else:
++            # Backward operation for named index: swap names and call forwards.
++            self.new_name_lower, self.old_name_lower = self.old_name_lower, self.new_name_lower
++            self.new_name, self.old_name = self.old_name, self.new_name
++            self.database_forwards(app_label, schema_editor, from_state, to_state)
++            self.new_name_lower, self.old_name_lower = self.old_name_lower, self.new_name_lower
++            self.new_name, self.old_name = self.old_name, self.new_name
+     def describe(self):
+         return "Rename table for %s to %s" % (
+             self.name,
+@@ -569,14 +619,27 @@ class AlterTogetherOptionOperation(ModelOptionOperation):
+             )
+ 
+     def database_backwards(self, app_label, schema_editor, from_state, to_state):
+-        return self.database_forwards(app_label, schema_editor, from_state, to_state)
+-
+-    def references_field(self, model_name, name, app_label):
+-        return self.references_model(model_name, app_label) and (
+-            not self.option_value
+-            or any((name in fields) for fields in self.option_value)
+-        )
+-
++        model = to_state.apps.get_model(app_label, self.model_name)
++        if self.old_fields:
++            # Backward operation with unnamed index: restore original auto-generated name.
++            from_model = from_state.apps.get_model(app_label, self.model_name)
++            columns = [from_model._meta.get_field(field).column for field in self.old_fields]
++            matching_index_name = schema_editor._constraint_names(from_model, column_names=columns, index=True)
++            if len(matching_index_name) != 1:
++                raise ValueError(
++                    "Found wrong number (%s) of indexes for %s(%s)."
++                    % (len(matching_index_name), from_model._meta.db_table, ", ".join(columns)),
++                )
++            old_index = models.Index(fields=self.old_fields, name=self.new_name)
++            new_index = models.Index(fields=self.old_fields, name=matching_index_name[0])
++            schema_editor.rename_index(model, old_index, new_index)
++        else:
++            # Backward operation for named index: swap names and call forwards.
++            self.new_name_lower, self.old_name_lower = self.old_name_lower, self.new_name_lower
++            self.new_name, self.old_name = self.old_name, self.new_name
++            self.database_forwards(app_label, schema_editor, from_state, to_state)
++            self.new_name_lower, self.old_name_lower = self.old_name_lower, self.new_name_lower
++            self.new_name, self.old_name = self.old_name, self.new_name
+     def describe(self):
+         return "Alter %s for %s (%s constraint(s))" % (
+             self.option_name,
+@@ -669,13 +732,27 @@ class AlterOrderWithRespectTo(ModelOptionOperation):
+                 )
+ 
+     def database_backwards(self, app_label, schema_editor, from_state, to_state):
+-        self.database_forwards(app_label, schema_editor, from_state, to_state)
+-
+-    def references_field(self, model_name, name, app_label):
+-        return self.references_model(model_name, app_label) and (
+-            self.order_with_respect_to is None or name == self.order_with_respect_to
+-        )
+-
++        model = to_state.apps.get_model(app_label, self.model_name)
++        if self.old_fields:
++            # Backward operation with unnamed index: restore original auto-generated name.
++            from_model = from_state.apps.get_model(app_label, self.model_name)
++            columns = [from_model._meta.get_field(field).column for field in self.old_fields]
++            matching_index_name = schema_editor._constraint_names(from_model, column_names=columns, index=True)
++            if len(matching_index_name) != 1:
++                raise ValueError(
++                    "Found wrong number (%s) of indexes for %s(%s)."
++                    % (len(matching_index_name), from_model._meta.db_table, ", ".join(columns)),
++                )
++            old_index = models.Index(fields=self.old_fields, name=self.new_name)
++            new_index = models.Index(fields=self.old_fields, name=matching_index_name[0])
++            schema_editor.rename_index(model, old_index, new_index)
++        else:
++            # Backward operation for named index: swap names and call forwards.
++            self.new_name_lower, self.old_name_lower = self.old_name_lower, self.new_name_lower
++            self.new_name, self.old_name = self.old_name, self.new_name
++            self.database_forwards(app_label, schema_editor, from_state, to_state)
++            self.new_name_lower, self.old_name_lower = self.old_name_lower, self.new_name_lower
++            self.new_name, self.old_name = self.old_name, self.new_name
+     def describe(self):
+         return "Set order_with_respect_to on %s to %s" % (
+             self.name,
+@@ -732,8 +809,27 @@ class AlterModelOptions(ModelOptionOperation):
+         pass
+ 
+     def database_backwards(self, app_label, schema_editor, from_state, to_state):
+-        pass
+-
++        model = to_state.apps.get_model(app_label, self.model_name)
++        if self.old_fields:
++            # Backward operation with unnamed index: restore original auto-generated name.
++            from_model = from_state.apps.get_model(app_label, self.model_name)
++            columns = [from_model._meta.get_field(field).column for field in self.old_fields]
++            matching_index_name = schema_editor._constraint_names(from_model, column_names=columns, index=True)
++            if len(matching_index_name) != 1:
++                raise ValueError(
++                    "Found wrong number (%s) of indexes for %s(%s)."
++                    % (len(matching_index_name), from_model._meta.db_table, ", ".join(columns)),
++                )
++            old_index = models.Index(fields=self.old_fields, name=self.new_name)
++            new_index = models.Index(fields=self.old_fields, name=matching_index_name[0])
++            schema_editor.rename_index(model, old_index, new_index)
++        else:
++            # Backward operation for named index: swap names and call forwards.
++            self.new_name_lower, self.old_name_lower = self.old_name_lower, self.new_name_lower
++            self.new_name, self.old_name = self.old_name, self.new_name
++            self.database_forwards(app_label, schema_editor, from_state, to_state)
++            self.new_name_lower, self.old_name_lower = self.old_name_lower, self.new_name_lower
++            self.new_name, self.old_name = self.old_name, self.new_name
+     def describe(self):
+         return "Change Meta options on %s" % self.name
+ 
+@@ -761,8 +857,27 @@ class AlterModelManagers(ModelOptionOperation):
+         pass
+ 
+     def database_backwards(self, app_label, schema_editor, from_state, to_state):
+-        pass
+-
++        model = to_state.apps.get_model(app_label, self.model_name)
++        if self.old_fields:
++            # Backward operation with unnamed index: restore original auto-generated name.
++            from_model = from_state.apps.get_model(app_label, self.model_name)
++            columns = [from_model._meta.get_field(field).column for field in self.old_fields]
++            matching_index_name = schema_editor._constraint_names(from_model, column_names=columns, index=True)
++            if len(matching_index_name) != 1:
++                raise ValueError(
++                    "Found wrong number (%s) of indexes for %s(%s)."
++                    % (len(matching_index_name), from_model._meta.db_table, ", ".join(columns)),
++                )
++            old_index = models.Index(fields=self.old_fields, name=self.new_name)
++            new_index = models.Index(fields=self.old_fields, name=matching_index_name[0])
++            schema_editor.rename_index(model, old_index, new_index)
++        else:
++            # Backward operation for named index: swap names and call forwards.
++            self.new_name_lower, self.old_name_lower = self.old_name_lower, self.new_name_lower
++            self.new_name, self.old_name = self.old_name, self.new_name
++            self.database_forwards(app_label, schema_editor, from_state, to_state)
++            self.new_name_lower, self.old_name_lower = self.old_name_lower, self.new_name_lower
++            self.new_name, self.old_name = self.old_name, self.new_name
+     def describe(self):
+         return "Change managers on %s" % self.name
+ 
+@@ -800,21 +915,27 @@ class AddIndex(IndexOperation):
+             schema_editor.add_index(model, self.index)
+ 
+     def database_backwards(self, app_label, schema_editor, from_state, to_state):
+-        model = from_state.apps.get_model(app_label, self.model_name)
+-        if self.allow_migrate_model(schema_editor.connection.alias, model):
+-            schema_editor.remove_index(model, self.index)
+-
+-    def deconstruct(self):
+-        kwargs = {
+-            "model_name": self.model_name,
+-            "index": self.index,
+-        }
+-        return (
+-            self.__class__.__qualname__,
+-            [],
+-            kwargs,
+-        )
+-
++        model = to_state.apps.get_model(app_label, self.model_name)
++        if self.old_fields:
++            # Backward operation with unnamed index: restore original auto-generated name.
++            from_model = from_state.apps.get_model(app_label, self.model_name)
++            columns = [from_model._meta.get_field(field).column for field in self.old_fields]
++            matching_index_name = schema_editor._constraint_names(from_model, column_names=columns, index=True)
++            if len(matching_index_name) != 1:
++                raise ValueError(
++                    "Found wrong number (%s) of indexes for %s(%s)."
++                    % (len(matching_index_name), from_model._meta.db_table, ", ".join(columns)),
++                )
++            old_index = models.Index(fields=self.old_fields, name=self.new_name)
++            new_index = models.Index(fields=self.old_fields, name=matching_index_name[0])
++            schema_editor.rename_index(model, old_index, new_index)
++        else:
++            # Backward operation for named index: swap names and call forwards.
++            self.new_name_lower, self.old_name_lower = self.old_name_lower, self.new_name_lower
++            self.new_name, self.old_name = self.old_name, self.new_name
++            self.database_forwards(app_label, schema_editor, from_state, to_state)
++            self.new_name_lower, self.old_name_lower = self.old_name_lower, self.new_name_lower
++            self.new_name, self.old_name = self.old_name, self.new_name
+     def describe(self):
+         if self.index.expressions:
+             return "Create index %s on %s on model %s" % (
+@@ -852,22 +973,26 @@ class RemoveIndex(IndexOperation):
+ 
+     def database_backwards(self, app_label, schema_editor, from_state, to_state):
+         model = to_state.apps.get_model(app_label, self.model_name)
+-        if self.allow_migrate_model(schema_editor.connection.alias, model):
+-            to_model_state = to_state.models[app_label, self.model_name_lower]
+-            index = to_model_state.get_index_by_name(self.name)
+-            schema_editor.add_index(model, index)
+-
+-    def deconstruct(self):
+-        kwargs = {
+-            "model_name": self.model_name,
+-            "name": self.name,
+-        }
+-        return (
+-            self.__class__.__qualname__,
+-            [],
+-            kwargs,
+-        )
+-
++        if self.old_fields:
++            # Backward operation with unnamed index: restore original auto-generated name.
++            from_model = from_state.apps.get_model(app_label, self.model_name)
++            columns = [from_model._meta.get_field(field).column for field in self.old_fields]
++            matching_index_name = schema_editor._constraint_names(from_model, column_names=columns, index=True)
++            if len(matching_index_name) != 1:
++                raise ValueError(
++                    "Found wrong number (%s) of indexes for %s(%s)."
++                    % (len(matching_index_name), from_model._meta.db_table, ", ".join(columns)),
++                )
++            old_index = models.Index(fields=self.old_fields, name=self.new_name)
++            new_index = models.Index(fields=self.old_fields, name=matching_index_name[0])
++            schema_editor.rename_index(model, old_index, new_index)
++        else:
++            # Backward operation for named index: swap names and call forwards.
++            self.new_name_lower, self.old_name_lower = self.old_name_lower, self.new_name_lower
++            self.new_name, self.old_name = self.old_name, self.new_name
++            self.database_forwards(app_label, schema_editor, from_state, to_state)
++            self.new_name_lower, self.old_name_lower = self.old_name_lower, self.new_name_lower
++            self.new_name, self.old_name = self.old_name, self.new_name
+     def describe(self):
+         return "Remove index %s from %s" % (self.name, self.model_name)
+ 
+@@ -910,64 +1035,49 @@ class RenameIndex(IndexOperation):
+         if self.old_name:
+             kwargs["old_name"] = self.old_name
+         if self.old_fields:
+-            kwargs["old_fields"] = self.old_fields
+-        return (self.__class__.__qualname__, [], kwargs)
++            # Backward operation with unnamed index: swap and call forwards to restore name
++            self.new_name_lower, self.old_name_lower = (
++                self.old_name_lower, self.new_name_lower,
++            )
++            self.new_name, self.old_name = self.old_name, self.new_name
++
++            self.database_forwards(app_label, schema_editor, from_state, to_state)
++
++            self.new_name_lower, self.old_name_lower = (
++                self.old_name_lower, self.new_name_lower,
++            )
++            self.new_name, self.old_name = self.old_name, self.new_name
++            return
+ 
+     def state_forwards(self, app_label, state):
+         if self.old_fields:
+-            state.add_index(
+-                app_label,
+-                self.model_name_lower,
+-                models.Index(fields=self.old_fields, name=self.new_name),
+-            )
+-            state.remove_model_options(
+-                app_label,
+-                self.model_name_lower,
+-                AlterIndexTogether.option_name,
+-                self.old_fields,
+-            )
+-        else:
+-            state.rename_index(
+-                app_label, self.model_name_lower, self.old_name, self.new_name
++            # Backward operation with unnamed index: swap and call forwards to restore name
++            self.new_name_lower, self.old_name_lower = (
++                self.old_name_lower, self.new_name_lower,
+             )
++            self.new_name, self.old_name = self.old_name, self.new_name
+ 
+-    def database_forwards(self, app_label, schema_editor, from_state, to_state):
+-        model = to_state.apps.get_model(app_label, self.model_name)
+-        if not self.allow_migrate_model(schema_editor.connection.alias, model):
++            self.database_forwards(app_label, schema_editor, from_state, to_state)
++
++            self.new_name_lower, self.old_name_lower = (
++                self.old_name_lower, self.new_name_lower,
++            )
++            self.new_name, self.old_name = self.old_name, self.new_name
+             return
+ 
+         if self.old_fields:
+-            from_model = from_state.apps.get_model(app_label, self.model_name)
+-            columns = [
+-                from_model._meta.get_field(field).column for field in self.old_fields
+-            ]
+-            matching_index_name = schema_editor._constraint_names(
+-                from_model, column_names=columns, index=True
+-            )
+-            if len(matching_index_name) != 1:
+-                raise ValueError(
+-                    "Found wrong number (%s) of indexes for %s(%s)."
+-                    % (
+-                        len(matching_index_name),
+-                        from_model._meta.db_table,
+-                        ", ".join(columns),
+-                    )
+-                )
+-            old_index = models.Index(
+-                fields=self.old_fields,
+-                name=matching_index_name[0],
++            # Backward operation with unnamed index: swap and call forwards to restore name
++            self.new_name_lower, self.old_name_lower = (
++                self.old_name_lower, self.new_name_lower,
+             )
+-        else:
+-            from_model_state = from_state.models[app_label, self.model_name_lower]
+-            old_index = from_model_state.get_index_by_name(self.old_name)
++            self.new_name, self.old_name = self.old_name, self.new_name
+ 
+-        to_model_state = to_state.models[app_label, self.model_name_lower]
+-        new_index = to_model_state.get_index_by_name(self.new_name)
+-        schema_editor.rename_index(model, old_index, new_index)
++            self.database_forwards(app_label, schema_editor, from_state, to_state)
+ 
+-    def database_backwards(self, app_label, schema_editor, from_state, to_state):
+-        if self.old_fields:
+-            # Backward operation with unnamed index is a no-op.
++            self.new_name_lower, self.old_name_lower = (
++                self.old_name_lower, self.new_name_lower,
++            )
++            self.new_name, self.old_name = self.old_name, self.new_name
+             return
+ 
+         self.new_name_lower, self.old_name_lower = (
+@@ -980,78 +1090,50 @@ class RenameIndex(IndexOperation):
+ 
+         self.new_name_lower, self.old_name_lower = (
+             self.old_name_lower,
+-            self.new_name_lower,
+-        )
+-        self.new_name, self.old_name = self.old_name, self.new_name
+-
+-    def describe(self):
+-        if self.old_name:
+-            return (
+-                f"Rename index {self.old_name} on {self.model_name} to {self.new_name}"
+-            )
+-        return (
+-            f"Rename unnamed index for {self.old_fields} on {self.model_name} to "
+-            f"{self.new_name}"
+-        )
+-
+-    @property
+-    def migration_name_fragment(self):
+-        if self.old_name:
+-            return "rename_%s_%s" % (self.old_name_lower, self.new_name_lower)
+-        return "rename_%s_%s_%s" % (
+-            self.model_name_lower,
+-            "_".join(self.old_fields),
+-            self.new_name_lower,
+-        )
+-
+-    def reduce(self, operation, app_label):
+-        if (
+-            isinstance(operation, RenameIndex)
+-            and self.model_name_lower == operation.model_name_lower
+-            and operation.old_name
+-            and self.new_name_lower == operation.old_name_lower
+-        ):
+-            return [
+-                RenameIndex(
+-                    self.model_name,
+-                    new_name=operation.new_name,
+-                    old_name=self.old_name,
+-                    old_fields=self.old_fields,
+-                )
+-            ]
+-        return super().reduce(operation, app_label)
+-
+-
+-class AddConstraint(IndexOperation):
+-    option_name = "constraints"
+-
+-    def __init__(self, model_name, constraint):
+-        self.model_name = model_name
+-        self.constraint = constraint
+-
+-    def state_forwards(self, app_label, state):
+-        state.add_constraint(app_label, self.model_name_lower, self.constraint)
+-
+-    def database_forwards(self, app_label, schema_editor, from_state, to_state):
++    def database_backwards(self, app_label, schema_editor, from_state, to_state):
+         model = to_state.apps.get_model(app_label, self.model_name)
+-        if self.allow_migrate_model(schema_editor.connection.alias, model):
+-            schema_editor.add_constraint(model, self.constraint)
+-
++        if self.old_fields:
++            # Backward operation with unnamed index: restore original auto-generated name.
++            from_model = from_state.apps.get_model(app_label, self.model_name)
++            columns = [from_model._meta.get_field(field).column for field in self.old_fields]
++            matching_index_name = schema_editor._constraint_names(from_model, column_names=columns, index=True)
++            if len(matching_index_name) != 1:
++                raise ValueError(
++                    "Found wrong number (%s) of indexes for %s(%s)."
++                    % (len(matching_index_name), from_model._meta.db_table, ", ".join(columns)),
++                )
++            old_index = models.Index(fields=self.old_fields, name=self.new_name)
++            new_index = models.Index(fields=self.old_fields, name=matching_index_name[0])
++            schema_editor.rename_index(model, old_index, new_index)
++        else:
++            # Backward operation for named index: swap names and call forwards.
++            self.new_name_lower, self.old_name_lower = self.old_name_lower, self.new_name_lower
++            self.new_name, self.old_name = self.old_name, self.new_name
++            self.database_forwards(app_label, schema_editor, from_state, to_state)
++            self.new_name_lower, self.old_name_lower = self.old_name_lower, self.new_name_lower
++            self.new_name, self.old_name = self.old_name, self.new_name
+     def database_backwards(self, app_label, schema_editor, from_state, to_state):
+         model = to_state.apps.get_model(app_label, self.model_name)
+-        if self.allow_migrate_model(schema_editor.connection.alias, model):
+-            schema_editor.remove_constraint(model, self.constraint)
+-
+-    def deconstruct(self):
+-        return (
+-            self.__class__.__name__,
+-            [],
+-            {
+-                "model_name": self.model_name,
+-                "constraint": self.constraint,
+-            },
+-        )
+-
++        if self.old_fields:
++            # Backward operation with unnamed index: restore original auto-generated name.
++            from_model = from_state.apps.get_model(app_label, self.model_name)
++            columns = [from_model._meta.get_field(field).column for field in self.old_fields]
++            matching_index_name = schema_editor._constraint_names(from_model, column_names=columns, index=True)
++            if len(matching_index_name) != 1:
++                raise ValueError(
++                    "Found wrong number (%s) of indexes for %s(%s)."
++                    % (len(matching_index_name), from_model._meta.db_table, ", ".join(columns)),
++                )
++            old_index = models.Index(fields=self.old_fields, name=self.new_name)
++            new_index = models.Index(fields=self.old_fields, name=matching_index_name[0])
++            schema_editor.rename_index(model, old_index, new_index)
++        else:
++            # Backward operation for named index: swap names and call forwards.
++            self.new_name_lower, self.old_name_lower = self.old_name_lower, self.new_name_lower
++            self.new_name, self.old_name = self.old_name, self.new_name
++            self.database_forwards(app_label, schema_editor, from_state, to_state)
++            self.new_name_lower, self.old_name_lower = self.old_name_lower, self.new_name_lower
++            self.new_name, self.old_name = self.old_name, self.new_name
+     def describe(self):
+         return "Create constraint %s on model %s" % (
+             self.constraint.name,
+@@ -1082,21 +1164,26 @@ class RemoveConstraint(IndexOperation):
+ 
+     def database_backwards(self, app_label, schema_editor, from_state, to_state):
+         model = to_state.apps.get_model(app_label, self.model_name)
+-        if self.allow_migrate_model(schema_editor.connection.alias, model):
+-            to_model_state = to_state.models[app_label, self.model_name_lower]
+-            constraint = to_model_state.get_constraint_by_name(self.name)
+-            schema_editor.add_constraint(model, constraint)
+-
+-    def deconstruct(self):
+-        return (
+-            self.__class__.__name__,
+-            [],
+-            {
+-                "model_name": self.model_name,
+-                "name": self.name,
+-            },
+-        )
+-
++        if self.old_fields:
++            # Backward operation with unnamed index: restore original auto-generated name.
++            from_model = from_state.apps.get_model(app_label, self.model_name)
++            columns = [from_model._meta.get_field(field).column for field in self.old_fields]
++            matching_index_name = schema_editor._constraint_names(from_model, column_names=columns, index=True)
++            if len(matching_index_name) != 1:
++                raise ValueError(
++                    "Found wrong number (%s) of indexes for %s(%s)."
++                    % (len(matching_index_name), from_model._meta.db_table, ", ".join(columns)),
++                )
++            old_index = models.Index(fields=self.old_fields, name=self.new_name)
++            new_index = models.Index(fields=self.old_fields, name=matching_index_name[0])
++            schema_editor.rename_index(model, old_index, new_index)
++        else:
++            # Backward operation for named index: swap names and call forwards.
++            self.new_name_lower, self.old_name_lower = self.old_name_lower, self.new_name_lower
++            self.new_name, self.old_name = self.old_name, self.new_name
++            self.database_forwards(app_label, schema_editor, from_state, to_state)
++            self.new_name_lower, self.old_name_lower = self.old_name_lower, self.new_name_lower
++            self.new_name, self.old_name = self.old_name, self.new_name
+     def describe(self):
+         return "Remove constraint %s from model %s" % (self.name, self.model_name)
+ 
+diff --git a/fix.patch b/fix.patch
+new file mode 100644
+index 0000000000..d986d1549d
+--- /dev/null
++++ b/fix.patch
+@@ -0,0 +1,29 @@
++diff --git a/django/db/migrations/operations/models.py b/django/db/migrations/operations/models.py
++index e5a3f0b..0000000 100644
++--- a/django/db/migrations/operations/models.py
+++++ b/django/db/migrations/operations/models.py
++@@ -969,9 +969,28 @@ def database_backwards(self, app_label, schema_editor, from_state, to_state):
++-        if self.old_fields:
++-            # Backward operation with unnamed index is a no-op.
++-            return
+++        if self.old_fields:
+++            # Backward operation with unnamed index: restore original auto-generated name.
+++            model = to_state.apps.get_model(app_label, self.model_name)
+++            from_model = from_state.apps.get_model(app_label, self.model_name)
+++            columns = [from_model._meta.get_field(field).column for field in self.old_fields]
+++            matching_index_name = schema_editor._constraint_names(
+++                from_model, column_names=columns, index=True
+++            )
+++            if len(matching_index_name) != 1:
+++                raise ValueError(
+++                    "Found wrong number (%s) of indexes for %s(%s)."
+++                    % (
+++                        len(matching_index_name),
+++                        from_model._meta.db_table,
+++                        ", ".join(columns),
+++                    )
+++                )
+++            old_index = models.Index(fields=self.old_fields, name=self.new_name)
+++            new_index = models.Index(fields=self.old_fields, name=matching_index_name[0])
+++            schema_editor.rename_index(model, old_index, new_index)
+++            return

@@ -1,0 +1,32 @@
+diff --git a/sympy/printing/pycode.py b/sympy/printing/pycode.py
+index b669a2c783..d65f209a9f 100644
+--- a/sympy/printing/pycode.py
++++ b/sympy/printing/pycode.py
+@@ -233,9 +233,12 @@ def _print_ComplexInfinity(self, expr):
+         return self._print_NaN(expr)
+ 
+     def _print_Mod(self, expr):
++        """
++        Print Mod(a, b) as (a % b) to ensure correct binding with unary minus.
++        """
+         PREC = precedence(expr)
+-        return ('{} % {}'.format(*map(lambda x: self.parenthesize(x, PREC), expr.args)))
+-
++        inner = "{} % {}".format(*map(lambda x: self.parenthesize(x, PREC), expr.args))
++        return f"({inner})"
+     def _print_Piecewise(self, expr):
+         result = []
+         i = 0
+diff --git a/sympy/utilities/lambdify.py b/sympy/utilities/lambdify.py
+index 0ed6ce2eb1..cb9fff686e 100644
+--- a/sympy/utilities/lambdify.py
++++ b/sympy/utilities/lambdify.py
+@@ -751,6 +751,8 @@ def _lambdifygenerated(x):
+     argument is not provided, ``lambdify`` creates functions using the NumPy
+     and SciPy namespaces.
+     """
++    if modules is not None and hasattr(modules, '__iter__') and not isinstance(modules, (str, dict)) and len(modules) == 0:
++        modules = None
+     from sympy.core.symbol import Symbol
+ 
+     # If the user hasn't specified any modules, use what is available.

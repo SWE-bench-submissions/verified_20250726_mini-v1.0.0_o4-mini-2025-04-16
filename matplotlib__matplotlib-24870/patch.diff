@@ -1,0 +1,54 @@
+diff --git a/lib/matplotlib/contour.py b/lib/matplotlib/contour.py
+index 144eadeae2..acf83afc3d 100644
+--- a/lib/matplotlib/contour.py
++++ b/lib/matplotlib/contour.py
+@@ -962,6 +962,7 @@ class ContourSet(cm.ScalarMappable, ContourLabeler):
+         return artists, labels
+ 
+     def _process_args(self, *args, **kwargs):
++        self._bool_input = False
+         """
+         Process *args* and *kwargs*; override in derived classes.
+ 
+@@ -1118,12 +1119,16 @@ class ContourSet(cm.ScalarMappable, ContourLabeler):
+         return lev[i0:i1]
+ 
+     def _process_contour_level_args(self, args):
++        # auto-level boolean arrays to 0.5
++        if self.levels is None and len(args) == 0 and getattr(self, '_bool_input', False):
++            self.levels = np.asarray([0.5], np.float64)
++            return
+         """
+         Determine the contour levels and store in self.levels.
+         """
+         if self.levels is None:
+             if len(args) == 0:
+-                levels_arg = 7  # Default, hard-wired.
++                levels_arg = 7 if not getattr(self, '_bool_input', False) else [0.5]  # Default, hard-wired.
+             else:
+                 levels_arg = args[0]
+         else:
+@@ -1383,6 +1388,7 @@ class QuadContourSet(ContourSet):
+     """
+ 
+     def _process_args(self, *args, corner_mask=None, algorithm=None, **kwargs):
++        self._bool_input = False
+         """
+         Process args and kwargs.
+         """
+@@ -1441,12 +1447,15 @@ class QuadContourSet(ContourSet):
+         return kwargs
+ 
+     def _contour_args(self, args, kwargs):
++        # detect boolean Z input
++        self._bool_input = len(args) > 0 and isinstance(args[0], np.ndarray) and args[0].dtype == bool
+         if self.filled:
+             fn = 'contourf'
+         else:
+             fn = 'contour'
+         nargs = len(args)
+         if nargs <= 2:
++            self._bool_input = isinstance(args[0], np.ndarray) and args[0].dtype == bool
+             z = ma.asarray(args[0], dtype=np.float64)
+             x, y = self._initialize_x_y(z)
+             args = args[1:]

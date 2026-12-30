@@ -1,0 +1,26 @@
+diff --git a/django/db/backends/sqlite3/schema.py b/django/db/backends/sqlite3/schema.py
+index b3a2f4282b..2ac5f17566 100644
+--- a/django/db/backends/sqlite3/schema.py
++++ b/django/db/backends/sqlite3/schema.py
+@@ -121,6 +121,21 @@ class DatabaseSchemaEditor(BaseDatabaseSchemaEditor):
+             super().alter_db_table(model, old_db_table, new_db_table)
+ 
+     def alter_field(self, model, old_field, new_field, strict=False):
++        # No-op on choice-only changes for SQLite
++        old_name, old_path, old_args, old_kwargs = old_field.deconstruct()
++        new_name, new_path, new_args, new_kwargs = new_field.deconstruct()
++        old_kwargs_no_choices = old_kwargs.copy()
++        new_kwargs_no_choices = new_kwargs.copy()
++        old_choices = old_kwargs_no_choices.pop('choices', None)
++        new_choices = new_kwargs_no_choices.pop('choices', None)
++        if ( 
++            old_name == new_name and
++            old_path == new_path and
++            old_args == new_args and
++            old_kwargs_no_choices == new_kwargs_no_choices and
++            old_choices != new_choices
++        ):
++            return
+         if not self._field_should_be_altered(old_field, new_field):
+             return
+         old_field_name = old_field.name

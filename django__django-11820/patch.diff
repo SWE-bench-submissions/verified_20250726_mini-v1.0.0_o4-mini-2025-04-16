@@ -1,0 +1,14 @@
+diff --git a/django/db/models/base.py b/django/db/models/base.py
+index 3ce711f3f1..d4a64bcf2d 100644
+--- a/django/db/models/base.py
++++ b/django/db/models/base.py
+@@ -1704,6 +1704,9 @@ class Model(metaclass=ModelBase):
+ 
+         # Check related fields.
+         for field in related_fields:
++            # Allow ordering by pk on related fields
++            if field.split(LOOKUP_SEP)[-1] == "pk":
++                continue
+             _cls = cls
+             fld = None
+             for part in field.split(LOOKUP_SEP):

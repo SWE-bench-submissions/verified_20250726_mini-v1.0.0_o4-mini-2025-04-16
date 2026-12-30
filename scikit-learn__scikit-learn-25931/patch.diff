@@ -1,0 +1,18 @@
+diff --git a/sklearn/ensemble/_iforest.py b/sklearn/ensemble/_iforest.py
+index 4d6c1c3f0..d3163e698 100644
+--- a/sklearn/ensemble/_iforest.py
++++ b/sklearn/ensemble/_iforest.py
+@@ -344,8 +344,11 @@ class IsolationForest(OutlierMixin, BaseBagging):
+             self.offset_ = -0.5
+             return self
+ 
+-        # else, define offset_ wrt contamination parameter
+-        self.offset_ = np.percentile(self.score_samples(X), 100.0 * self.contamination)
++        # else, define offset_ wrt contamination parameter without feature-name checks
++        raw_X = X.values if hasattr(X, "values") else X
++        raw_X = np.asarray(raw_X, dtype=np.float32)
++        raw_scores = self._compute_chunked_score_samples(raw_X)
++        self.offset_ = np.percentile(-raw_scores, 100.0 * self.contamination)
+ 
+         return self
+ 

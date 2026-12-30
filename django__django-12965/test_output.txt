@@ -1,0 +1,1007 @@
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z '' ']'
++++ export CONDA_SHLVL=0
++++ CONDA_SHLVL=0
++++ '[' -n '' ']'
++++++ dirname /opt/miniconda3/bin/conda
+++++ dirname /opt/miniconda3/bin
++++ PATH=/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export PATH
++++ '[' -z '' ']'
++++ PS1=
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1=
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''1'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ eval 'PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''1'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=1
++++ CONDA_SHLVL=1
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''2'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_1='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++ eval 'PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''2'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_1='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=2
+++ CONDA_SHLVL=2
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_1=/opt/miniconda3
+++ CONDA_PREFIX_1=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ cd /testbed
++ sed -i '/en_US.UTF-8/s/^# //g' /etc/locale.gen
++ locale-gen
+Generating locales (this might take a while)...
+  en_US.UTF-8... done
+Generation complete.
++ export LANG=en_US.UTF-8
++ LANG=en_US.UTF-8
++ export LANGUAGE=en_US:en
++ LANGUAGE=en_US:en
++ export LC_ALL=en_US.UTF-8
++ LC_ALL=en_US.UTF-8
+/app/eval.sh: line 9: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
++ git config --global --add safe.directory /testbed
++ cd /testbed
++ git status
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   django/db/models/sql/compiler.py
+
+no changes added to commit (use "git add" and/or "git commit -a")
++ git show
+commit 437196da9a386bd4cc62b0ce3f2de4aba468613d
+Author: Jon Dufresne <jon.dufresne@gmail.com>
+Date:   Sat May 23 09:17:31 2020 -0700
+
+    Refs #31534 -- Improved django.conf.urls.url() warning message with stacklevel=2.
+    
+    Use stacklevel=2 to show the calling site.
+
+diff --git a/django/conf/urls/__init__.py b/django/conf/urls/__init__.py
+index 311cd70b84..c58e581cd9 100644
+--- a/django/conf/urls/__init__.py
++++ b/django/conf/urls/__init__.py
+@@ -17,5 +17,6 @@ def url(regex, view, kwargs=None, name=None):
+         'django.conf.urls.url() is deprecated in favor of '
+         'django.urls.re_path().',
+         RemovedInDjango40Warning,
++        stacklevel=2,
+     )
+     return re_path(regex, view, kwargs, name)
++ git -c core.fileMode=false diff 437196da9a386bd4cc62b0ce3f2de4aba468613d
+diff --git a/django/db/models/sql/compiler.py b/django/db/models/sql/compiler.py
+index 29e33c075f..636fee8047 100644
+--- a/django/db/models/sql/compiler.py
++++ b/django/db/models/sql/compiler.py
+@@ -6,7 +6,7 @@ from itertools import chain
+ from django.core.exceptions import EmptyResultSet, FieldError
+ from django.db import DatabaseError, NotSupportedError
+ from django.db.models.constants import LOOKUP_SEP
+-from django.db.models.expressions import OrderBy, Random, RawSQL, Ref, Value
++from django.db.models.expressions import F, OrderBy, Random, RawSQL, Ref, Value
+ from django.db.models.functions import Cast
+ from django.db.models.query_utils import Q, select_related_descend
+ from django.db.models.sql.constants import (
+@@ -48,10 +48,16 @@ class SQLCompiler:
+ 
+     def pre_sql_setup(self):
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         Do any necessary class setup immediately prior to producing SQL. This
+         is for things that can't necessarily be done in __init__ because we
+         might not have all the pieces in place at that time.
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         self.setup_query()
+         order_by = self.get_order_by()
+         self.where, self.having = self.query.where.split_having()
+@@ -62,12 +68,18 @@ class SQLCompiler:
+ 
+     def get_group_by(self, select, order_by):
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         Return a list of 2-tuples of form (sql, params).
+ 
+         The logic of what exactly the GROUP BY clause contains is hard
+         to describe in other words than "if it passes the test suite,
+         then it is correct".
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         # Some examples:
+         #     SomeModel.objects.annotate(Count('somecol'))
+         #     GROUP BY: all fields of the model
+@@ -198,6 +210,9 @@ class SQLCompiler:
+ 
+     def get_select(self):
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         Return three values:
+         - a list of 3-tuples of (expression, (sql, params), alias)
+         - a klass_info structure,
+@@ -214,6 +229,9 @@ class SQLCompiler:
+ 
+         The annotations is a dictionary of {'attname': column position} values.
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         select = []
+         klass_info = None
+         annotations = {}
+@@ -270,6 +288,9 @@ class SQLCompiler:
+ 
+     def get_order_by(self):
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         Return a list of 2-tuples of form (expr, (sql, params, is_ref)) for the
+         ORDER BY clause.
+ 
+@@ -277,6 +298,9 @@ class SQLCompiler:
+         can add aliases to clauses that do not yet have one, or it can
+         add totally new select clauses).
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         if self.query.extra_order_by:
+             ordering = self.query.extra_order_by
+         elif not self.query.default_ordering:
+@@ -361,13 +385,16 @@ class SQLCompiler:
+             resolved = expr.resolve_expression(self.query, allow_joins=True, reuse=None)
+             if self.query.combinator:
+                 src = resolved.get_source_expressions()[0]
++                expr_src = expr.get_source_expressions()[0]
+                 # Relabel order by columns to raw numbers if this is a combined
+                 # query; necessary since the columns can't be referenced by the
+                 # fully qualified name and the simple column names may collide.
+                 for idx, (sel_expr, _, col_alias) in enumerate(self.select):
+                     if is_ref and col_alias == src.refs:
+                         src = src.source
+-                    elif col_alias:
++                    elif col_alias and not (
++                        isinstance(expr_src, F) and col_alias == expr_src.name
++                    ):
+                         continue
+                     if src == sel_expr:
+                         resolved.set_source_expressions([RawSQL('%d' % (idx + 1), ())])
+@@ -404,10 +431,16 @@ class SQLCompiler:
+ 
+     def quote_name_unless_alias(self, name):
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         A wrapper around connection.ops.quote_name that doesn't quote aliases
+         for table names. This avoids problems with some SQL dialects that treat
+         quoted strings specially (e.g. PostgreSQL).
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         if name in self.quote_cache:
+             return self.quote_cache[name]
+         if ((name in self.query.alias_map and name not in self.query.table_map) or
+@@ -484,12 +517,18 @@ class SQLCompiler:
+ 
+     def as_sql(self, with_limits=True, with_col_aliases=False):
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         Create the SQL for this query. Return the SQL string and list of
+         parameters.
+ 
+         If 'with_limits' is False, any limit/offset information is not included
+         in the query.
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         refcounts_before = self.query.alias_refcount.copy()
+         try:
+             extra_select, order_by, group_by = self.pre_sql_setup()
+@@ -546,26 +585,19 @@ class SQLCompiler:
+                     nowait = self.query.select_for_update_nowait
+                     skip_locked = self.query.select_for_update_skip_locked
+                     of = self.query.select_for_update_of
+-                    no_key = self.query.select_for_no_key_update
+-                    # If it's a NOWAIT/SKIP LOCKED/OF/NO KEY query but the
+-                    # backend doesn't support it, raise NotSupportedError to
+-                    # prevent a possible deadlock.
++                    # If it's a NOWAIT/SKIP LOCKED/OF query but the backend
++                    # doesn't support it, raise NotSupportedError to prevent a
++                    # possible deadlock.
+                     if nowait and not self.connection.features.has_select_for_update_nowait:
+                         raise NotSupportedError('NOWAIT is not supported on this database backend.')
+                     elif skip_locked and not self.connection.features.has_select_for_update_skip_locked:
+                         raise NotSupportedError('SKIP LOCKED is not supported on this database backend.')
+                     elif of and not self.connection.features.has_select_for_update_of:
+                         raise NotSupportedError('FOR UPDATE OF is not supported on this database backend.')
+-                    elif no_key and not self.connection.features.has_select_for_no_key_update:
+-                        raise NotSupportedError(
+-                            'FOR NO KEY UPDATE is not supported on this '
+-                            'database backend.'
+-                        )
+                     for_update_part = self.connection.ops.for_update_sql(
+                         nowait=nowait,
+                         skip_locked=skip_locked,
+                         of=self.get_select_for_update_of_arguments(),
+-                        no_key=no_key,
+                     )
+ 
+                 if for_update_part and self.connection.features.for_update_after_from:
+@@ -643,6 +675,9 @@ class SQLCompiler:
+ 
+     def get_default_columns(self, start_alias=None, opts=None, from_parent=None):
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         Compute the default columns for selecting every field in the base
+         model. Will sometimes be called to pull in related models (e.g. via
+         select_related), in which case "opts" and "start_alias" will be given
+@@ -653,6 +688,9 @@ class SQLCompiler:
+         'as_pairs' is True, return a list of (alias, col_name) pairs instead
+         of strings as the first component and None as the second component).
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         result = []
+         if opts is None:
+             opts = self.query.get_meta()
+@@ -687,11 +725,17 @@ class SQLCompiler:
+ 
+     def get_distinct(self):
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         Return a quoted list of fields to use in DISTINCT ON part of the query.
+ 
+         This method can alter the tables in the query, and thus it must be
+         called before get_from_clause().
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         result = []
+         params = []
+         opts = self.query.get_meta()
+@@ -712,10 +756,16 @@ class SQLCompiler:
+     def find_ordering_name(self, name, opts, alias=None, default_order='ASC',
+                            already_seen=None):
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         Return the table alias (the name might be ambiguous, the alias will
+         not be) and column name for ordering by the given 'name' parameter.
+         The 'name' is of the form 'field1__field2__...__fieldN'.
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         name, order = get_order_dir(name, default_order)
+         descending = order == 'DESC'
+         pieces = name.split(LOOKUP_SEP)
+@@ -724,7 +774,12 @@ class SQLCompiler:
+         # If we get to this point and the field is a relation to another model,
+         # append the default ordering for that model unless it is the pk
+         # shortcut or the attribute name of the field that is specified.
+-        if field.is_relation and opts.ordering and getattr(field, 'attname', None) != name and name != 'pk':
++        if (
++            field.is_relation and
++            opts.ordering and
++            getattr(field, 'attname', None) != pieces[-1] and
++            name != 'pk'
++        ):
+             # Firstly, avoid infinite loops.
+             already_seen = already_seen or set()
+             join_tuple = tuple(getattr(self.query.alias_map[j], 'join_cols', None) for j in joins)
+@@ -747,12 +802,18 @@ class SQLCompiler:
+ 
+     def _setup_joins(self, pieces, opts, alias):
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         Helper method for get_order_by() and get_distinct().
+ 
+         get_ordering() and get_distinct() must produce same target columns on
+         same input, as the prefixes of get_ordering() and get_distinct() must
+         match. Executing SQL where this is not true is an error.
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         alias = alias or self.query.get_initial_alias()
+         field, targets, opts, joins, path, transform_function = self.query.setup_joins(pieces, opts, alias)
+         alias = joins[-1]
+@@ -760,6 +821,9 @@ class SQLCompiler:
+ 
+     def get_from_clause(self):
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         Return a list of strings that are joined together to go after the
+         "FROM" part of the query, as well as a list any extra parameters that
+         need to be included. Subclasses, can override this to create a
+@@ -769,6 +833,9 @@ class SQLCompiler:
+         might change the tables that are needed. This means the select columns,
+         ordering, and distinct must be done first.
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         result = []
+         params = []
+         for alias in tuple(self.query.alias_map):
+@@ -795,11 +862,17 @@ class SQLCompiler:
+     def get_related_selections(self, select, opts=None, root_alias=None, cur_depth=1,
+                                requested=None, restricted=None):
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         Fill in the information needed for a select_related query. The current
+         depth is measured as the number of connections away from the root model
+         (for example, cur_depth=1 means we are looking at models with direct
+         connections to the root model).
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         def _get_field_choices():
+             direct_choices = (f.name for f in opts.fields if f.is_relation)
+             reverse_choices = (
+@@ -970,11 +1043,18 @@ class SQLCompiler:
+ 
+     def get_select_for_update_of_arguments(self):
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         Return a quoted list of arguments for the SELECT FOR UPDATE OF part of
+         the query.
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         def _get_parent_klass_info(klass_info):
+-            for parent_model, parent_link in klass_info['model']._meta.parents.items():
++            concrete_model = klass_info['model']._meta.concrete_model
++            for parent_model, parent_link in concrete_model._meta.parents.items():
+                 parent_list = parent_model._meta.get_parent_list()
+                 yield {
+                     'model': parent_model,
+@@ -999,8 +1079,9 @@ class SQLCompiler:
+             select_fields is filled recursively, so it also contains fields
+             from the parent models.
+             """
++            concrete_model = klass_info['model']._meta.concrete_model
+             for select_index in klass_info['select_fields']:
+-                if self.select[select_index][0].target.model == klass_info['model']:
++                if self.select[select_index][0].target.model == concrete_model:
+                     return self.select[select_index][0]
+ 
+         def _get_field_choices():
+@@ -1069,10 +1150,16 @@ class SQLCompiler:
+ 
+     def deferred_to_columns(self):
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         Convert the self.deferred_loading data structure to mapping of table
+         names to sets of column names which are to be loaded. Return the
+         dictionary.
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         columns = {}
+         self.query.deferred_to_data(columns, self.query.get_loaded_field_names_cb)
+         return columns
+@@ -1114,9 +1201,15 @@ class SQLCompiler:
+ 
+     def has_results(self):
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         Backends (e.g. NoSQL) can override this in order to use optimized
+         versions of "query has any results."
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         # This is always executed on a query clone, so we can modify self.query
+         self.query.add_extra({'a': 1}, None, None, None, None, None)
+         self.query.set_extra_mask(['a'])
+@@ -1124,6 +1217,9 @@ class SQLCompiler:
+ 
+     def execute_sql(self, result_type=MULTI, chunked_fetch=False, chunk_size=GET_ITERATOR_CHUNK_SIZE):
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         Run the query against the database and return the result(s). The
+         return value is a single data item if result_type is SINGLE, or an
+         iterator over the results if the result_type is MULTI.
+@@ -1135,6 +1231,9 @@ class SQLCompiler:
+         is needed, as the filters describe an empty set. In that case, None is
+         returned, to avoid any unnecessary database interaction.
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         result_type = result_type or NO_RESULTS
+         try:
+             sql, params = self.as_sql()
+@@ -1219,6 +1318,9 @@ class SQLInsertCompiler(SQLCompiler):
+ 
+     def field_as_sql(self, field, val):
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         Take a field and a value intended to be saved on that field, and
+         return placeholder SQL and accompanying params. Check for raw values,
+         expressions, and fields with get_placeholder() defined in that order.
+@@ -1226,6 +1328,9 @@ class SQLInsertCompiler(SQLCompiler):
+         When field is None, consider the value raw and use it as the
+         placeholder, with no corresponding parameters returned.
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         if field is None:
+             # A field value of None means the value is raw.
+             sql, params = val, []
+@@ -1251,9 +1356,15 @@ class SQLInsertCompiler(SQLCompiler):
+ 
+     def prepare_value(self, field, value):
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         Prepare a value to be used in a query by resolving it if it is an
+         expression and otherwise calling the field's get_db_prep_save().
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         if hasattr(value, 'resolve_expression'):
+             value = value.resolve_expression(self.query, allow_joins=False, for_save=True)
+             # Don't allow values containing Col expressions. They refer to
+@@ -1280,15 +1391,24 @@ class SQLInsertCompiler(SQLCompiler):
+ 
+     def pre_save_val(self, field, obj):
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         Get the given field's value off the given obj. pre_save() is used for
+         things like auto_now on DateTimeField. Skip it if this is a raw query.
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         if self.query.raw:
+             return getattr(obj, field.attname)
+         return field.pre_save(obj, add=True)
+ 
+     def assemble_as_sql(self, fields, value_rows):
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         Take a sequence of N fields and a sequence of M rows of values, and
+         generate placeholder SQL and parameters for each field and value.
+         Return a pair containing:
+@@ -1299,6 +1419,9 @@ class SQLInsertCompiler(SQLCompiler):
+         strings, and each parameter row will contain exactly as many params
+         as the total number of '%s's in the corresponding placeholder row.
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         if not value_rows:
+             return [], []
+ 
+@@ -1407,6 +1530,8 @@ class SQLInsertCompiler(SQLCompiler):
+ class SQLDeleteCompiler(SQLCompiler):
+     @cached_property
+     def single_alias(self):
++        # Ensure base table is in aliases.
++        self.query.get_initial_alias()
+         return sum(self.query.alias_refcount[t] > 0 for t in self.query.alias_map) == 1
+ 
+     def _as_sql(self, query):
+@@ -1420,9 +1545,15 @@ class SQLDeleteCompiler(SQLCompiler):
+ 
+     def as_sql(self):
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         Create the SQL for this query. Return the SQL string and list of
+         parameters.
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         if self.single_alias:
+             return self._as_sql(self.query)
+         innerq = self.query.clone()
+@@ -1434,6 +1565,11 @@ class SQLDeleteCompiler(SQLCompiler):
+         ]
+         outerq = Query(self.query.model)
+         outerq.where = self.query.where_class()
++        if not self.connection.features.update_can_self_select:
++            # Force the materialization of the inner query to allow reference
++            # to the target table on MySQL.
++            sql, params = innerq.get_compiler(connection=self.connection).as_sql()
++            innerq = RawSQL('SELECT * FROM (%s) subquery' % sql, params)
+         outerq.add_q(Q(pk__in=innerq))
+         return self._as_sql(outerq)
+ 
+@@ -1441,9 +1577,15 @@ class SQLDeleteCompiler(SQLCompiler):
+ class SQLUpdateCompiler(SQLCompiler):
+     def as_sql(self):
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         Create the SQL for this query. Return the SQL string and list of
+         parameters.
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         self.pre_sql_setup()
+         if not self.query.values:
+             return '', ()
+@@ -1504,11 +1646,17 @@ class SQLUpdateCompiler(SQLCompiler):
+ 
+     def execute_sql(self, result_type):
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         Execute the specified update. Return the number of rows affected by
+         the primary update query. The "primary update query" is the first
+         non-empty query that is executed. Row counts for any subsequent,
+         related queries are not available.
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         cursor = super().execute_sql(result_type)
+         try:
+             rows = cursor.rowcount if cursor else 0
+@@ -1525,6 +1673,9 @@ class SQLUpdateCompiler(SQLCompiler):
+ 
+     def pre_sql_setup(self):
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         If the update depends on results from other tables, munge the "where"
+         conditions to match the format required for (portable) SQL updates.
+ 
+@@ -1532,6 +1683,9 @@ class SQLUpdateCompiler(SQLCompiler):
+         this point so that they don't change as a result of the progressive
+         updates.
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         refcounts_before = self.query.alias_refcount.copy()
+         # Ensure base table is in the query
+         self.query.get_initial_alias()
+@@ -1569,9 +1723,15 @@ class SQLUpdateCompiler(SQLCompiler):
+ class SQLAggregateCompiler(SQLCompiler):
+     def as_sql(self):
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         Create the SQL for this query. Return the SQL string and list of
+         parameters.
+         """
++        # Simplify delete-all: no WHERE filters => simple DELETE without subquery
++        if not self.query.where.children:
++            return self._as_sql(self.query)
+         sql, params = [], []
+         for annotation in self.query.annotation_select.values():
+             ann_sql, ann_params = self.compile(annotation)
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z x ']'
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1='(testbed) '
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''3'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_PREFIX_2='''/opt/miniconda3/envs/testbed'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ eval 'PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''3'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_PREFIX_2='''/opt/miniconda3/envs/testbed'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=3
++++ CONDA_SHLVL=3
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''4'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_3='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++ eval 'PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''4'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_3='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=4
+++ CONDA_SHLVL=4
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_3=/opt/miniconda3
+++ CONDA_PREFIX_3=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ python -m pip install -e .
+Obtaining file:///testbed
+Requirement already satisfied: asgiref>=3.2 in /opt/miniconda3/envs/testbed/lib/python3.6/site-packages (from Django==3.2) (3.4.1)
+Requirement already satisfied: pytz in /opt/miniconda3/envs/testbed/lib/python3.6/site-packages (from Django==3.2) (2024.2)
+Requirement already satisfied: sqlparse>=0.2.2 in /opt/miniconda3/envs/testbed/lib/python3.6/site-packages (from Django==3.2) (0.4.4)
+Requirement already satisfied: typing-extensions in /opt/miniconda3/envs/testbed/lib/python3.6/site-packages (from asgiref>=3.2->Django==3.2) (4.1.1)
+Installing collected packages: Django
+  Attempting uninstall: Django
+    Found existing installation: Django 3.2
+    Uninstalling Django-3.2:
+      Successfully uninstalled Django-3.2
+  Running setup.py develop for Django
+Successfully installed Django-3.2
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
++ git checkout 437196da9a386bd4cc62b0ce3f2de4aba468613d tests/delete/tests.py
+Updated 0 paths from e918da85dc
++ git apply -v -
+Checking patch tests/delete/tests.py...
+Applied patch tests/delete/tests.py cleanly.
++ : '>>>>> Start Test Output'
++ ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 delete.tests
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/testbed/django'
+Importing application delete
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, delete, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table delete_p
+    Creating table delete_r
+    Creating table delete_s
+    Creating table delete_t
+    Creating table delete_u
+    Creating table delete_rchild
+    Creating table delete_rchildchild
+    Creating table delete_a
+    Creating table delete_b
+    Creating table delete_m
+    Creating table delete_mr
+    Creating table delete_mrnull
+    Creating table delete_avatar
+    Creating table delete_user
+    Creating table delete_hiddenuser
+    Creating table delete_hiddenuserprofile
+    Creating table delete_m2mto
+    Creating table delete_m2mfrom
+    Creating table delete_parent
+    Creating table delete_child
+    Creating table delete_base
+    Creating table delete_reltobase
+    Creating table delete_origin
+    Creating table delete_referrer
+    Creating table delete_secondreferrer
+    Creating table delete_deletetop
+    Creating table delete_b1
+    Creating table delete_b2
+    Creating table delete_b3
+    Creating table delete_deletebottom
+    Creating table delete_genericb1
+    Creating table delete_genericb2
+    Creating table delete_genericdeletebottom
+    Creating table delete_genericdeletebottomparent
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial...Traceback (most recent call last):
+  File "/testbed/django/db/migrations/executor.py", line 228, in apply_migration
+    self.record_migration(migration)
+  File "/testbed/django/db/migrations/executor.py", line 243, in record_migration
+    self.recorder.record_applied(migration.app_label, migration.name)
+  File "/testbed/django/db/migrations/recorder.py", line 87, in record_applied
+    self.migration_qs.create(app=app, name=name)
+  File "/testbed/django/db/models/query.py", line 447, in create
+    obj.save(force_insert=True, using=self.db)
+  File "/testbed/django/db/models/base.py", line 751, in save
+    force_update=force_update, update_fields=update_fields)
+  File "/testbed/django/db/models/base.py", line 789, in save_base
+    force_update, using, update_fields,
+  File "/testbed/django/db/models/base.py", line 892, in _save_table
+    results = self._do_insert(cls._base_manager, using, fields, returning_fields, raw)
+  File "/testbed/django/db/models/base.py", line 932, in _do_insert
+    using=using, raw=raw,
+  File "/testbed/django/db/models/manager.py", line 85, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "/testbed/django/db/models/query.py", line 1251, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+  File "/testbed/django/db/models/sql/compiler.py", line 1516, in execute_sql
+    for sql, params in self.as_sql():
+  File "/testbed/django/db/models/sql/compiler.py", line 1461, in as_sql
+    for obj in self.query.objs
+  File "/testbed/django/db/models/sql/compiler.py", line 1461, in <listcomp>
+    for obj in self.query.objs
+  File "/testbed/django/db/models/sql/compiler.py", line 1460, in <listcomp>
+    [self.prepare_value(field, self.pre_save_val(field, obj)) for field in fields]
+  File "/testbed/django/db/models/sql/compiler.py", line 1402, in pre_save_val
+    return self._as_sql(self.query)
+AttributeError: 'SQLInsertCompiler' object has no attribute '_as_sql'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "./tests/runtests.py", line 577, in <module>
+    options.start_at, options.start_after, options.pdb, options.buffer,
+  File "./tests/runtests.py", line 315, in django_tests
+    extra_tests=extra_tests,
+  File "/testbed/django/test/runner.py", line 695, in run_tests
+    old_config = self.setup_databases(aliases=databases)
+  File "/testbed/django/test/runner.py", line 616, in setup_databases
+    self.parallel, **kwargs
+  File "/testbed/django/test/utils.py", line 174, in setup_databases
+    serialize=connection.settings_dict['TEST'].get('SERIALIZE', True),
+  File "/testbed/django/db/backends/base/creation.py", line 70, in create_test_db
+    run_syncdb=True,
+  File "/testbed/django/core/management/__init__.py", line 168, in call_command
+    return command.execute(*args, **defaults)
+  File "/testbed/django/core/management/base.py", line 394, in execute
+    output = self.handle(*args, **options)
+  File "/testbed/django/core/management/base.py", line 89, in wrapped
+    res = handle_func(*args, **kwargs)
+  File "/testbed/django/core/management/commands/migrate.py", line 245, in handle
+    fake_initial=fake_initial,
+  File "/testbed/django/db/migrations/executor.py", line 117, in migrate
+    state = self._migrate_all_forwards(state, plan, full_plan, fake=fake, fake_initial=fake_initial)
+  File "/testbed/django/db/migrations/executor.py", line 147, in _migrate_all_forwards
+    state = self.apply_migration(state, migration, fake=fake, fake_initial=fake_initial)
+  File "/testbed/django/db/migrations/executor.py", line 229, in apply_migration
+    migration_recorded = True
+  File "/testbed/django/db/backends/sqlite3/schema.py", line 35, in __exit__
+    self.connection.check_constraints()
+  File "/testbed/django/db/backends/sqlite3/base.py", line 326, in check_constraints
+    violations = cursor.execute('PRAGMA foreign_key_check').fetchall()
+  File "/testbed/django/db/backends/utils.py", line 66, in execute
+    return self._execute_with_wrappers(sql, params, many=False, executor=self._execute)
+  File "/testbed/django/db/backends/utils.py", line 75, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "/testbed/django/db/backends/utils.py", line 78, in _execute
+    self.db.validate_no_broken_transaction()
+  File "/testbed/django/db/backends/base/base.py", line 448, in validate_no_broken_transaction
+    "An error occurred in the current transaction. You can't "
+django.db.transaction.TransactionManagementError: An error occurred in the current transaction. You can't execute queries until the end of the 'atomic' block.
++ : '>>>>> End Test Output'
++ git checkout 437196da9a386bd4cc62b0ce3f2de4aba468613d tests/delete/tests.py
+Updated 1 path from e918da85dc

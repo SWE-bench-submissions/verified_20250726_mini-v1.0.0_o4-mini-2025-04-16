@@ -1,0 +1,45 @@
+diff --git a/django/http/response.py b/django/http/response.py
+index 6a84e193ba..1776082066 100644
+--- a/django/http/response.py
++++ b/django/http/response.py
+@@ -221,6 +221,8 @@ class HttpResponseBase:
+     # Common methods used by subclasses
+ 
+     def make_bytes(self, value):
++        if isinstance(value, memoryview):
++            return bytes(value)
+         """Turn a value into a bytestring encoded in the output charset."""
+         # Per PEP 3333, this response body must be bytes. To avoid returning
+         # an instance of a subclass, this function returns `bytes(value)`.
+@@ -308,8 +310,10 @@ class HttpResponse(HttpResponseBase):
+ 
+     @content.setter
+     def content(self, value):
++        if isinstance(value, memoryview):
++            content = value.tobytes()
+         # Consume iterators upon assignment to allow repeated iteration.
+-        if hasattr(value, '__iter__') and not isinstance(value, (bytes, str)):
++        elif hasattr(value, '__iter__') and not isinstance(value, (bytes, str)):
+             content = b''.join(self.make_bytes(chunk) for chunk in value)
+             if hasattr(value, 'close'):
+                 try:
+@@ -485,6 +489,8 @@ class HttpResponseNotModified(HttpResponse):
+ 
+     @HttpResponse.content.setter
+     def content(self, value):
++        if isinstance(value, memoryview):
++            content = value.tobytes()
+         if value:
+             raise AttributeError("You cannot set content to a 304 (Not Modified) response")
+         self._container = []
+diff --git a/mv_test.py b/mv_test.py
+new file mode 100644
+index 0000000000..15ea8c9889
+--- /dev/null
++++ b/mv_test.py
+@@ -0,0 +1,5 @@
++from django.conf import settings
++settings.configure(DEFAULT_CHARSET='utf-8')
++from django.http import HttpResponse
++resp = HttpResponse(memoryview(b"My Content"))
++print(resp.content == b"My Content", resp.content)

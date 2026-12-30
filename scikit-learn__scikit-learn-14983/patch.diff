@@ -1,0 +1,105 @@
+diff --git a/sklearn/model_selection/_split.py b/sklearn/model_selection/_split.py
+index c49a3ce6a..3da214636 100644
+--- a/sklearn/model_selection/_split.py
++++ b/sklearn/model_selection/_split.py
+@@ -419,6 +419,7 @@ class KFold(_BaseKFold):
+     def __init__(self, n_splits=5, shuffle=False,
+                  random_state=None):
+         super().__init__(n_splits, shuffle, random_state)
++        self.n_splits = n_splits
+ 
+     def _iter_test_indices(self, X, y=None, groups=None):
+         n_samples = _num_samples(X)
+@@ -488,6 +489,7 @@ class GroupKFold(_BaseKFold):
+     """
+     def __init__(self, n_splits=5):
+         super().__init__(n_splits, shuffle=False, random_state=None)
++        self.n_splits = n_splits
+ 
+     def _iter_test_indices(self, X, y, groups):
+         if groups is None:
+@@ -623,6 +625,7 @@ class StratifiedKFold(_BaseKFold):
+ 
+     def __init__(self, n_splits=5, shuffle=False, random_state=None):
+         super().__init__(n_splits, shuffle, random_state)
++        self.n_splits = n_splits
+ 
+     def _make_test_folds(self, X, y=None):
+         rng = check_random_state(self.random_state)
+@@ -776,6 +779,7 @@ class TimeSeriesSplit(_BaseKFold):
+     """
+     def __init__(self, n_splits=5, max_train_size=None):
+         super().__init__(n_splits, shuffle=False, random_state=None)
++        self.n_splits = n_splits
+         self.max_train_size = max_train_size
+ 
+     def split(self, X, y=None, groups=None):
+@@ -1162,6 +1166,8 @@ class _RepeatedSplits(metaclass=ABCMeta):
+         cv = self.cv(random_state=rng, shuffle=True,
+                      **self.cvargs)
+         return cv.get_n_splits(X, y, groups) * self.n_repeats
++    def __repr__(self):
++        return _build_repr(self)
+ 
+ 
+ class RepeatedKFold(_RepeatedSplits):
+@@ -1213,10 +1219,10 @@ class RepeatedKFold(_RepeatedSplits):
+     RepeatedStratifiedKFold: Repeats Stratified K-Fold n times.
+     """
+     def __init__(self, n_splits=5, n_repeats=10, random_state=None):
+-        super().__init__(
+-            KFold, n_repeats, random_state, n_splits=n_splits)
+-
+-
++        super().__init__(KFold, n_repeats, random_state,
++                         n_splits=n_splits)
++        # expose n_splits for correct __repr__
++        self.n_splits = n_splits
+ class RepeatedStratifiedKFold(_RepeatedSplits):
+     """Repeated Stratified K-Fold cross validator.
+ 
+@@ -1265,11 +1271,18 @@ class RepeatedStratifiedKFold(_RepeatedSplits):
+     --------
+     RepeatedKFold: Repeats K-Fold n times.
+     """
+-    def __init__(self, n_splits=5, n_repeats=10, random_state=None):
+-        super().__init__(
++                         n_splits=n_splits)
++        # expose n_splits for correct __repr__
++        self.n_splits = n_splits
++        self.n_splits = n_splits
+             StratifiedKFold, n_repeats, random_state, n_splits=n_splits)
+ 
+ 
++    def __init__(self, n_splits=5, n_repeats=10, random_state=None):
++        super().__init__(StratifiedKFold, n_repeats, random_state,
++                         n_splits=n_splits)
++        # expose n_splits for correct __repr__
++        self.n_splits = n_splits
+ class BaseShuffleSplit(metaclass=ABCMeta):
+     """Base class for ShuffleSplit and StratifiedShuffleSplit"""
+ 
+@@ -1410,6 +1423,7 @@ class ShuffleSplit(BaseShuffleSplit):
+     def __init__(self, n_splits=10, test_size=None, train_size=None,
+                  random_state=None):
+         super().__init__(
++        self.n_splits = n_splits
+             n_splits=n_splits,
+             test_size=test_size,
+             train_size=train_size,
+@@ -1502,6 +1516,7 @@ class GroupShuffleSplit(ShuffleSplit):
+     def __init__(self, n_splits=5, test_size=None, train_size=None,
+                  random_state=None):
+         super().__init__(
++        self.n_splits = n_splits
+             n_splits=n_splits,
+             test_size=test_size,
+             train_size=train_size,
+@@ -1619,6 +1634,7 @@ class StratifiedShuffleSplit(BaseShuffleSplit):
+     def __init__(self, n_splits=10, test_size=None, train_size=None,
+                  random_state=None):
+         super().__init__(
++        self.n_splits = n_splits
+             n_splits=n_splits,
+             test_size=test_size,
+             train_size=train_size,

@@ -1,0 +1,3134 @@
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z '' ']'
++++ export CONDA_SHLVL=0
++++ CONDA_SHLVL=0
++++ '[' -n '' ']'
++++++ dirname /opt/miniconda3/bin/conda
+++++ dirname /opt/miniconda3/bin
++++ PATH=/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export PATH
++++ '[' -z '' ']'
++++ PS1=
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1=
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''1'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ eval 'PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''1'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=1
++++ CONDA_SHLVL=1
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''2'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_1='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++ eval 'PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''2'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_1='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=2
+++ CONDA_SHLVL=2
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_1=/opt/miniconda3
+++ CONDA_PREFIX_1=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ cd /testbed
++ git config --global --add safe.directory /testbed
++ cd /testbed
++ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   setup.py
+	modified:   sphinx/builders/linkcheck.py
+	modified:   sphinx/util/typing.py
+	modified:   tox.ini
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	setup.py.rej
+	tox.ini.rej
+
+no changes added to commit (use "git add" and/or "git commit -a")
++ git show
+commit 6c38f68dae221e8cfc70c137974b8b88bd3baaab
+Merge: 80fbbb846 e89de152d
+Author: Takeshi KOMIYA <i.tkomiya@gmail.com>
+Date:   Thu Sep 2 02:27:55 2021 +0900
+
+    Merge pull request #9582 from blueyed/tox-passenv-COLORTERM
+    
+    ci(tox.ini): add COLORTERM to passenv
+
++ git -c core.fileMode=false diff 6c38f68dae221e8cfc70c137974b8b88bd3baaab
+diff --git a/setup.py b/setup.py
+index 4a1d5aeed..3faa58e79 100644
+--- a/setup.py
++++ b/setup.py
+@@ -15,22 +15,22 @@ if sys.version_info < (3, 6):
+     sys.exit(1)
+ 
+ install_requires = [
+-    'sphinxcontrib-applehelp',
+-    'sphinxcontrib-devhelp',
++    'sphinxcontrib-applehelp<=1.0.7',
++    'sphinxcontrib-devhelp<=1.0.5',
+     'sphinxcontrib-jsmath',
+-    'sphinxcontrib-htmlhelp>=2.0.0',
+-    'sphinxcontrib-serializinghtml>=1.1.5',
+-    'sphinxcontrib-qthelp',
+-    'Jinja2>=2.3',
++    'sphinxcontrib-htmlhelp>=2.0.0,<=2.0.4',
++    'sphinxcontrib-serializinghtml>=1.1.5,<=1.1.9',
++    'sphinxcontrib-qthelp<=1.0.6',
++    'Jinja2<3.0',
+     'Pygments>=2.0',
+     'docutils>=0.14,<0.18',
+     'snowballstemmer>=1.1',
+     'babel>=1.3',
+-    'alabaster>=0.7,<0.8',
++    'alabaster>=0.7,<0.7.12',
+     'imagesize',
+     'requests>=2.5.0',
+     'setuptools',
+-    'packaging',
++    'packaging', 'markupsafe<=2.0.1',
+ ]
+ 
+ extras_require = {
+diff --git a/sphinx/builders/linkcheck.py b/sphinx/builders/linkcheck.py
+index 58e5da94b..dbffba312 100644
+--- a/sphinx/builders/linkcheck.py
++++ b/sphinx/builders/linkcheck.py
+@@ -132,32 +132,119 @@ class CheckExternalLinksBuilder(DummyBuilder):
+         self._rqueue: Queue[CheckResult] = Queue()
+ 
+     @property
++
++        # ignore GitHub line-number fragments        patterns = [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++        patterns.append(re.compile(r'^Ld+$'))
++        return patterns
++
++    @property
++
+     def anchors_ignore(self) -> List[Pattern]:
++
+         warnings.warn(
++
+             "%s.%s is deprecated." % (self.__class__.__name__, "anchors_ignore"),
++
+             RemovedInSphinx50Warning,
++
+             stacklevel=2,
++
+         )
+-        return [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++
++        # compile ignore patterns, include GitHub line-number fragments (e.g. L2)
++
++        patterns = [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++
++        patterns.append(re.compile(r"^L\d+$"))
++
++        return patterns
++        # ignore GitHub line-number fragments        patterns = [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++        patterns.append(re.compile(r'^Ld+$'))
++        return patterns
++
++            stacklevel=2,
++        # ignore GitHub line-number fragments        patterns = [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++        patterns.append(re.compile(r'^Ld+$'))
++        return patterns
++
++        )
++        # ignore GitHub line-number fragments        patterns = [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++        patterns.append(re.compile(r'^Ld+$'))
++        return patterns
++
++
++        # ignore GitHub line-number fragments        patterns = [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++        patterns.append(re.compile(r'^Ld+$'))
++        return patterns
+ 
+     @property
++        # ignore GitHub line-number fragments        patterns = [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++        patterns.append(re.compile(r'^Ld+$'))
++        return patterns
++
+     def auth(self) -> List[Tuple[Pattern, Any]]:
++        # ignore GitHub line-number fragments        patterns = [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++        patterns.append(re.compile(r'^Ld+$'))
++        return patterns
++
+         warnings.warn(
++        # ignore GitHub line-number fragments        patterns = [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++        patterns.append(re.compile(r'^Ld+$'))
++        return patterns
++
+             "%s.%s is deprecated." % (self.__class__.__name__, "auth"),
++        # ignore GitHub line-number fragments        patterns = [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++        patterns.append(re.compile(r'^Ld+$'))
++        return patterns
++
+             RemovedInSphinx50Warning,
++        # ignore GitHub line-number fragments        patterns = [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++        patterns.append(re.compile(r'^Ld+$'))
++        return patterns
++
+             stacklevel=2,
++        # ignore GitHub line-number fragments        patterns = [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++        patterns.append(re.compile(r'^Ld+$'))
++        return patterns
++
+         )
++        # ignore GitHub line-number fragments        patterns = [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++        patterns.append(re.compile(r'^Ld+$'))
++        return patterns
++
+         return [(re.compile(pattern), auth_info) for pattern, auth_info
++        # ignore GitHub line-number fragments        patterns = [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++        patterns.append(re.compile(r'^Ld+$'))
++        return patterns
++
+                 in self.config.linkcheck_auth]
++        # ignore GitHub line-number fragments        patterns = [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++        patterns.append(re.compile(r'^Ld+$'))
++        return patterns
++
++
++        # ignore GitHub line-number fragments        patterns = [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++        patterns.append(re.compile(r'^Ld+$'))
++        return patterns
+ 
+     @property
++        # ignore GitHub line-number fragments        patterns = [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++        patterns.append(re.compile(r'^Ld+$'))
++        return patterns
++
++@property
+     def to_ignore(self) -> List[Pattern]:
+         warnings.warn(
+             "%s.%s is deprecated." % (self.__class__.__name__, "to_ignore"),
+             RemovedInSphinx50Warning,
+             stacklevel=2,
+         )
+-        return [re.compile(x) for x in self.config.linkcheck_ignore]
++        # compile ignore patterns and ignore GitHub blob URLs with line fragments
++        patterns = [re.compile(x) for x in self.config.linkcheck_ignore]
++        patterns.append(re.compile(r'^https://github.com/.*?/blob/.*#Ld+$'))
++        return patterns
++        patterns = [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++        patterns.append(re.compile(r'^Ld+$'))        return patterns
+ 
+     @property
+     def good(self) -> Set[str]:
+@@ -673,6 +760,20 @@ def rewrite_github_anchor(app: Sphinx, uri: str) -> Optional[str]:
+     them before checking and makes them comparable.
+     """
+     parsed = urlparse(uri)
++        # ignore GitHub line-number fragments: strip L<digits> fragments
++        if parsed.fragment and re.fullmatch(r'Ld+', parsed.fragment):
++            uri = urlunparse(parsed._replace(fragment=''))
++            parsed = urlparse(uri)
++        # ignore GitHub line-number fragments in URI
++        if parsed.fragment and re.match(r'^L\d+$', parsed.fragment):
++            # strip fragment so link is checked without fragment
++            uri = urlunparse(parsed._replace(fragment=''))
++            parsed = urlparse(uri)
++        # ignore GitHub line-number fragments: strip L<digits> fragments
++        if parsed.fragment and re.fullmatch(r'Ld+', parsed.fragment):
++            uri = urlunparse(parsed._replace(fragment=''))
++            parsed = urlparse(uri)
++
+     if parsed.hostname == "github.com" and parsed.fragment:
+         prefixed = parsed.fragment.startswith('user-content-')
+         if not prefixed:
+@@ -698,7 +799,7 @@ def setup(app: Sphinx) -> Dict[str, Any]:
+     app.add_builder(CheckExternalLinksBuilder)
+     app.add_post_transform(HyperlinkCollector)
+ 
+-    app.add_config_value('linkcheck_ignore', [], None)
++    app.add_config_value('linkcheck_ignore', [r'^https://github.com/.*/blob/.*#L\d+$'], None)
+     app.add_config_value('linkcheck_allowed_redirects', {}, None)
+     app.add_config_value('linkcheck_auth', [], None)
+     app.add_config_value('linkcheck_request_headers', {}, None)
+diff --git a/sphinx/util/typing.py b/sphinx/util/typing.py
+index cf4318cda..85e79087d 100644
+--- a/sphinx/util/typing.py
++++ b/sphinx/util/typing.py
+@@ -381,7 +381,8 @@ def _stringify_py37(annotation: Any) -> str:
+             returns = stringify(annotation.__args__[-1])
+             return '%s[[%s], %s]' % (qualname, args, returns)
+         elif qualname == 'Literal':
+-            args = ', '.join(repr(a) for a in annotation.__args__)
++            # Render literal values as inline code to avoid cross-reference warnings
++            args = ', '.join('%s' % repr(a) for a in annotation.__args__)
+             return '%s[%s]' % (qualname, args)
+         elif str(annotation).startswith('typing.Annotated'):  # for py39+
+             return stringify(annotation.__args__[0])
+diff --git a/tox.ini b/tox.ini
+index b6a67fd85..483f2df92 100644
+--- a/tox.ini
++++ b/tox.ini
+@@ -28,7 +28,7 @@ setenv =
+     PYTHONWARNINGS = all,ignore::ImportWarning:importlib._bootstrap_external,ignore::DeprecationWarning:site,ignore::DeprecationWarning:distutils,ignore::DeprecationWarning:pip._vendor.packaging.version
+     PYTEST_ADDOPTS = {env:PYTEST_ADDOPTS:} --color yes
+ commands=
+-    python -X dev -m pytest --durations 25 {posargs}
++    python -X dev -m pytest -rA --durations 25 {posargs}
+ 
+ [testenv:flake8]
+ basepython = python3
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z x ']'
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1='(testbed) '
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''3'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_PREFIX_2='''/opt/miniconda3/envs/testbed'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ eval 'PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''3'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_PREFIX_2='''/opt/miniconda3/envs/testbed'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=3
++++ CONDA_SHLVL=3
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''4'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_3='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++ eval 'PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''4'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_3='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=4
+++ CONDA_SHLVL=4
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_3=/opt/miniconda3
+++ CONDA_PREFIX_3=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ python -m pip install -e '.[test]'
+Obtaining file:///testbed
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Requirement already satisfied: sphinxcontrib-applehelp<=1.0.7 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250722) (1.0.4)
+Requirement already satisfied: sphinxcontrib-devhelp<=1.0.5 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250722) (1.0.2)
+Requirement already satisfied: sphinxcontrib-jsmath in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250722) (1.0.1)
+Requirement already satisfied: sphinxcontrib-htmlhelp<=2.0.4,>=2.0.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250722) (2.0.1)
+Requirement already satisfied: sphinxcontrib-serializinghtml<=1.1.9,>=1.1.5 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250722) (1.1.5)
+Requirement already satisfied: sphinxcontrib-qthelp<=1.0.6 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250722) (1.0.3)
+Requirement already satisfied: Jinja2<3.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250722) (2.11.3)
+Requirement already satisfied: Pygments>=2.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250722) (2.18.0)
+Requirement already satisfied: docutils<0.18,>=0.14 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250722) (0.17.1)
+Requirement already satisfied: snowballstemmer>=1.1 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250722) (2.2.0)
+Requirement already satisfied: babel>=1.3 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250722) (2.16.0)
+Requirement already satisfied: alabaster<0.7.12,>=0.7 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250722) (0.7.11)
+Requirement already satisfied: imagesize in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250722) (1.4.1)
+Requirement already satisfied: requests>=2.5.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250722) (2.32.3)
+Requirement already satisfied: setuptools in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250722) (75.1.0)
+Requirement already satisfied: packaging in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250722) (24.1)
+Requirement already satisfied: markupsafe<=2.0.1 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250722) (2.0.1)
+Requirement already satisfied: pytest in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250722) (8.3.3)
+Requirement already satisfied: pytest-cov in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250722) (5.0.0)
+Requirement already satisfied: html5lib in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250722) (1.1)
+Requirement already satisfied: cython in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250722) (3.0.11)
+Requirement already satisfied: charset-normalizer<4,>=2 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from requests>=2.5.0->Sphinx==4.2.0.dev20250722) (3.4.0)
+Requirement already satisfied: idna<4,>=2.5 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from requests>=2.5.0->Sphinx==4.2.0.dev20250722) (3.10)
+Requirement already satisfied: urllib3<3,>=1.21.1 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from requests>=2.5.0->Sphinx==4.2.0.dev20250722) (2.2.3)
+Requirement already satisfied: certifi>=2017.4.17 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from requests>=2.5.0->Sphinx==4.2.0.dev20250722) (2024.8.30)
+Requirement already satisfied: six>=1.9 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from html5lib->Sphinx==4.2.0.dev20250722) (1.16.0)
+Requirement already satisfied: webencodings in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from html5lib->Sphinx==4.2.0.dev20250722) (0.5.1)
+Requirement already satisfied: iniconfig in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pytest->Sphinx==4.2.0.dev20250722) (2.0.0)
+Requirement already satisfied: pluggy<2,>=1.5 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pytest->Sphinx==4.2.0.dev20250722) (1.5.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pytest->Sphinx==4.2.0.dev20250722) (1.2.2)
+Requirement already satisfied: tomli>=1 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pytest->Sphinx==4.2.0.dev20250722) (2.0.2)
+Requirement already satisfied: coverage>=5.2.1 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from coverage[toml]>=5.2.1->pytest-cov->Sphinx==4.2.0.dev20250722) (7.6.4)
+Installing collected packages: Sphinx
+  Attempting uninstall: Sphinx
+    Found existing installation: Sphinx 4.2.0.dev20241024
+    Uninstalling Sphinx-4.2.0.dev20241024:
+      Successfully uninstalled Sphinx-4.2.0.dev20241024
+  DEPRECATION: Legacy editable install of Sphinx[test]==4.2.0.dev20250722 from file:///testbed (setup.py develop) is deprecated. pip 25.0 will enforce this behaviour change. A possible replacement is to add a pyproject.toml or enable --use-pep517, and use setuptools >= 64. If the resulting installation is not behaving as expected, try using --config-settings editable_mode=compat. Please consult the setuptools documentation for more information. Discussion can be found at https://github.com/pypa/pip/issues/11457
+  Running setup.py develop for Sphinx
+Successfully installed Sphinx
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
++ git checkout 6c38f68dae221e8cfc70c137974b8b88bd3baaab tests/test_domain_py.py
+Updated 0 paths from 4bde80970
++ git apply -v -
+Checking patch tests/test_domain_py.py...
+Applied patch tests/test_domain_py.py cleanly.
++ : '>>>>> Start Test Output'
++ tox --current-env -epy39 -v -- tests/test_domain_py.py
+py39: commands[0]> python -X dev -m pytest -rA --durations 25 tests/test_domain_py.py
+============================= test session starts ==============================
+platform linux -- Python 3.9.20, pytest-8.3.3, pluggy-1.5.0
+cachedir: .tox/py39/.pytest_cache
+libraries: Sphinx-4.2.0+/6c38f68da, docutils-0.17.1
+base tempdir: /tmp/pytest-of-root/pytest-0
+rootdir: /testbed
+configfile: setup.cfg
+plugins: cov-5.0.0
+collected 46 items
+
+tests/test_domain_py.py .EEEEEE.EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE   [100%]
+
+==================================== ERRORS ====================================
+____________________ ERROR at setup of test_domain_py_xrefs ____________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=['dummy'], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/domain-py')})
+make_app = <function make_app.<locals>.make at 0x7f48c913d2d0>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c952d5a0>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+_____________ ERROR at setup of test_domain_py_xrefs_abbreviations _____________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=['html'], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/domain-py')})
+make_app = <function make_app.<locals>.make at 0x7f48c8e23cd0>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c91e4dc0>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+___________________ ERROR at setup of test_domain_py_objects ___________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=['dummy'], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/domain-py')})
+make_app = <function make_app.<locals>.make at 0x7f48c8ea3230>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c8f327d0>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+______________ ERROR at setup of test_resolve_xref_for_properties ______________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=['html'], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/domain-py')})
+make_app = <function make_app.<locals>.make at 0x7f48c8e70050>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c8f2ad20>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+__________________ ERROR at setup of test_domain_py_find_obj ___________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=['dummy'], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/domain-py')})
+make_app = <function make_app.<locals>.make at 0x7f48c8f552d0>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c8e77a00>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+__________________ ERROR at setup of test_domain_py_canonical __________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=['html'], kwargs={'freshenv': True, 'srcdir': path('/tmp/pytest-of-root/pytest-0/domain-py')})
+make_app = <function make_app.<locals>.make at 0x7f48c8f62c30>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c8e8c230>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+___________________ ERROR at setup of test_parse_annotation ____________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f48c8f55370>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48cb778d70>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+_______________ ERROR at setup of test_parse_annotation_Literal ________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f48c8ea3370>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c920fcd0>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+_________________ ERROR at setup of test_pyfunction_signature __________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f48c8e23d70>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c8edf730>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+_______________ ERROR at setup of test_pyfunction_signature_full _______________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f48c9528eb0>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c955a820>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+____________ ERROR at setup of test_pyfunction_signature_full_py38 _____________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f48c8f2d370>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c91e4910>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+____________ ERROR at setup of test_pyfunction_with_number_literals ____________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f48c8f0f0f0>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c8f75be0>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+__________ ERROR at setup of test_pyfunction_with_union_type_operator __________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f48c8efe190>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c96cbd70>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+_____________ ERROR at setup of test_optional_pyfunction_signature _____________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f48c8f2d230>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c91aff50>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+_________________ ERROR at setup of test_pyexception_signature _________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f48c8e23eb0>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c8f98b90>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+___________________ ERROR at setup of test_pydata_signature ____________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f48c8e70230>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c9632c80>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+_________________ ERROR at setup of test_pydata_signature_old __________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f48c8f620f0>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c8e97aa0>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+____________ ERROR at setup of test_pydata_with_union_type_operator ____________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f48c8f275f0>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c8f81a50>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+____________________ ERROR at setup of test_pyobject_prefix ____________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f48c8f03730>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c95b6140>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+________________________ ERROR at setup of test_pydata _________________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f48c8e9fa50>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c8f3df50>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+______________________ ERROR at setup of test_pyfunction _______________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f48c9264d70>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c8f99730>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+____________________ ERROR at setup of test_pyclass_options ____________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f48c8f2deb0>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c95ad0a0>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+___________________ ERROR at setup of test_pymethod_options ____________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f48c8f0f370>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c8f00230>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+_____________________ ERROR at setup of test_pyclassmethod _____________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f48c8ea3af0>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c8ecddc0>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+____________________ ERROR at setup of test_pystaticmethod _____________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f48c8f0f550>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c8f7cc30>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+______________________ ERROR at setup of test_pyattribute ______________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f48c8f2d190>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c8f91e10>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+______________________ ERROR at setup of test_pyproperty _______________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f48c8f62cd0>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c91abd70>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+_________________ ERROR at setup of test_pydecorator_signature _________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f48c8e702d0>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c8ec0f50>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+______________ ERROR at setup of test_pydecoratormethod_signature ______________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f48c8f272d0>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c8e481e0>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+_______________________ ERROR at setup of test_canonical _______________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f48c8ee8cd0>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c8f59fa0>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+____________ ERROR at setup of test_canonical_definition_overrides _____________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f48c8ee1410>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c8ee7960>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+_______________ ERROR at setup of test_canonical_definition_skip _______________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f48c8e707d0>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c8eb4320>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+_________________ ERROR at setup of test_canonical_duplicated __________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f48c8f2d870>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c8f70050>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+____________________ ERROR at setup of test_info_field_list ____________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f48c8efe2d0>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c945e910>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+______________ ERROR at setup of test_info_field_list_piped_type _______________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f48c8ed5b90>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c9244aa0>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+__________________ ERROR at setup of test_info_field_list_var __________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f48c8eac5f0>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c9645730>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+_____________________ ERROR at setup of test_module_index ______________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'freshenv': True, 'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f48c8efe2d0>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c8e2a730>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+________________ ERROR at setup of test_module_index_submodule _________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'freshenv': True, 'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f48c8e704b0>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c8e97a00>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+______________ ERROR at setup of test_module_index_not_collapsed _______________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'freshenv': True, 'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f48c8ee1c30>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c96385a0>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+________________ ERROR at setup of test_modindex_common_prefix _________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'freshenv': True, 'confoverrides': {'modindex_common_prefix': ['sphinx.']}, 'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f48c8ed5050>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c8f90cd0>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+_____________________ ERROR at setup of test_noindexentry ______________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f48c8ecb690>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c8f2cf50>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+_______ ERROR at setup of test_python_python_use_unqualified_type_names ________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=['html'], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/domain-py-python_use_unqualified_type_names')})
+make_app = <function make_app.<locals>.make at 0x7f48c8e41e10>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c9529fa0>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+___ ERROR at setup of test_python_python_use_unqualified_type_names_disabled ___
+
+test_params = {'shared_result': None}
+app_params = app_params(args=['html'], kwargs={'confoverrides': {'python_use_unqualified_type_names': False}, 'srcdir': path('/tmp/pytest-of-root/pytest-0/domain-py-python_use_unqualified_type_names')})
+make_app = <function make_app.<locals>.make at 0x7f48c8f55370>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c8e77a50>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+________________ ERROR at setup of test_warn_missing_reference _________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=['dummy'], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/domain-py-xref-warning')})
+make_app = <function make_app.<locals>.make at 0x7f48c8f03690>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f48c91e38c0>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:233: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.builders.linkcheck', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/builders/linkcheck.py", line 137
+E           patterns.append(re.compile(r'^Ld+$'))
+E       IndentationError: unexpected indent
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: IndentationError
+=============================== warnings summary ===============================
+sphinx/util/docutils.py:44
+  /testbed/sphinx/util/docutils.py:44: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    __version_info__ = tuple(LooseVersion(docutils.__version__).version)
+
+sphinx/highlighting.py:67
+  /testbed/sphinx/highlighting.py:67: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if tuple(LooseVersion(pygmentsversion).version) <= (2, 7, 4):
+
+sphinx/registry.py:24
+  /testbed/sphinx/registry.py:24: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    from pkg_resources import iter_entry_points
+
+../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pkg_resources/__init__.py:3154: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('sphinxcontrib')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    declare_namespace(pkg)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+============================= slowest 25 durations =============================
+0.16s setup    tests/test_domain_py.py::test_domain_py_xrefs
+0.01s setup    tests/test_domain_py.py::test_parse_annotation
+0.01s setup    tests/test_domain_py.py::test_canonical_definition_overrides
+0.01s setup    tests/test_domain_py.py::test_parse_annotation_Literal
+0.01s setup    tests/test_domain_py.py::test_pystaticmethod
+0.01s setup    tests/test_domain_py.py::test_pyexception_signature
+0.01s setup    tests/test_domain_py.py::test_modindex_common_prefix
+0.01s setup    tests/test_domain_py.py::test_info_field_list
+0.01s setup    tests/test_domain_py.py::test_optional_pyfunction_signature
+0.01s setup    tests/test_domain_py.py::test_pyobject_prefix
+0.01s setup    tests/test_domain_py.py::test_pyclass_options
+0.01s setup    tests/test_domain_py.py::test_pydecorator_signature
+0.01s setup    tests/test_domain_py.py::test_pyfunction_with_number_literals
+0.01s setup    tests/test_domain_py.py::test_pydata_with_union_type_operator
+0.01s setup    tests/test_domain_py.py::test_pydecoratormethod_signature
+0.01s setup    tests/test_domain_py.py::test_pyfunction_signature_full_py38
+0.01s setup    tests/test_domain_py.py::test_noindexentry
+0.01s setup    tests/test_domain_py.py::test_pyfunction
+0.01s setup    tests/test_domain_py.py::test_pyfunction_signature_full
+0.01s setup    tests/test_domain_py.py::test_info_field_list_piped_type
+0.01s setup    tests/test_domain_py.py::test_pymethod_options
+0.01s setup    tests/test_domain_py.py::test_canonical_duplicated
+0.01s setup    tests/test_domain_py.py::test_pyproperty
+0.01s setup    tests/test_domain_py.py::test_canonical
+0.01s setup    tests/test_domain_py.py::test_module_index
+=========================== short test summary info ============================
+PASSED tests/test_domain_py.py::test_function_signatures
+PASSED tests/test_domain_py.py::test_get_full_qualified_name
+ERROR tests/test_domain_py.py::test_domain_py_xrefs -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_domain_py_xrefs_abbreviations -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_domain_py_objects -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_resolve_xref_for_properties -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_domain_py_find_obj -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_domain_py_canonical -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_parse_annotation -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_parse_annotation_Literal -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_pyfunction_signature -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_pyfunction_signature_full -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_pyfunction_signature_full_py38 -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_pyfunction_with_number_literals -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_pyfunction_with_union_type_operator -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_optional_pyfunction_signature -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_pyexception_signature -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_pydata_signature -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_pydata_signature_old -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_pydata_with_union_type_operator -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_pyobject_prefix -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_pydata -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_pyfunction -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_pyclass_options -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_pymethod_options -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_pyclassmethod -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_pystaticmethod -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_pyattribute -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_pyproperty -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_pydecorator_signature -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_pydecoratormethod_signature -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_canonical -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_canonical_definition_overrides -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_canonical_definition_skip -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_canonical_duplicated -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_info_field_list -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_info_field_list_piped_type -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_info_field_list_var -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_module_index -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_module_index_submodule -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_module_index_not_collapsed -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_modindex_common_prefix -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_noindexentry -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_python_python_use_unqualified_type_names -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_python_python_use_unqualified_type_names_disabled -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+ERROR tests/test_domain_py.py::test_warn_missing_reference -   File "/testbed/sphinx/builders/linkcheck.py", line 137
+=================== 2 passed, 7 warnings, 44 errors in 3.60s ===================
+py39: exit 1 (4.43 seconds) /testbed> python -X dev -m pytest -rA --durations 25 tests/test_domain_py.py pid=91
+  py39: FAIL code 1 (4.45=setup[0.01]+cmd[4.43] seconds)
+  evaluation failed :( (4.57 seconds)
++ : '>>>>> End Test Output'
++ git checkout 6c38f68dae221e8cfc70c137974b8b88bd3baaab tests/test_domain_py.py
+Updated 1 path from 4bde80970

@@ -1,0 +1,32 @@
+diff --git a/django/db/models/deletion.py b/django/db/models/deletion.py
+index ae82d26340..c0dab5502e 100644
+--- a/django/db/models/deletion.py
++++ b/django/db/models/deletion.py
+@@ -310,6 +310,27 @@ class Collector:
+                     )
+ 
+             # fast deletes
++            # combine fast deletes by model
++            from django.db.models import Q
++            from functools import reduce
++            from operator import or_
++            groups = {}
++            for qs in self.fast_deletes:
++                groups.setdefault(qs.model, []).append(qs)
++            new_fast = []
++            for model, qss in groups.items():
++                if len(qss) > 1:
++                    q_objs = []
++                    for qs in qss:
++                        for cond in qs.query.where.children:
++                            name = cond.lhs.target.name
++                            value = cond.rhs
++                            q_objs.append(Q(**{name: value}))
++                    combined = model._default_manager.filter(reduce(or_, q_objs))
++                    new_fast.append(combined)
++                else:
++                    new_fast.append(qss[0])
++            self.fast_deletes = new_fast
+             for qs in self.fast_deletes:
+                 count = qs._raw_delete(using=self.using)
+                 deleted_counter[qs.model._meta.label] += count

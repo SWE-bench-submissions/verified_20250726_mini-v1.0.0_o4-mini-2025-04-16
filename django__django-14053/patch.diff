@@ -1,0 +1,66 @@
+diff --git a/django/contrib/staticfiles/storage.py b/django/contrib/staticfiles/storage.py
+index 494890cc23..e598462d63 100644
+--- a/django/contrib/staticfiles/storage.py
++++ b/django/contrib/staticfiles/storage.py
+@@ -227,16 +227,21 @@ class HashedFilesMixin:
+             if matches_patterns(path, self._patterns)
+         ]
+         # Do a single pass first. Post-process all files once, then repeat for
++        yielded = set()
+         # adjustable files.
+         for name, hashed_name, processed, _ in self._post_process(paths, adjustable_paths, hashed_files):
+-            yield name, hashed_name, processed
++            if name not in yielded:
++                yield name, hashed_name, processed
++                yielded.add(name)
+ 
+         paths = {path: paths[path] for path in adjustable_paths}
+ 
+         for i in range(self.max_post_process_passes):
+             substitutions = False
+             for name, hashed_name, processed, subst in self._post_process(paths, adjustable_paths, hashed_files):
+-                yield name, hashed_name, processed
++                if name not in yielded:
++                    yield name, hashed_name, processed
++                    yielded.add(name)
+                 substitutions = substitutions or subst
+ 
+             if not substitutions:
+diff --git a/test_pp.py b/test_pp.py
+new file mode 100644
+index 0000000000..61d9e7697a
+--- /dev/null
++++ b/test_pp.py
+@@ -0,0 +1,32 @@
++import os, sys
++sys.path.insert(0, os.getcwd())
++from django.contrib.staticfiles.storage import HashedFilesMixin
++from django.core.files.base import ContentFile
++class DummyStorage(HashedFilesMixin):
++    max_post_process_passes = 2
++    keep_intermediate_files = False
++    _patterns = {}
++    def __init__(self):
++        self._files = {}
++        self.hashed_files = {}
++    def open(self, name):
++        return ContentFile(self._files[name].encode())
++    def exists(self, name):
++        return False
++    def delete(self, name):
++        pass
++    def _save(self, name, content):
++        data = content.read()
++        self._files[name] = data.decode() if isinstance(data, bytes) else data
++        return name
++    def hashed_name(self, name, content=None):
++        return name + ".h"
++storage = DummyStorage()
++storage._files = {'file.txt': 'hello'}
++paths = {'file.txt': (storage, 'file.txt')}
++yields = list(storage.post_process(paths, dry_run=False))
++names = [y[0] for y in yields]
++if len(names) != len(set(names)):
++    print("Duplicates detected:", names)
++    sys.exit(1)
++print("OK")

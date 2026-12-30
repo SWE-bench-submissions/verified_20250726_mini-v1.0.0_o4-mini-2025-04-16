@@ -1,0 +1,26 @@
+diff --git a/django/db/migrations/autodetector.py b/django/db/migrations/autodetector.py
+index 5f41053283..0d5f525a0a 100644
+--- a/django/db/migrations/autodetector.py
++++ b/django/db/migrations/autodetector.py
+@@ -616,6 +616,10 @@ class MigrationAutodetector:
+             indexes = model_state.options.pop("indexes")
+             constraints = model_state.options.pop("constraints")
+             unique_together = model_state.options.pop("unique_together", None)
++            if unique_together:
++                unique_together = tuple(t for t in unique_together if len(t) > 1)
++                if not unique_together:
++                    unique_together = None
+             index_together = model_state.options.pop("index_together", None)
+             order_with_respect_to = model_state.options.pop(
+                 "order_with_respect_to", None
+@@ -834,6 +838,10 @@ class MigrationAutodetector:
+                         related_fields[field_name] = field
+             # Generate option removal first
+             unique_together = model_state.options.pop("unique_together", None)
++            if unique_together:
++                unique_together = tuple(t for t in unique_together if len(t) > 1)
++                if not unique_together:
++                    unique_together = None
+             index_together = model_state.options.pop("index_together", None)
+             if unique_together:
+                 self.add_operation(

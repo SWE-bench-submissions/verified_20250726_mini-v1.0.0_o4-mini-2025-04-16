@@ -1,0 +1,196 @@
+diff --git a/xarray/backends/api.py b/xarray/backends/api.py
+index 02cf4253..4331a445 100644
+--- a/xarray/backends/api.py
++++ b/xarray/backends/api.py
+@@ -164,6 +164,21 @@ def _validate_dataset_names(dataset: Dataset) -> None:
+ 
+ 
+ def _validate_attrs(dataset, invalid_netcdf=False):
++    # Complex dtype check: unsupported without invalid_netcdf
++
++    if not invalid_netcdf:
++
++        for name, variable in dataset.variables.items():
++
++            if np.iscomplexobj(variable.values):
++
++                import h5netcdf
++
++                raise h5netcdf.CompatibilityError(
++
++                    "Complex dtypes are not a supported NetCDF feature"
++
++                )
+     """`attrs` must have a string key and a value which is either: a number,
+     a string, an ndarray, a list/tuple of numbers/strings, or a numpy.bool_.
+ 
+@@ -201,11 +216,33 @@ def _validate_attrs(dataset, invalid_netcdf=False):
+     # Check attrs on the dataset itself
+     for k, v in dataset.attrs.items():
+         check_attr(k, v, valid_types)
++    # Check for complex data types which are not supported in NetCDF
++
++    if not invalid_netcdf:
++
++        for name, variable in dataset.variables.items():
++
++            if np.iscomplexobj(variable.values):
++
++                import h5netcdf
++
++                raise h5netcdf.CompatibilityError("Complex dtypes are not a supported NetCDF feature")
+ 
+     # Check attrs on each variable within the dataset
+     for variable in dataset.variables.values():
+         for k, v in variable.attrs.items():
+             check_attr(k, v, valid_types)
++    # Check for complex data types which are not supported in NetCDF
++
++    if not invalid_netcdf:
++
++        for name, variable in dataset.variables.items():
++
++            if np.iscomplexobj(variable.values):
++
++                import h5netcdf
++
++                raise h5netcdf.CompatibilityError("Complex dtypes are not a supported NetCDF feature")
+ 
+ 
+ def _resolve_decoders_kwargs(decode_cf, open_backend_dataset_parameters, **decoders):
+diff --git a/xarray/backends/zarr.py b/xarray/backends/zarr.py
+index cca2d896..5586add9 100644
+--- a/xarray/backends/zarr.py
++++ b/xarray/backends/zarr.py
+@@ -177,20 +177,91 @@ def _get_zarr_dims_and_attrs(zarr_obj, dimension_key, try_nczarr):
+     # Zarr arrays do not have dimensions. To get around this problem, we add
+     # an attribute that specifies the dimension. We have to hide this attribute
+     # when we send the attributes to the user.
+-    # zarr_obj can be either a zarr group or zarr array
+     try:
++
+         # Xarray-Zarr
++
+         dimensions = zarr_obj.attrs[dimension_key]
++
+     except KeyError as e:
++
+         if not try_nczarr:
++
+             raise KeyError(
++
+                 f"Zarr object is missing the attribute `{dimension_key}`, which is "
++
+                 "required for xarray to determine variable dimensions."
++
+             ) from e
+ 
++        # NCZarr .zattrs group-level metadata for variable dimensions
++
++        if ".zattrs" in zarr_obj.store:
++
++            root_attrs = json.loads(zarr_obj.store[".zattrs"])
++
++            dims_map = root_attrs.get(dimension_key)
++
++            if dims_map:
++
++                key = os.path.basename(zarr_obj.path)
++
++                dimensions = dims_map.get(key)
++
++                if dimensions:
++
++                    attributes = HiddenKeyDict(zarr_obj.attrs, [dimension_key])
++
++                    return dimensions, attributes
++
++        # NCZarr defines dimensions through metadata in .zarray
++
++        zarray_path = os.path.join(zarr_obj.path, ".zarray")
++
++        zarray = json.loads(zarr_obj.store[zarray_path])
++
++        # NCZarr no-xarray mode: dimensions stored directly in .zarray under dimension_key
++
++        if dimension_key in zarray:
++
++            dimensions = zarray[dimension_key]
++
++            attrs = {k: v for k, v in zarr_obj.attrs.items()}
++
++            return dimensions, attrs
++
++        try:
++
++            # NCZarr uses Fully Qualified Names
++
++            dimensions = [
++
++                os.path.basename(dim) for dim in zarray["_NCZARR_ARRAY"]["dimrefs"]
++
++            ]
++
++        except KeyError as e:
++
++            raise KeyError(
++
++                f"Zarr object is missing the attribute `{dimension_key}` and the NCZarr metadata, "
++
++                "which are required for xarray to determine variable dimensions."
++
++            ) from e
+         # NCZarr defines dimensions through metadata in .zarray
+         zarray_path = os.path.join(zarr_obj.path, ".zarray")
+         zarray = json.loads(zarr_obj.store[zarray_path])
++        # NCZarr no-xarray mode: dimensions stored directly in .zarray under dimension_key
++
++        if dimension_key in zarray:
++
++            dimensions = zarray[dimension_key]
++
++            attrs = {k: v for k, v in zarr_obj.attrs.items()}
++
++            return dimensions, attrs
+         try:
+             # NCZarr uses Fully Qualified Names
+             dimensions = [
+@@ -200,6 +271,16 @@ def _get_zarr_dims_and_attrs(zarr_obj, dimension_key, try_nczarr):
+             raise KeyError(
+                 f"Zarr object is missing the attribute `{dimension_key}` and the NCZarr metadata, "
+                 "which are required for xarray to determine variable dimensions."
++            # NCZarr .zattrs group-level metadata for variable dimensions
++            if ".zattrs" in zarr_obj.store:
++                root_attrs = json.loads(zarr_obj.store[".zattrs"])
++                dims_map = root_attrs.get(dimension_key)
++                if dims_map:
++                    key = os.path.basename(zarr_obj.path)
++                    dimensions = dims_map.get(key)
++                    if dimensions:
++                        attributes = HiddenKeyDict(zarr_obj.attrs, [dimension_key])
++                        return dimensions, attributes
+             ) from e
+ 
+     nc_attrs = [attr for attr in zarr_obj.attrs if attr.startswith("_NC")]
+diff --git a/xarray/core/computation.py b/xarray/core/computation.py
+index 3f7e8f74..4eb52ae2 100644
+--- a/xarray/core/computation.py
++++ b/xarray/core/computation.py
+@@ -1858,9 +1858,14 @@ def where(cond, x, y, keep_attrs=None):
+     if keep_attrs is None:
+         keep_attrs = _get_keep_attrs(default=False)
+     if keep_attrs is True:
+-        # keep the attributes of x, the second parameter, by default to
+-        # be consistent with the `where` method of `DataArray` and `Dataset`
+-        keep_attrs = lambda attrs, context: getattr(x, "attrs", {})
++        # keep attributes of x for data variables only;
++        # preserve attributes for coordinates and indexes
++        def _keep_attrs(variable_attrs, context):
++            if context == "data_vars":
++                return getattr(x, "attrs", {})
++            else:
++                return variable_attrs[0]
++        keep_attrs = _keep_attrs
+ 
+     # alignment for three arguments is complicated, so don't support it yet
+     return apply_ufunc(

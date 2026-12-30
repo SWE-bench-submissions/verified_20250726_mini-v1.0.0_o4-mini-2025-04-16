@@ -1,0 +1,22 @@
+diff --git a/.pid b/.pid
+new file mode 100644
+index 0000000000..065fd3e79c
+--- /dev/null
++++ b/.pid
+@@ -0,0 +1 @@
++137
+diff --git a/django/core/servers/basehttp.py b/django/core/servers/basehttp.py
+index fef5532e58..0a71a998a3 100644
+--- a/django/core/servers/basehttp.py
++++ b/django/core/servers/basehttp.py
+@@ -146,6 +146,10 @@ class ServerHandler(simple_server.ServerHandler):
+     def close(self):
+         self.get_stdin().read()
+         super().close()
++    def write(self, data):
++        if self.request_handler.command == "HEAD":
++            return
++        return super().write(data)
+ 
+ 
+ class WSGIRequestHandler(simple_server.WSGIRequestHandler):

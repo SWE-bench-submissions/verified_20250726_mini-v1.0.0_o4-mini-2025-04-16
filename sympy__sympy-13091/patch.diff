@@ -1,0 +1,30 @@
+diff --git a/sympy/core/basic.py b/sympy/core/basic.py
+index db4e971848..6ab9ce5273 100644
+--- a/sympy/core/basic.py
++++ b/sympy/core/basic.py
+@@ -313,7 +313,7 @@ def __eq__(self, other):
+             try:
+                 other = _sympify(other)
+             except SympifyError:
+-                return False    # sympy != other
++                return NotImplemented    # sympy != other
+ 
+             if type(self) != type(other):
+                 return False
+diff --git a/test_cmp.py b/test_cmp.py
+new file mode 100644
+index 0000000000..b119845c97
+--- /dev/null
++++ b/test_cmp.py
+@@ -0,0 +1,11 @@
++import sympy
++class Foo:
++    def __eq__(self, other):
++        if isinstance(other, sympy.Basic):
++            return True
++        return NotImplemented
++
++f = Foo()
++s = sympy.Integer(1)
++print(f == s, s == f)
++EOF && python3 test_cmp.py

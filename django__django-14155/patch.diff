@@ -1,0 +1,35 @@
+diff --git a/django/urls/resolvers.py b/django/urls/resolvers.py
+index 9b00e24509..95e9afd5b3 100644
+--- a/django/urls/resolvers.py
++++ b/django/urls/resolvers.py
+@@ -37,6 +37,14 @@ class ResolverMatch:
+         self.url_name = url_name
+         self.route = route
+         self.tried = tried
++        # Unwrap functools.partial so __repr__ shows underlying function and args
++        if isinstance(self.func, functools.partial):
++            partial = self.func
++            self.func = partial.func
++            func = self.func
++            self.args = partial.args + self.args
++            p_kwargs = partial.keywords or {}
++            self.kwargs = {**p_kwargs, **self.kwargs}
+ 
+         # If a URLRegexResolver doesn't have a namespace or app_name, it passes
+         # in an empty value.
+diff --git a/test_repr.py b/test_repr.py
+new file mode 100644
+index 0000000000..28199b506d
+--- /dev/null
++++ b/test_repr.py
+@@ -0,0 +1,10 @@
++from django.conf import settings
++settings.configure()
++import functools
++from django.urls.resolvers import ResolverMatch
++
++def view(a, b=2, **kwargs): pass
++
++partial_view = functools.partial(view, 1, c=3)
++rm = ResolverMatch(partial_view, (), {})
++print(repr(rm))

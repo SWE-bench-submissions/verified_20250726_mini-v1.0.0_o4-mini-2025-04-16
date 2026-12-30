@@ -1,0 +1,26 @@
+diff --git a/requests/utils.py b/requests/utils.py
+index 1c2ae4e0..50270966 100644
+--- a/requests/utils.py
++++ b/requests/utils.py
+@@ -989,13 +989,16 @@ def get_auth_from_url(url):
+     :rtype: (str,str)
+     """
+     parsed = urlparse(url)
++    raw_username = parsed.username
++    raw_password = parsed.password
+ 
+-    try:
+-        auth = (unquote(parsed.username), unquote(parsed.password))
+-    except (AttributeError, TypeError):
+-        auth = ('', '')
++    if raw_username is None:
++        return ("", "")
++
++    username = unquote(raw_username)
++    password = unquote(raw_password) if raw_password is not None else ""
+ 
+-    return auth
++    return (username, password)
+ 
+ 
+ # Moved outside of function to avoid recompile every call

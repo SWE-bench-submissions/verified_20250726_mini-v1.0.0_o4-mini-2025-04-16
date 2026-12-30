@@ -1,0 +1,32 @@
+diff --git a/django/core/management/commands/loaddata.py b/django/core/management/commands/loaddata.py
+index ac97f13161..6cae24ba0c 100644
+--- a/django/core/management/commands/loaddata.py
++++ b/django/core/management/commands/loaddata.py
+@@ -362,7 +362,9 @@ class Command(BaseCommand):
+         """
+         dirs = []
+         fixture_dirs = settings.FIXTURE_DIRS
+-        if len(fixture_dirs) != len(set(fixture_dirs)):
++        # Normalize fixture dirs to real paths to detect duplicates when using Path instances
++        normalized_dirs = [os.path.realpath(str(d)) for d in settings.FIXTURE_DIRS]
++        if len(normalized_dirs) != len(set(normalized_dirs)):
+             raise ImproperlyConfigured("settings.FIXTURE_DIRS contains duplicates.")
+         for app_config in apps.get_app_configs():
+             app_label = app_config.label
+diff --git a/repro.py b/repro.py
+new file mode 100644
+index 0000000000..85b7364bf4
+--- /dev/null
++++ b/repro.py
+@@ -0,0 +1,11 @@
++import django
++from pathlib import Path
++from django.conf import settings
++settings.configure(INSTALLED_APPS=[], FIXTURE_DIRS=[Path('a'), 'a'])
++django.setup()
++from django.core.management.commands.loaddata import Command
++try:
++    _ = Command().fixture_dirs
++    print("No error:", _)
++except Exception as e:
++    print(type(e).__name__, e)

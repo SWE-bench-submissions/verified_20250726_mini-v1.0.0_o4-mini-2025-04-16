@@ -1,0 +1,36 @@
+diff --git a/sympy/physics/vector/vector.py b/sympy/physics/vector/vector.py
+index a048ee57f1..0c126ccf86 100644
+--- a/sympy/physics/vector/vector.py
++++ b/sympy/physics/vector/vector.py
+@@ -56,10 +56,21 @@ def __hash__(self):
+         return hash(tuple(self.args))
+ 
+     def __add__(self, other):
++        # allow addition with integer zero for sum()
++        if other == 0:
++            return self
++        if other == 0:
++            return self
+         """The add operator for Vector. """
+         other = _check_vector(other)
+         return Vector(self.args + other.args)
+ 
++    def __radd__(self, other):
++        """Reflected add to support sum() with start=0."""
++        if other == 0:
++            return self
++        return self.__add__(other)
++
+     def __and__(self, other):
+         """Dot product of two vectors.
+ 
+diff --git a/test_zero_add.py b/test_zero_add.py
+new file mode 100644
+index 0000000000..8fecdad087
+--- /dev/null
++++ b/test_zero_add.py
+@@ -0,0 +1,4 @@
++from sympy.physics.vector import ReferenceFrame, Vector
++from sympy import symbols
++N = ReferenceFrame("N")
++print(sum([N.x, (0 * N.x)]))

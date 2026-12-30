@@ -1,0 +1,17 @@
+diff --git a/django/db/models/base.py b/django/db/models/base.py
+index 844c01e95e..632d0fad1e 100644
+--- a/django/db/models/base.py
++++ b/django/db/models/base.py
+@@ -661,6 +661,12 @@ class Model(metaclass=ModelBase):
+         return getattr(self, field.attname)
+ 
+     def save(self, force_insert=False, force_update=False, using=None,
++    # handle resetting PK for multi-table inheritance: insert new parent row
++    if self.pk is None and not force_insert:
++        force_insert = True
++        for parent, field in self._meta.parents.items():
++            if field:
++                setattr(self, field.attname, None)
+              update_fields=None):
+         """
+         Save the current instance. Override this in a subclass if you want to

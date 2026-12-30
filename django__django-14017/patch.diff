@@ -1,0 +1,28 @@
+diff --git a/test_settings.py b/test_settings.py
+new file mode 100644
+index 0000000000..aeb3cb8fde
+--- /dev/null
++++ b/test_settings.py
+@@ -0,0 +1,22 @@
++DATABASES = {
++    'default': {
++        'ENGINE': 'django.db.backends.sqlite3',
++        'NAME': ':memory:',
++    }
++}
++INSTALLED_APPS = ['django.contrib.contenttypes']
++SECRET_KEY = 'test'
++EOF && \
++DJANGO_SETTINGS_MODULE=test_settings python - << 'EOF'
++import django
++django.setup()
++from django.db.models import Q
++from django.db.models.expressions import Exists
++from django.contrib.contenttypes.models import ContentType
++# Create table
++from django.core.management import call_command
++call_command('migrate', verbosity=0, interactive=False)
++qs = ContentType.objects.all()
++# Test commutative operations
++print("Exists & Q:", isinstance(Exists(qs) & Q(), Q) or isinstance(Exists(qs) & Q(), type(Exists(qs))))
++print("Q & Exists:", isinstance(Q() & Exists(qs), Q) or isinstance(Q() & Exists(qs), type(Exists(qs))))

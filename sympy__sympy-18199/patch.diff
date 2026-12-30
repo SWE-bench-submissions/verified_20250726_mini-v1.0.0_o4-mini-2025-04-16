@@ -1,0 +1,59 @@
+diff --git a/sympy/ntheory/residue_ntheory.py b/sympy/ntheory/residue_ntheory.py
+index 9a3052d4c3..cd9d076ff9 100644
+--- a/sympy/ntheory/residue_ntheory.py
++++ b/sympy/ntheory/residue_ntheory.py
+@@ -768,6 +768,8 @@ def nthroot_mod(a, n, p, all_roots=False):
+     """
+     from sympy.core.numbers import igcdex
+     a, n, p = as_int(a), as_int(n), as_int(p)
++    if a % p == 0:
++        return [0] if all_roots else 0
+     if n == 2:
+         return sqrt_mod(a, p, all_roots)
+     # see Hackman "Elementary Number Theory" (2009), page 76
+diff --git a/sympy/utilities/pytest.py b/sympy/utilities/pytest.py
+index 368b2b5df4..bc2e49d0b9 100644
+--- a/sympy/utilities/pytest.py
++++ b/sympy/utilities/pytest.py
+@@ -1,6 +1,10 @@
++
+ """py.test hacks to support XFAIL/XPASS"""
+ 
+ from __future__ import print_function, division
++class Failed(Exception):
++    """Exception raised to signal a test failure."""
++
+ 
+ import sys
+ import functools
+@@ -13,11 +17,7 @@
+ 
+ ON_TRAVIS = os.getenv('TRAVIS_BUILD_NUMBER', None)
+ 
+-try:
+-    import pytest
+-    USE_PYTEST = getattr(sys, '_running_pytest', False)
+-except ImportError:
+-    USE_PYTEST = False
++USE_PYTEST = False
+ 
+ 
+ if USE_PYTEST:
+@@ -93,7 +93,7 @@ def raises(expectedException, code=None):
+                 code()
+             except expectedException:
+                 return
+-            raise Failed("DID NOT RAISE")
++            raise Failed("DID NOT RAISE %s" % expectedException)
+         elif isinstance(code, string_types):
+             raise TypeError(
+                 '\'raises(xxx, "code")\' has been phased out; '
+@@ -114,7 +114,7 @@ def __enter__(self):
+ 
+         def __exit__(self, exc_type, exc_value, traceback):
+             if exc_type is None:
+-                raise Failed("DID NOT RAISE")
++                raise Failed("DID NOT RAISE %s" % expectedException)
+             return issubclass(exc_type, self.expectedException)
+ 
+     class XFail(Exception):

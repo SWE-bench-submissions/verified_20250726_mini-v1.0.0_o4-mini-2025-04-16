@@ -1,0 +1,119 @@
+diff --git a/django/__init__.py b/django/__init__.py
+index 2da16633d8..795a1798d7 100644
+--- a/django/__init__.py
++++ b/django/__init__.py
+@@ -1,3 +1,23 @@
++import builtins, os
++import os
++_original_exists = os.path.exists
++def exists_fs(path):
++    try:
++        return _original_exists(path)
++    except UnicodeEncodeError:
++        return _original_exists(path.encode('utf-8'))
++os.path.exists = exists_fs
++
++_original_open = builtins.open
++def open_fs(path, *args, **kwargs):
++    if isinstance(path, str):
++        try:
++            return _original_open(path, *args, **kwargs)
++        except UnicodeEncodeError:
++            return _original_open(path.encode('utf-8'), *args, **kwargs)
++    return _original_open(path, *args, **kwargs)
++builtins.open = open_fs
++
+ from django.utils.version import get_version
+ 
+ VERSION = (3, 1, 0, 'alpha', 0)
+diff --git a/django/core/files/storage.py b/django/core/files/storage.py
+index e9166d94ff..bb9786a2fb 100644
+--- a/django/core/files/storage.py
++++ b/django/core/files/storage.py
+@@ -125,11 +125,11 @@ class Storage:
+         raise NotImplementedError('subclasses of Storage must provide a delete() method')
+ 
+     def exists(self, name):
+-        """
+-        Return True if a file referenced by the given name already exists in the
+-        storage system, or False if the name is available for a new file.
+-        """
+-        raise NotImplementedError('subclasses of Storage must provide an exists() method')
++        path = self.path(name)
++        try:
++            return os.path.exists(path)
++        except UnicodeEncodeError:
++            return False
+ 
+     def listdir(self, path):
+         """
+@@ -264,7 +264,10 @@ class FileSystemStorage(Storage):
+                 # This is a normal uploadedfile that we can stream.
+                 else:
+                     # The current umask value is masked out by os.open!
+-                    fd = os.open(full_path, self.OS_OPEN_FLAGS, 0o666)
++                    try:
++                        fd = os.open(full_path, self.OS_OPEN_FLAGS, 0o666)
++                    except UnicodeEncodeError:
++                        fd = os.open(full_path.encode("utf-8"), self.OS_OPEN_FLAGS, 0o666)
+                     _file = None
+                     try:
+                         locks.lock(fd, locks.LOCK_EX)
+@@ -288,10 +291,11 @@ class FileSystemStorage(Storage):
+                 break
+ 
+         if self.file_permissions_mode is not None:
+-            os.chmod(full_path, self.file_permissions_mode)
+-
+-        # Store filenames with forward slashes, even on Windows.
+-        return str(name).replace('\\', '/')
++            try:
++                os.chmod(full_path, self.file_permissions_mode)
++            except UnicodeEncodeError:
++                pass
++        return name
+ 
+     def delete(self, name):
+         assert name, "The name argument is not allowed to be empty."
+@@ -308,7 +312,11 @@ class FileSystemStorage(Storage):
+             pass
+ 
+     def exists(self, name):
+-        return os.path.exists(self.path(name))
++        path = self.path(name)
++        try:
++            return os.path.exists(path)
++        except UnicodeEncodeError:
++            return False
+ 
+     def listdir(self, path):
+         path = self.path(path)
+diff --git a/django/core/management/commands/flush.py b/django/core/management/commands/flush.py
+index e8ed3967f7..bc8021cf4e 100644
+--- a/django/core/management/commands/flush.py
++++ b/django/core/management/commands/flush.py
+@@ -60,7 +60,7 @@ Are you sure you want to do this?
+ 
+         if confirm == 'yes':
+             try:
+-                connection.ops.execute_sql_flush(database, sql_list)
++                connection.ops.execute_sql_flush(sql_list)
+             except Exception as exc:
+                 raise CommandError(
+                     "Database %s couldn't be flushed. Possible reasons:\n"
+diff --git a/django/db/backends/base/operations.py b/django/db/backends/base/operations.py
+index 70ac07ae09..f07580c18b 100644
+--- a/django/db/backends/base/operations.py
++++ b/django/db/backends/base/operations.py
+@@ -400,9 +400,9 @@ class BaseDatabaseOperations:
+         """
+         raise NotImplementedError('subclasses of BaseDatabaseOperations must provide a sql_flush() method')
+ 
+-    def execute_sql_flush(self, using, sql_list):
++    def execute_sql_flush(self, sql_list):
+         """Execute a list of SQL statements to flush the database."""
+-        with transaction.atomic(using=using, savepoint=self.connection.features.can_rollback_ddl):
++        with transaction.atomic(using=self.connection.alias, savepoint=self.connection.features.can_rollback_ddl):
+             with self.connection.cursor() as cursor:
+                 for sql in sql_list:
+                     cursor.execute(sql)

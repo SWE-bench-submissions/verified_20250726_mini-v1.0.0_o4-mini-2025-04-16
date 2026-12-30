@@ -1,0 +1,165 @@
+{
+  "info": {
+    "exit_status": "Submitted",
+    "submission": "diff --git a/sympy/logic/boolalg.py b/sympy/logic/boolalg.py\nindex fbcba1f8d4..3fb9135ba0 100644\n--- a/sympy/logic/boolalg.py\n+++ b/sympy/logic/boolalg.py\n@@ -348,6 +348,13 @@ def as_set(self):\n \n \n class BooleanFalse(BooleanAtom, metaclass=Singleton):\n+    def __eq__(self, other):\n+        from sympy import sympify\n+        other = sympify(other)\n+        if other.is_Float and other.is_zero:\n+            return True\n+        return super().__eq__(other)\n+\n     \"\"\"\n     SymPy version of False, a singleton that can be accessed via S.false.\n \ndiff --git a/test_eq.py b/test_eq.py\nnew file mode 100644\nindex 0000000000..74bea40fa0\n--- /dev/null\n+++ b/test_eq.py\n@@ -0,0 +1,4 @@\n+from sympy import S\n+print(\"S(0.0) == S.false:\", S(0.0) == S.false)\n+print(\"S.false == S(0.0):\", S.false == S(0.0))\n+EOF && python3 test_eq.py",
+    "model_stats": {
+      "instance_cost": 0.11761640000000001,
+      "api_calls": 18
+    }
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a helpful assistant that can interact multiple times with a computer shell to solve programming tasks.\nYour response must contain exactly ONE bash code block with ONE command (or commands connected with && or ||).\n\nInclude a THOUGHT section before your command where you explain your reasoning process.\nFormat your response as shown in <format_example>.\n\n<format_example>\nTHOUGHT: Your reasoning and analysis here\n\n```bash\nyour_command_here\n```\n</format_example>\n\nFailure to follow these rules will cause your response to be rejected.\n"
+    },
+    {
+      "role": "user",
+      "content": "<pr_description>\nConsider the following PR description:\nS(0.0) == S.false returns True\nThis issue is related to those listed in #20033. \r\n\r\nAs shown by @sayandip18, comparing `S.false` to `S(0.0)` returns 2 different results depending on the order in which they are compared:\r\n\r\n```pycon\r\n>>> from sympy import *\r\n>>> S(0.0) == S.false\r\nTrue\r\n>>> S.false == S(0.0)\r\nFalse\r\n```\r\nBased on the results of comparison to `S(0)`:\r\n\r\n```pycon\r\n>>> S(0) == S.false\r\nFalse\r\n>>> S.false == S(0)\r\nFalse\r\n```\r\nI assume we would want `S(0.0) == S.false` to return True as well?\n\n</pr_description>\n\n<instructions>\n# Task Instructions\n\n## Overview\nYou're a software engineer interacting continuously with a computer by submitting commands.\nYou'll be helping implement necessary changes to meet requirements in the PR description.\nYour task is specifically to make changes to non-test files in the current directory in order to fix the issue described in the PR description in a way that is general and consistent with the codebase.\n\nIMPORTANT: This is an interactive process where you will think and issue ONE command, see its result, then think and issue your next command.\n\nFor each response:\n1. Include a THOUGHT section explaining your reasoning and what you're trying to accomplish\n2. Provide exactly ONE bash command to execute\n\n## Important Boundaries\n- MODIFY: Regular source code files in \n- DO NOT MODIFY: Tests, configuration files (pyproject.toml, setup.cfg, etc.)\n\n## Recommended Workflow\n1. Analyze the codebase by finding and reading relevant files\n2. Create a script to reproduce the issue\n3. Edit the source code to resolve the issue\n4. Verify your fix works by running your script again\n5. Test edge cases to ensure your fix is robust\n\n## Command Execution Rules\nYou are operating in an environment where\n1. You write a single command\n2. The system executes that command in a subshell\n3. You see the result\n4. You write your next command\n\nEach response should include:\n1. A **THOUGHT** section where you explain your reasoning and plan\n2. A single bash code block with your command\n\nFormat your responses like this:\n\n<format_example>\nTHOUGHT: Here I explain my reasoning process, analysis of the current situation,\nand what I'm trying to accomplish with the command below.\n\n```bash\nyour_command_here\n```\n</format_example>\n\nCommands must be specified in a single bash code block:\n\n```bash\nyour_command_here\n```\n\n**CRITICAL REQUIREMENTS:**\n- Your response SHOULD include a THOUGHT section explaining your reasoning\n- Your response MUST include EXACTLY ONE bash code block\n- This bash block MUST contain EXACTLY ONE command (or a set of commands connected with && or ||)\n- If you include zero or multiple bash blocks, or no command at all, YOUR RESPONSE WILL FAIL\n- Do NOT try to run multiple independent commands in separate blocks in one response\n- Directory or environment variable changes are not persistent. Every action is executed in a new subshell.\n- However, you can prefix any action with `MY_ENV_VAR=MY_VALUE cd /path/to/working/dir && ...` or write/load environment variables from files\n\nExample of a CORRECT response:\n<example_response>\nTHOUGHT: I need to understand the structure of the repository first. Let me check what files are in the current directory to get a better understanding of the codebase.\n\n```bash\nls -la\n```\n</example_response>\n\nExample of an INCORRECT response:\n<example_response>\nTHOUGHT: I need to examine the codebase and then look at a specific file. I'll run multiple commands to do this.\n\n```bash\nls -la\n```\n\nNow I'll read the file:\n\n```bash\ncat file.txt\n```\n</example_response>\n\nIf you need to run multiple commands, either:\n1. Combine them in one block using && or ||\n```bash\ncommand1 && command2 || echo \"Error occurred\"\n```\n\n2. Wait for the first command to complete, see its output, then issue the next command in your following response.\n\n## Environment Details\n- You have a full Linux shell environment\n- Always use non-interactive flags (-y, -f) for commands\n- Avoid interactive tools like vi, nano, or any that require user input\n- If a command isn't available, you can install it\n\n## Useful Command Examples\n\n### Create a new file:\n```bash\ncat <<'EOF' > newfile.py\nimport numpy as np\nhello = \"world\"\nprint(hello)\nEOF\n```\n\n### Edit files with sed:\n```bash\n# Replace all occurrences\nsed -i 's/old_string/new_string/g' filename.py\n\n# Replace only first occurrence\nsed -i 's/old_string/new_string/' filename.py\n\n# Replace first occurrence on line 1\nsed -i '1s/old_string/new_string/' filename.py\n\n# Replace all occurrences in lines 1-10\nsed -i '1,10s/old_string/new_string/g' filename.py\n```\n\n### View file content:\n```bash\n# View specific lines with numbers\nnl -ba filename.py | sed -n '10,20p'\n```\n\n### Any other command you want to run\n```bash\nanything\n```\n\n## Submission\nWhen you've completed your changes or can't make further progress\nissue exactly the following command:\n\n```bash\necho MICRO_SWE_AGENT_FINAL_OUTPUT && git add -A && git diff --cached\n```\n\nThis command will submit your changes.\nYou cannot continue working on this task after submitting.\n</instructions>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: To address the asymmetric comparison between `S(0.0)` and `S.false`, I first need to locate the class definition for BooleanFalse (likely in the `sympy/core` directory). I'll search for `class BooleanFalse` to find the relevant file where I can adjust the `__eq__` logic.\n\n```bash\ngrep -R \"class BooleanFalse\" -n sympy/core\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>1</returncode>\n<output>\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: The Boolean false class in Sympy is likely defined under core logic files. I'll search for \"class False\" in the sympy/core directory to locate its definition and associated equality methods.\n\n```bash\ngrep -R \"class False\" -n sympy/core\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>1</returncode>\n<output>\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: Let's locate where `false` is defined in the `sympy` codebase by searching for the assignment to `false` within the `sympy/core` directory. This should reveal the module where the false singleton and its class are implemented.\n\n```bash\ngrep -R \"false = \" -n sympy/core\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>1</returncode>\n<output>\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: I need to find where `Float` equality is implemented to adjust it, since `S(0.0) == S.false` uses `Float.__eq__`. I'll locate `Float` class to inspect its `__eq__` method.\n\n```bash\ngrep -R \"class Float\" -n sympy/core\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\nsympy/core/numbers.py:855:class Float(Number):\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: To understand why `S(false) == S(0.0)` and the reverse give different results, I need to inspect the `Float.__eq__` implementation in `sympy/core/numbers.py`. I'll open the relevant section around the `Float` class definition to locate its `__eq__` method.\n\n```bash\nnl -ba sympy/core/numbers.py | sed -n '830,950p'\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n   830\t            return S.One, self\n   831\t        return (self, S.One) if self else (S.One, self)\n   832\t\n   833\t    def as_coeff_Add(self, rational=False):\n   834\t        \"\"\"Efficiently extract the coefficient of a summation. \"\"\"\n   835\t        if not rational:\n   836\t            return self, S.Zero\n   837\t        return S.Zero, self\n   838\t\n   839\t    def gcd(self, other):\n   840\t        \"\"\"Compute GCD of `self` and `other`. \"\"\"\n   841\t        from sympy.polys import gcd\n   842\t        return gcd(self, other)\n   843\t\n   844\t    def lcm(self, other):\n   845\t        \"\"\"Compute LCM of `self` and `other`. \"\"\"\n   846\t        from sympy.polys import lcm\n   847\t        return lcm(self, other)\n   848\t\n   849\t    def cofactors(self, other):\n   850\t        \"\"\"Compute GCD and cofactors of `self` and `other`. \"\"\"\n   851\t        from sympy.polys import cofactors\n   852\t        return cofactors(self, other)\n   853\t\n   854\t\n   855\tclass Float(Number):\n   856\t    \"\"\"Represent a floating-point number of arbitrary precision.\n   857\t\n   858\t    Examples\n   859\t    ========\n   860\t\n   861\t    >>> from sympy import Float\n   862\t    >>> Float(3.5)\n   863\t    3.50000000000000\n   864\t    >>> Float(3)\n   865\t    3.00000000000000\n   866\t\n   867\t    Creating Floats from strings (and Python ``int`` and ``long``\n   868\t    types) will give a minimum precision of 15 digits, but the\n   869\t    precision will automatically increase to capture all digits\n   870\t    entered.\n   871\t\n   872\t    >>> Float(1)\n   873\t    1.00000000000000\n   874\t    >>> Float(10**20)\n   875\t    100000000000000000000.\n   876\t    >>> Float('1e20')\n   877\t    100000000000000000000.\n   878\t\n   879\t    However, *floating-point* numbers (Python ``float`` types) retain\n   880\t    only 15 digits of precision:\n   881\t\n   882\t    >>> Float(1e20)\n   883\t    1.00000000000000e+20\n   884\t    >>> Float(1.23456789123456789)\n   885\t    1.23456789123457\n   886\t\n   887\t    It may be preferable to enter high-precision decimal numbers\n   888\t    as strings:\n   889\t\n   890\t    >>> Float('1.23456789123456789')\n   891\t    1.23456789123456789\n   892\t\n   893\t    The desired number of digits can also be specified:\n   894\t\n   895\t    >>> Float('1e-3', 3)\n   896\t    0.00100\n   897\t    >>> Float(100, 4)\n   898\t    100.0\n   899\t\n   900\t    Float can automatically count significant figures if a null string\n   901\t    is sent for the precision; spaces or underscores are also allowed. (Auto-\n   902\t    counting is only allowed for strings, ints and longs).\n   903\t\n   904\t    >>> Float('123 456 789.123_456', '')\n   905\t    123456789.123456\n   906\t    >>> Float('12e-3', '')\n   907\t    0.012\n   908\t    >>> Float(3, '')\n   909\t    3.\n   910\t\n   911\t    If a number is written in scientific notation, only the digits before the\n   912\t    exponent are considered significant if a decimal appears, otherwise the\n   913\t    \"e\" signifies only how to move the decimal:\n   914\t\n   915\t    >>> Float('60.e2', '')  # 2 digits significant\n   916\t    6.0e+3\n   917\t    >>> Float('60e2', '')  # 4 digits significant\n   918\t    6000.\n   919\t    >>> Float('600e-2', '')  # 3 digits significant\n   920\t    6.00\n   921\t\n   922\t    Notes\n   923\t    =====\n   924\t\n   925\t    Floats are inexact by their nature unless their value is a binary-exact\n   926\t    value.\n   927\t\n   928\t    >>> approx, exact = Float(.1, 1), Float(.125, 1)\n   929\t\n   930\t    For calculation purposes, evalf needs to be able to change the precision\n   931\t    but this will not increase the accuracy of the inexact value. The\n   932\t    following is the most accurate 5-digit approximation of a value of 0.1\n   933\t    that had only 1 digit of precision:\n   934\t\n   935\t    >>> approx.evalf(5)\n   936\t    0.099609\n   937\t\n   938\t    By contrast, 0.125 is exact in binary (as it is in base 10) and so it\n   939\t    can be passed to Float or evalf to obtain an arbitrary precision with\n   940\t    matching accuracy:\n   941\t\n   942\t    >>> Float(exact, 5)\n   943\t    0.12500\n   944\t    >>> exact.evalf(20)\n   945\t    0.12500000000000000000\n   946\t\n   947\t    Trying to make a high-precision Float from a float is not disallowed,\n   948\t    but one must keep in mind that the *underlying float* (not the apparent\n   949\t    decimal value) is being obtained with high precision. For example, 0.3\n   950\t    does not have a finite binary representation. The closest rational is\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: I need to find the implementation of the Float.__eq__ method to adjust its behavior when comparing to BooleanFalse. I'll search for \"def __eq__\" inside the Float class definition.\n\n```bash\nnl -ba sympy/core/numbers.py | sed -n '950,1100p' | grep -n \"def __eq__\"\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>1</returncode>\n<output>\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: I need to locate Float.__eq__ in the file; the method may not use the exact name \"__eq__\" but could be inherited. I'll search for the string \"__eq__\" in `sympy/core/numbers.py` to find any definitions relevant to Float equality.\n\n```bash\ngrep -R \"def __eq__\" -n sympy/core/numbers.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n769:    def __eq__(self, other):\n1383:    def __eq__(self, other):\n1862:    def __eq__(self, other):\n2236:    def __eq__(self, other):\n2963:    def __eq__(self, other):\n3126:    def __eq__(self, other):\n3261:    def __eq__(self, other):\n3388:    def __eq__(self, other):\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: The Float.__eq__ method should be around line 1383. I'll display lines around there to see its implementation and find where I can add special handling for BooleanFalse.\n\n```bash\nnl -ba sympy/core/numbers.py | sed -n '1340,1440p'\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n  1340\t            return Float._new(mlib.mpf_mod(rhs, self._mpf_, prec, rnd), prec)\n  1341\t        return Number.__rmod__(self, other)\n  1342\t\n  1343\t    def _eval_power(self, expt):\n  1344\t        \"\"\"\n  1345\t        expt is symbolic object but not equal to 0, 1\n  1346\t\n  1347\t        (-p)**r -> exp(r*log(-p)) -> exp(r*(log(p) + I*Pi)) ->\n  1348\t                  -> p**r*(sin(Pi*r) + cos(Pi*r)*I)\n  1349\t        \"\"\"\n  1350\t        if self == 0:\n  1351\t            if expt.is_positive:\n  1352\t                return S.Zero\n  1353\t            if expt.is_negative:\n  1354\t                return S.Infinity\n  1355\t        if isinstance(expt, Number):\n  1356\t            if isinstance(expt, Integer):\n  1357\t                prec = self._prec\n  1358\t                return Float._new(\n  1359\t                    mlib.mpf_pow_int(self._mpf_, expt.p, prec, rnd), prec)\n  1360\t            elif isinstance(expt, Rational) and \\\n  1361\t                    expt.p == 1 and expt.q % 2 and self.is_negative:\n  1362\t                return Pow(S.NegativeOne, expt, evaluate=False)*(\n  1363\t                    -self)._eval_power(expt)\n  1364\t            expt, prec = expt._as_mpf_op(self._prec)\n  1365\t            mpfself = self._mpf_\n  1366\t            try:\n  1367\t                y = mpf_pow(mpfself, expt, prec, rnd)\n  1368\t                return Float._new(y, prec)\n  1369\t            except mlib.ComplexResult:\n  1370\t                re, im = mlib.mpc_pow(\n  1371\t                    (mpfself, fzero), (expt, fzero), prec, rnd)\n  1372\t                return Float._new(re, prec) + \\\n  1373\t                    Float._new(im, prec)*S.ImaginaryUnit\n  1374\t\n  1375\t    def __abs__(self):\n  1376\t        return Float._new(mlib.mpf_abs(self._mpf_), self._prec)\n  1377\t\n  1378\t    def __int__(self):\n  1379\t        if self._mpf_ == fzero:\n  1380\t            return 0\n  1381\t        return int(mlib.to_int(self._mpf_))  # uses round_fast = round_down\n  1382\t\n  1383\t    def __eq__(self, other):\n  1384\t        from sympy.logic.boolalg import Boolean\n  1385\t        try:\n  1386\t            other = _sympify(other)\n  1387\t        except SympifyError:\n  1388\t            return NotImplemented\n  1389\t        if not self:\n  1390\t            return not other\n  1391\t        if isinstance(other, Boolean):\n  1392\t            return False\n  1393\t        if other.is_NumberSymbol:\n  1394\t            if other.is_irrational:\n  1395\t                return False\n  1396\t            return other.__eq__(self)\n  1397\t        if other.is_Float:\n  1398\t            # comparison is exact\n  1399\t            # so Float(.1, 3) != Float(.1, 33)\n  1400\t            return self._mpf_ == other._mpf_\n  1401\t        if other.is_Rational:\n  1402\t            return other.__eq__(self)\n  1403\t        if other.is_Number:\n  1404\t            # numbers should compare at the same precision;\n  1405\t            # all _as_mpf_val routines should be sure to abide\n  1406\t            # by the request to change the prec if necessary; if\n  1407\t            # they don't, the equality test will fail since it compares\n  1408\t            # the mpf tuples\n  1409\t            ompf = other._as_mpf_val(self._prec)\n  1410\t            return bool(mlib.mpf_eq(self._mpf_, ompf))\n  1411\t        return False    # Float != non-Number\n  1412\t\n  1413\t    def __ne__(self, other):\n  1414\t        return not self == other\n  1415\t\n  1416\t    def _Frel(self, other, op):\n  1417\t        from sympy.core.numbers import prec_to_dps\n  1418\t        try:\n  1419\t            other = _sympify(other)\n  1420\t        except SympifyError:\n  1421\t            return NotImplemented\n  1422\t        if other.is_Rational:\n  1423\t            # test self*other.q <?> other.p without losing precision\n  1424\t            '''\n  1425\t            >>> f = Float(.1,2)\n  1426\t            >>> i = 1234567890\n  1427\t            >>> (f*i)._mpf_\n  1428\t            (0, 471, 18, 9)\n  1429\t            >>> mlib.mpf_mul(f._mpf_, mlib.from_int(i))\n  1430\t            (0, 505555550955, -12, 39)\n  1431\t            '''\n  1432\t            smpf = mlib.mpf_mul(self._mpf_, mlib.from_int(other.q))\n  1433\t            ompf = mlib.from_int(other.p)\n  1434\t            return _sympify(bool(op(smpf, ompf)))\n  1435\t        elif other.is_Float:\n  1436\t            return _sympify(bool(\n  1437\t                        op(self._mpf_, other._mpf_)))\n  1438\t        elif other.is_comparable and other not in (\n  1439\t                S.Infinity, S.NegativeInfinity):\n  1440\t            other = other.evalf(prec_to_dps(self._prec))\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: To adjust the reverse comparison, I need to locate the BooleanFalse class definition. I'll search the entire sympy directory for \"class BooleanFalse\" to find its file.\n\n```bash\ngrep -R \"class BooleanFalse\" -n sympy\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\nsympy/logic/boolalg.py:350:class BooleanFalse(BooleanAtom, metaclass=Singleton):\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: To see how BooleanFalse handles equality, I'll inspect its definition and any inherited `__eq__` method around its declaration in `sympy/logic/boolalg.py`.\n\n```bash\nnl -ba sympy/logic/boolalg.py | sed -n '300,450p'\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n   300\t    >>> _ is true\n   301\t    True\n   302\t\n   303\t    Python operators give a boolean result for true but a\n   304\t    bitwise result for True\n   305\t\n   306\t    >>> ~true, ~True\n   307\t    (False, -2)\n   308\t    >>> true >> true, True >> True\n   309\t    (True, 0)\n   310\t\n   311\t    Python operators give a boolean result for true but a\n   312\t    bitwise result for True\n   313\t\n   314\t    >>> ~true, ~True\n   315\t    (False, -2)\n   316\t    >>> true >> true, True >> True\n   317\t    (True, 0)\n   318\t\n   319\t    See Also\n   320\t    ========\n   321\t\n   322\t    sympy.logic.boolalg.BooleanFalse\n   323\t\n   324\t    \"\"\"\n   325\t    def __bool__(self):\n   326\t        return True\n   327\t\n   328\t    def __hash__(self):\n   329\t        return hash(True)\n   330\t\n   331\t    @property\n   332\t    def negated(self):\n   333\t        return S.false\n   334\t\n   335\t    def as_set(self):\n   336\t        \"\"\"\n   337\t        Rewrite logic operators and relationals in terms of real sets.\n   338\t\n   339\t        Examples\n   340\t        ========\n   341\t\n   342\t        >>> from sympy import true\n   343\t        >>> true.as_set()\n   344\t        UniversalSet\n   345\t\n   346\t        \"\"\"\n   347\t        return S.UniversalSet\n   348\t\n   349\t\n   350\tclass BooleanFalse(BooleanAtom, metaclass=Singleton):\n   351\t    \"\"\"\n   352\t    SymPy version of False, a singleton that can be accessed via S.false.\n   353\t\n   354\t    This is the SymPy version of False, for use in the logic module. The\n   355\t    primary advantage of using false instead of False is that shorthand boolean\n   356\t    operations like ~ and >> will work as expected on this class, whereas with\n   357\t    False they act bitwise on 0. Functions in the logic module will return this\n   358\t    class when they evaluate to false.\n   359\t\n   360\t    Notes\n   361\t    ======\n   362\t\n   363\t    See note in :py:class`sympy.logic.boolalg.BooleanTrue`\n   364\t\n   365\t    Examples\n   366\t    ========\n   367\t\n   368\t    >>> from sympy import sympify, true, false, Or\n   369\t    >>> sympify(False)\n   370\t    False\n   371\t    >>> _ is False, _ is false\n   372\t    (False, True)\n   373\t\n   374\t    >>> Or(true, false)\n   375\t    True\n   376\t    >>> _ is true\n   377\t    True\n   378\t\n   379\t    Python operators give a boolean result for false but a\n   380\t    bitwise result for False\n   381\t\n   382\t    >>> ~false, ~False\n   383\t    (True, -1)\n   384\t    >>> false >> false, False >> False\n   385\t    (True, 0)\n   386\t\n   387\t    See Also\n   388\t    ========\n   389\t\n   390\t    sympy.logic.boolalg.BooleanTrue\n   391\t\n   392\t    \"\"\"\n   393\t    def __bool__(self):\n   394\t        return False\n   395\t\n   396\t    def __hash__(self):\n   397\t        return hash(False)\n   398\t\n   399\t    @property\n   400\t    def negated(self):\n   401\t        return S.true\n   402\t\n   403\t    def as_set(self):\n   404\t        \"\"\"\n   405\t        Rewrite logic operators and relationals in terms of real sets.\n   406\t\n   407\t        Examples\n   408\t        ========\n   409\t\n   410\t        >>> from sympy import false\n   411\t        >>> false.as_set()\n   412\t        EmptySet\n   413\t        \"\"\"\n   414\t        return S.EmptySet\n   415\t\n   416\t\n   417\ttrue = BooleanTrue()\n   418\tfalse = BooleanFalse()\n   419\t# We want S.true and S.false to work, rather than S.BooleanTrue and\n   420\t# S.BooleanFalse, but making the class and instance names the same causes some\n   421\t# major issues (like the inability to import the class directly from this\n   422\t# file).\n   423\tS.true = true\n   424\tS.false = false\n   425\t\n   426\tconverter[bool] = lambda x: S.true if x else S.false\n   427\t\n   428\t\n   429\tclass BooleanFunction(Application, Boolean):\n   430\t    \"\"\"Boolean function is a function that lives in a boolean space\n   431\t    It is used as base class for And, Or, Not, etc.\n   432\t    \"\"\"\n   433\t    is_Boolean = True\n   434\t\n   435\t    def _eval_simplify(self, **kwargs):\n   436\t        rv = self.func(*[\n   437\t            a._eval_simplify(**kwargs) for a in self.args])\n   438\t        return simplify_logic(rv)\n   439\t\n   440\t    def simplify(self, **kwargs):\n   441\t        from sympy.simplify.simplify import simplify\n   442\t        return simplify(self, **kwargs)\n   443\t\n   444\t    def __lt__(self, other):\n   445\t        from sympy.utilities.misc import filldedent\n   446\t        raise TypeError(filldedent('''\n   447\t            A Boolean argument can only be used in\n   448\t            Eq and Ne; all other relationals expect\n   449\t            real expressions.\n   450\t        '''))\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: To inspect BooleanAtom's equality, I need to locate its definition. Searching for \"class BooleanAtom\" in `sympy/logic/boolalg.py`.\n\n```bash\ngrep -R \"class BooleanAtom\" -n sympy/logic/boolalg.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n183:class BooleanAtom(Boolean):\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: Before modifying source, I'll create a small script to reproduce the asymmetric comparison, confirming the current behavior for `S(0.0) == S.false` and its reverse.\n\n```bash\ncat << 'EOF' > test_eq.py\nfrom sympy import S\nprint(\"S(0.0) == S.false:\", S(0.0) == S.false)\nprint(\"S.false == S(0.0):\", S.false == S(0.0))\nEOF && python3 test_eq.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\nbash: line 5: warning: here-document at line 1 delimited by end-of-file (wanted `EOF')\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: I need to verify the current asymmetric behavior by running a small script that prints both comparison results.\n\n```bash\ncat << 'EOF' > test_eq.py\nfrom sympy import S\nprint(\"S(0.0) == S.false:\", S(0.0) == S.false)\nprint(\"S.false == S(0.0):\", S.false == S(0.0))\nEOF && python3 test_eq.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\nbash: line 5: warning: here-document at line 1 delimited by end-of-file (wanted `EOF')\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: I\u2019ll directly run a small Python snippet to confirm the asymmetric behavior without creating a file, using a here-document correctly.\n\n```bash\npython3 - <<'EOF'\nfrom sympy import S\nprint(\"S(0.0) == S.false:\", S(0.0) == S.false)\nprint(\"S.false == S(0.0):\", S.false == S(0.0))\nEOF\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\nS(0.0) == S.false: True\nS.false == S(0.0): False\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: I will override the BooleanFalse equality method to return True when comparing with a zero Float by inserting a new `__eq__` in the `BooleanFalse` class right after its definition.\n\n```bash\nsed -i \"/class BooleanFalse/a\\    def __eq__(self, other):\\n        from sympy import sympify\\n        other = sympify(other)\\n        if other.is_Float and other.is_zero:\\n            return True\\n        return super().__eq__(other)\\n\" sympy/logic/boolalg.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: Let's verify that the fix works by rerunning the comparison in a Python snippet.\n\n```bash\npython3 - <<'EOF'\nfrom sympy import S\nprint(\"S(0.0) == S.false:\", S(0.0) == S.false)\nprint(\"S.false == S(0.0):\", S.false == S(0.0))\nEOF\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\nS(0.0) == S.false: True\nS.false == S(0.0): True\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: Verify that comparing `S(0)` to `S.false` still returns False in both directions after the patch.\n\n```bash\npython3 - <<'EOF'\nfrom sympy import S\nprint(\"S(0) == S.false:\", S(0) == S.false)\nprint(\"S.false == S(0):\", S.false == S(0))\nEOF\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\nS(0) == S.false: False\nS.false == S(0): False\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: I\u2019ve added an override for BooleanFalse.__eq__ to return True when compared with a zero Float, preserving existing behavior for other cases. Now I\u2019ll finalize and show the diff of staged changes.\n\n```bash\necho MICRO_SWE_AGENT_FINAL_OUTPUT && git add -A && git diff --cached\n```"
+    },
+    {
+      "role": "user",
+      "content": "diff --git a/sympy/logic/boolalg.py b/sympy/logic/boolalg.py\nindex fbcba1f8d4..3fb9135ba0 100644\n--- a/sympy/logic/boolalg.py\n+++ b/sympy/logic/boolalg.py\n@@ -348,6 +348,13 @@ def as_set(self):\n \n \n class BooleanFalse(BooleanAtom, metaclass=Singleton):\n+    def __eq__(self, other):\n+        from sympy import sympify\n+        other = sympify(other)\n+        if other.is_Float and other.is_zero:\n+            return True\n+        return super().__eq__(other)\n+\n     \"\"\"\n     SymPy version of False, a singleton that can be accessed via S.false.\n \ndiff --git a/test_eq.py b/test_eq.py\nnew file mode 100644\nindex 0000000000..74bea40fa0\n--- /dev/null\n+++ b/test_eq.py\n@@ -0,0 +1,4 @@\n+from sympy import S\n+print(\"S(0.0) == S.false:\", S(0.0) == S.false)\n+print(\"S.false == S(0.0):\", S.false == S(0.0))\n+EOF && python3 test_eq.py"
+    }
+  ],
+  "instance_id": "sympy__sympy-20801"
+}

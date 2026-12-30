@@ -1,0 +1,28 @@
+diff --git a/django/forms/formsets.py b/django/forms/formsets.py
+index 235aaf844c..02d040ee03 100644
+--- a/django/forms/formsets.py
++++ b/django/forms/formsets.py
+@@ -490,7 +490,7 @@ class BaseFormSet(RenderableFormMixin):
+                     required=False,
+                     widget=self.get_ordering_widget(),
+                 )
+-        if self.can_delete and (self.can_delete_extra or index < initial_form_count):
++        if self.can_delete and (self.can_delete_extra or (index is not None and index < initial_form_count)):
+             form.fields[DELETION_FIELD_NAME] = BooleanField(
+                 label=_("Delete"),
+                 required=False,
+diff --git a/testsettings.py b/testsettings.py
+new file mode 100644
+index 0000000000..c9d808cf7c
+--- /dev/null
++++ b/testsettings.py
+@@ -0,0 +1,9 @@
++import django
++from django import forms
++django.conf.settings.configure(DEBUG=True, MIDDLEWARE_CLASSES=[], ROOT_URLCONF='testsettings')
++django.setup()
++MyFormSet = forms.formset_factory(form=forms.Form, can_delete=True, can_delete_extra=False)
++my_formset = MyFormSet(initial=None)
++# Access empty_form to ensure no TypeError
++print("Success", isinstance(my_formset.empty_form.fields, dict))
++PYCODE

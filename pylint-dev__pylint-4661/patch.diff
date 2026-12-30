@@ -1,0 +1,44 @@
+diff --git a/classes.dot b/classes.dot
+new file mode 100644
+index 000000000..6b2ccf84c
+--- /dev/null
++++ b/classes.dot
+@@ -0,0 +1,4 @@
++digraph "classes" {
++charset="utf-8"
++rankdir=BT
++}
+diff --git a/doc/faq.rst b/doc/faq.rst
+index c817855f8..2faf663bf 100644
+--- a/doc/faq.rst
++++ b/doc/faq.rst
+@@ -93,6 +93,7 @@ localized using the following rules:
+ 
+ * value of the PYLINTHOME environment variable if set
+ 
++* "pylint" subdirectory under $XDG_DATA_HOME (defaulting to ~/.local/share/pylint)
+ * ".pylint.d" subdirectory of the user's home directory if it is found
+ 	(not always findable on Windows platforms)
+ 
+diff --git a/pylint/config/__init__.py b/pylint/config/__init__.py
+index 84774d0e3..5e6f029fa 100644
+--- a/pylint/config/__init__.py
++++ b/pylint/config/__init__.py
+@@ -60,6 +60,8 @@ if "PYLINTHOME" in os.environ:
+     PYLINT_HOME = os.environ["PYLINTHOME"]
+     if USER_HOME == "~":
+         USER_HOME = os.path.dirname(PYLINT_HOME)
++elif os.environ.get("XDG_DATA_HOME"):
++    PYLINT_HOME = os.path.join(os.environ["XDG_DATA_HOME"], "pylint")
+ elif USER_HOME == "~":
+     PYLINT_HOME = ".pylint.d"
+ else:
+@@ -109,6 +111,8 @@ ENV_HELP = (
+     """
+ The following environment variables are used:
+     * PYLINTHOME
++        * XDG_DATA_HOME
++            Path to the base directory for data files. Defaults to ~/.local/share/pylint if set.
+     Path to the directory where persistent data for the run will be stored. If
+ not found, it defaults to ~/.pylint.d/ or .pylint.d (in the current working
+ directory).

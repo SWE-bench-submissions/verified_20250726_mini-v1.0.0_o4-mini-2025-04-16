@@ -1,0 +1,18 @@
+diff --git a/lib/matplotlib/axes/_base.py b/lib/matplotlib/axes/_base.py
+index 90b0bf117e..bcbb2fa6c9 100644
+--- a/lib/matplotlib/axes/_base.py
++++ b/lib/matplotlib/axes/_base.py
+@@ -1307,6 +1307,13 @@ class _AxesBase(martist.Artist):
+         self._get_lines = _process_plot_var_args(self)
+         self._get_patches_for_fill = _process_plot_var_args(self, 'fill')
+ 
++# Unset axes and figure for deparented artists
++        for child in self._children:
++            try:
++                child.axes = None
++            except AttributeError:
++                pass
++            child.figure = None
+         self._gridOn = mpl.rcParams['axes.grid']
+         self._children = []
+         self._mouseover_set = _OrderedSet()

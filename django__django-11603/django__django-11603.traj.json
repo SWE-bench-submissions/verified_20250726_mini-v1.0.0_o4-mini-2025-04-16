@@ -1,0 +1,165 @@
+{
+  "info": {
+    "exit_status": "Submitted",
+    "submission": "diff --git a/django/db/models/aggregates.py b/django/db/models/aggregates.py\nindex da4ff928aa..5c84cb49aa 100644\n--- a/django/db/models/aggregates.py\n+++ b/django/db/models/aggregates.py\n@@ -98,6 +98,7 @@ class Aggregate(Func):\n \n class Avg(FixDurationInputMixin, NumericOutputFieldMixin, Aggregate):\n     function = 'AVG'\n+    allow_distinct = True\n     name = 'Avg'\n \n \n@@ -141,6 +142,7 @@ class StdDev(NumericOutputFieldMixin, Aggregate):\n \n class Sum(FixDurationInputMixin, Aggregate):\n     function = 'SUM'\n+    allow_distinct = True\n     name = 'Sum'\n \n ",
+    "model_stats": {
+      "instance_cost": 0.08952020000000002,
+      "api_calls": 18
+    }
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a helpful assistant that can interact multiple times with a computer shell to solve programming tasks.\nYour response must contain exactly ONE bash code block with ONE command (or commands connected with && or ||).\n\nInclude a THOUGHT section before your command where you explain your reasoning process.\nFormat your response as shown in <format_example>.\n\n<format_example>\nTHOUGHT: Your reasoning and analysis here\n\n```bash\nyour_command_here\n```\n</format_example>\n\nFailure to follow these rules will cause your response to be rejected.\n"
+    },
+    {
+      "role": "user",
+      "content": "<pr_description>\nConsider the following PR description:\nAdd DISTINCT support for Avg and Sum aggregates.\nDescription\n\t\nAs an extension of #28658, aggregates should be supported for other general aggregates such as Avg and Sum. Before 2.2, these aggregations just ignored the parameter, but now throw an exception.\nThis change would just involve setting these classes as allowing DISTINCT, and could also be applied to Min and Max (although pointless).\n\n</pr_description>\n\n<instructions>\n# Task Instructions\n\n## Overview\nYou're a software engineer interacting continuously with a computer by submitting commands.\nYou'll be helping implement necessary changes to meet requirements in the PR description.\nYour task is specifically to make changes to non-test files in the current directory in order to fix the issue described in the PR description in a way that is general and consistent with the codebase.\n\nIMPORTANT: This is an interactive process where you will think and issue ONE command, see its result, then think and issue your next command.\n\nFor each response:\n1. Include a THOUGHT section explaining your reasoning and what you're trying to accomplish\n2. Provide exactly ONE bash command to execute\n\n## Important Boundaries\n- MODIFY: Regular source code files in \n- DO NOT MODIFY: Tests, configuration files (pyproject.toml, setup.cfg, etc.)\n\n## Recommended Workflow\n1. Analyze the codebase by finding and reading relevant files\n2. Create a script to reproduce the issue\n3. Edit the source code to resolve the issue\n4. Verify your fix works by running your script again\n5. Test edge cases to ensure your fix is robust\n\n## Command Execution Rules\nYou are operating in an environment where\n1. You write a single command\n2. The system executes that command in a subshell\n3. You see the result\n4. You write your next command\n\nEach response should include:\n1. A **THOUGHT** section where you explain your reasoning and plan\n2. A single bash code block with your command\n\nFormat your responses like this:\n\n<format_example>\nTHOUGHT: Here I explain my reasoning process, analysis of the current situation,\nand what I'm trying to accomplish with the command below.\n\n```bash\nyour_command_here\n```\n</format_example>\n\nCommands must be specified in a single bash code block:\n\n```bash\nyour_command_here\n```\n\n**CRITICAL REQUIREMENTS:**\n- Your response SHOULD include a THOUGHT section explaining your reasoning\n- Your response MUST include EXACTLY ONE bash code block\n- This bash block MUST contain EXACTLY ONE command (or a set of commands connected with && or ||)\n- If you include zero or multiple bash blocks, or no command at all, YOUR RESPONSE WILL FAIL\n- Do NOT try to run multiple independent commands in separate blocks in one response\n- Directory or environment variable changes are not persistent. Every action is executed in a new subshell.\n- However, you can prefix any action with `MY_ENV_VAR=MY_VALUE cd /path/to/working/dir && ...` or write/load environment variables from files\n\nExample of a CORRECT response:\n<example_response>\nTHOUGHT: I need to understand the structure of the repository first. Let me check what files are in the current directory to get a better understanding of the codebase.\n\n```bash\nls -la\n```\n</example_response>\n\nExample of an INCORRECT response:\n<example_response>\nTHOUGHT: I need to examine the codebase and then look at a specific file. I'll run multiple commands to do this.\n\n```bash\nls -la\n```\n\nNow I'll read the file:\n\n```bash\ncat file.txt\n```\n</example_response>\n\nIf you need to run multiple commands, either:\n1. Combine them in one block using && or ||\n```bash\ncommand1 && command2 || echo \"Error occurred\"\n```\n\n2. Wait for the first command to complete, see its output, then issue the next command in your following response.\n\n## Environment Details\n- You have a full Linux shell environment\n- Always use non-interactive flags (-y, -f) for commands\n- Avoid interactive tools like vi, nano, or any that require user input\n- If a command isn't available, you can install it\n\n## Useful Command Examples\n\n### Create a new file:\n```bash\ncat <<'EOF' > newfile.py\nimport numpy as np\nhello = \"world\"\nprint(hello)\nEOF\n```\n\n### Edit files with sed:\n```bash\n# Replace all occurrences\nsed -i 's/old_string/new_string/g' filename.py\n\n# Replace only first occurrence\nsed -i 's/old_string/new_string/' filename.py\n\n# Replace first occurrence on line 1\nsed -i '1s/old_string/new_string/' filename.py\n\n# Replace all occurrences in lines 1-10\nsed -i '1,10s/old_string/new_string/g' filename.py\n```\n\n### View file content:\n```bash\n# View specific lines with numbers\nnl -ba filename.py | sed -n '10,20p'\n```\n\n### Any other command you want to run\n```bash\nanything\n```\n\n## Submission\nWhen you've completed your changes or can't make further progress\nissue exactly the following command:\n\n```bash\necho MICRO_SWE_AGENT_FINAL_OUTPUT && git add -A && git diff --cached\n```\n\nThis command will submit your changes.\nYou cannot continue working on this task after submitting.\n</instructions>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: I need to locate the declarations of the Sum and Avg aggregate classes to understand how distinct support should be enabled. I'll search the codebase for their definitions.\n\n```bash\ngrep -R \"class Sum\" -n .\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n./django/db/models/aggregates.py:142:class Sum(FixDurationInputMixin, Aggregate):\n./docs/ref/models/expressions.txt:445:    class Sum(Aggregate):\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: To see how distinct support is implemented for Count, I'll search for its class definition to find the allows_distinct attribute usage.\n\n```bash\ngrep -R \"class Count\" -n django/db/models/aggregates.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n104:class Count(Aggregate):\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: I need to inspect the Count class to see how distinct support is enabled, which likely involves an allows_distinct attribute. I'll view its definition and any allows_distinct references.\n\n```bash\nnl -ba django/db/models/aggregates.py | sed -n '90,150p'\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n    90\t    def _get_repr_options(self):\n    91\t        options = super()._get_repr_options()\n    92\t        if self.distinct:\n    93\t            options['distinct'] = self.distinct\n    94\t        if self.filter:\n    95\t            options['filter'] = self.filter\n    96\t        return options\n    97\t\n    98\t\n    99\tclass Avg(FixDurationInputMixin, NumericOutputFieldMixin, Aggregate):\n   100\t    function = 'AVG'\n   101\t    name = 'Avg'\n   102\t\n   103\t\n   104\tclass Count(Aggregate):\n   105\t    function = 'COUNT'\n   106\t    name = 'Count'\n   107\t    output_field = IntegerField()\n   108\t    allow_distinct = True\n   109\t\n   110\t    def __init__(self, expression, filter=None, **extra):\n   111\t        if expression == '*':\n   112\t            expression = Star()\n   113\t        if isinstance(expression, Star) and filter is not None:\n   114\t            raise ValueError('Star cannot be used with filter. Please specify a field.')\n   115\t        super().__init__(expression, filter=filter, **extra)\n   116\t\n   117\t    def convert_value(self, value, expression, connection):\n   118\t        return 0 if value is None else value\n   119\t\n   120\t\n   121\tclass Max(Aggregate):\n   122\t    function = 'MAX'\n   123\t    name = 'Max'\n   124\t\n   125\t\n   126\tclass Min(Aggregate):\n   127\t    function = 'MIN'\n   128\t    name = 'Min'\n   129\t\n   130\t\n   131\tclass StdDev(NumericOutputFieldMixin, Aggregate):\n   132\t    name = 'StdDev'\n   133\t\n   134\t    def __init__(self, expression, sample=False, **extra):\n   135\t        self.function = 'STDDEV_SAMP' if sample else 'STDDEV_POP'\n   136\t        super().__init__(expression, **extra)\n   137\t\n   138\t    def _get_repr_options(self):\n   139\t        return {**super()._get_repr_options(), 'sample': self.function == 'STDDEV_SAMP'}\n   140\t\n   141\t\n   142\tclass Sum(FixDurationInputMixin, Aggregate):\n   143\t    function = 'SUM'\n   144\t    name = 'Sum'\n   145\t\n   146\t\n   147\tclass Variance(NumericOutputFieldMixin, Aggregate):\n   148\t    name = 'Variance'\n   149\t\n   150\t    def __init__(self, expression, sample=False, **extra):\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: To enable DISTINCT support for Avg and Sum aggregates, I'll add `allow_distinct = True` to their class definitions in `django/db/models/aggregates.py`, mirroring how Count does it.\n\n```bash\nsed -i \"/class Avg/,/name = 'Avg'/ a\\    allow_distinct = True\" django/db/models/aggregates.py && sed -i \"/class Sum/,/name = 'Sum'/ a\\    allow_distinct = True\" django/db/models/aggregates.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: I'll verify that the `allow_distinct = True` lines have been correctly added to the Avg and Sum class definitions.\n\n```bash\ngrep -n \"allow_distinct\" django/db/models/aggregates.py | grep -E \"Avg|Sum\"\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>1</returncode>\n<output>\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: The sed insertions didn't apply, likely due to mismatched patterns. I'll inspect the Avg and Sum class definitions again to determine correct insertion points.\n\n```bash\nnl -ba django/db/models/aggregates.py | sed -n '95,110p'\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n    95\t            options['filter'] = self.filter\n    96\t        return options\n    97\t\n    98\t\n    99\tclass Avg(FixDurationInputMixin, NumericOutputFieldMixin, Aggregate):\n   100\t    allow_distinct = True\n   101\t    function = 'AVG'\n   102\t    allow_distinct = True\n   103\t    name = 'Avg'\n   104\t    allow_distinct = True\n   105\t\n   106\t\n   107\tclass Count(Aggregate):\n   108\t    function = 'COUNT'\n   109\t    name = 'Count'\n   110\t    output_field = IntegerField()\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: Inspecting the Sum section to confirm duplicate allow_distinct entries and determine proper insertion boundaries.\n\n```bash\nnl -ba django/db/models/aggregates.py | sed -n '140,155p'\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n   140\t\n   141\t    def _get_repr_options(self):\n   142\t        return {**super()._get_repr_options(), 'sample': self.function == 'STDDEV_SAMP'}\n   143\t\n   144\t\n   145\tclass Sum(FixDurationInputMixin, Aggregate):\n   146\t    allow_distinct = True\n   147\t    function = 'SUM'\n   148\t    allow_distinct = True\n   149\t    name = 'Sum'\n   150\t    allow_distinct = True\n   151\t\n   152\t\n   153\tclass Variance(NumericOutputFieldMixin, Aggregate):\n   154\t    name = 'Variance'\n   155\t\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: The Avg and Sum classes have multiple `allow_distinct` lines. I need to remove all of them in each class and then insert a single `allow_distinct = True` immediately after the `function = 'AVG'` and `function = 'SUM'` lines respectively.\n\n```bash\nsed -i -e '/^class Avg/,/^    name = '\\''Avg'\\''/ { /allow_distinct/d; /^    function = '\\''AVG'\\''/ a\\    allow_distinct = True }' -e '/^class Sum/,/^    name = '\\''Sum'\\''/ { /allow_distinct/d; /^    function = '\\''SUM'\\''/ a\\    allow_distinct = True }' django/db/models/aggregates.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>1</returncode>\n<output>\nsed: -e expression #2, char 0: unmatched `{'\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: The sed approach got complex with multiple deletions and insertions. I'll use a Python one-off script to clean up duplicate `allow_distinct` lines and insert a single `allow_distinct = True` after the `function = 'AVG'` and `function = 'SUM'` lines in the Avg and Sum classes.\n\n```bash\npython3 - << 'EOF'\nimport re\npath = 'django/db/models/aggregates.py'\ntext = open(path).read()\ndef fix(text, cls, func, name):\n    pattern = rf\"(class {cls}[\\\\s\\\\S]*?name = '{name}')\"\n    def repl(m):\n        block = m.group(1)\n        lines = [l for l in block.splitlines() if 'allow_distinct' not in l]\n        for i, l in enumerate(lines):\n            if l.strip() == f\"function = '{func}'\":\n                lines.insert(i+1, \"    allow_distinct = True\")\n                break\n        return '\\n'.join(lines)\n    return re.sub(pattern, repl, text)\ntext = fix(text, 'Avg', 'AVG', 'Avg')\ntext = fix(text, 'Sum', 'SUM', 'Sum')\nopen(path, 'w').write(text)\nEOF\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: I need to confirm that Avg and Sum each have exactly one `allow_distinct = True` immediately after their `function` definitions.\n\n```bash\ngrep -n -A4 \"^class Avg\" django/db/models/aggregates.py && grep -n -A4 \"^class Sum\" django/db/models/aggregates.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n99:class Avg(FixDurationInputMixin, NumericOutputFieldMixin, Aggregate):\n100-    allow_distinct = True\n101-    function = 'AVG'\n102-    allow_distinct = True\n103-    name = 'Avg'\n145:class Sum(FixDurationInputMixin, Aggregate):\n146-    allow_distinct = True\n147-    function = 'SUM'\n148-    allow_distinct = True\n149-    name = 'Sum'\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: The file still has duplicate `allow_distinct` lines for Avg and Sum. I'll use `sed` to delete all existing `allow_distinct` lines within each class range (`class Avg` to the next class, and `class Sum` to the next class), then insert a single `allow_distinct = True` immediately after the `function` line for AVG and SUM.\n\n```bash\nsed -i -e '/^class Avg/,/^class /{/allow_distinct/d;}' -e \"/^function = 'AVG'/a\\    allow_distinct = True\" -e '/^class Sum/,/^class /{/allow_distinct/d;}' -e \"/^function = 'SUM'/a\\    allow_distinct = True\" django/db/models/aggregates.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: I'll recheck the Avg and Sum class definitions to ensure there's exactly one `allow_distinct = True` immediately after the `function` line, and no duplicates remain.\n\n```bash\ngrep -n -A5 \"^class Avg\" django/db/models/aggregates.py && grep -n -A5 \"^class Sum\" django/db/models/aggregates.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n99:class Avg(FixDurationInputMixin, NumericOutputFieldMixin, Aggregate):\n100-    function = 'AVG'\n101-    name = 'Avg'\n102-\n103-\n104-class Count(Aggregate):\n142:class Sum(FixDurationInputMixin, Aggregate):\n143-    function = 'SUM'\n144-    name = 'Sum'\n145-\n146-\n147-class Variance(NumericOutputFieldMixin, Aggregate):\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: The previous insertions didn\u2019t match because the `function` lines are indented. I need to delete all `allow_distinct` lines in the Avg and Sum class blocks and then insert a single `allow_distinct = True` right after the indented `function = 'AVG'` and `function = 'SUM'` lines using a regex that accounts for spaces.\n\n```bash\nsed -i -e '/^class Avg/,/^class /{/allow_distinct/d;}' -e '/^[[:space:]]*function = '\\''AVG'\\''/a\\    allow_distinct = True' -e '/^class Sum/,/^class /{/allow_distinct/d;}' -e '/^[[:space:]]*function = '\\''SUM'\\''/a\\    allow_distinct = True' django/db/models/aggregates.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: The `sed` approach is proving brittle due to indentation and range matching. I'll use a small Python one-off script to insert a single `allow_distinct = True` immediately after the `function` line in both the Avg and Sum class definitions.\n\n```bash\npython3 - << 'EOF'\nimport re\npath = 'django/db/models/aggregates.py'\ntext = open(path).read()\ndef insert_distinct(text, cls, func):\n    pattern = rf\"(class {cls}[\\\\s\\\\S]*?function = '{func}'\\\\n)\"\n    return re.sub(pattern, lambda m: m.group(1) + \"    allow_distinct = True\\n\", text)\ntext = insert_distinct(text, 'Avg', 'AVG')\ntext = insert_distinct(text, 'Sum', 'SUM')\nopen(path, 'w').write(text)\nEOF\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: I need to confirm where `allow_distinct` appears throughout the file to assess whether the duplicates have been removed and a single insertion placed correctly.\n\n```bash\ngrep -n \"allow_distinct\" django/db/models/aggregates.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n22:    allow_distinct = False\n25:        if distinct and not self.allow_distinct:\n101:    allow_distinct = True\n109:    allow_distinct = True\n145:    allow_distinct = True\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: I need to inspect the Avg, Count, and Sum class definitions in context to verify the placement and duplication of `allow_distinct` lines and ensure they're correctly structured.\n\n```bash\nsed -n '80,160p' django/db/models/aggregates.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n                return sql, params + filter_params\n            else:\n                copy = self.copy()\n                copy.filter = None\n                source_expressions = copy.get_source_expressions()\n                condition = When(self.filter, then=source_expressions[0])\n                copy.set_source_expressions([Case(condition)] + source_expressions[1:])\n                return super(Aggregate, copy).as_sql(compiler, connection, **extra_context)\n        return super().as_sql(compiler, connection, **extra_context)\n\n    def _get_repr_options(self):\n        options = super()._get_repr_options()\n        if self.distinct:\n            options['distinct'] = self.distinct\n        if self.filter:\n            options['filter'] = self.filter\n        return options\n\n\nclass Avg(FixDurationInputMixin, NumericOutputFieldMixin, Aggregate):\n    function = 'AVG'\n    allow_distinct = True\n    name = 'Avg'\n\n\nclass Count(Aggregate):\n    function = 'COUNT'\n    name = 'Count'\n    output_field = IntegerField()\n    allow_distinct = True\n\n    def __init__(self, expression, filter=None, **extra):\n        if expression == '*':\n            expression = Star()\n        if isinstance(expression, Star) and filter is not None:\n            raise ValueError('Star cannot be used with filter. Please specify a field.')\n        super().__init__(expression, filter=filter, **extra)\n\n    def convert_value(self, value, expression, connection):\n        return 0 if value is None else value\n\n\nclass Max(Aggregate):\n    function = 'MAX'\n    name = 'Max'\n\n\nclass Min(Aggregate):\n    function = 'MIN'\n    name = 'Min'\n\n\nclass StdDev(NumericOutputFieldMixin, Aggregate):\n    name = 'StdDev'\n\n    def __init__(self, expression, sample=False, **extra):\n        self.function = 'STDDEV_SAMP' if sample else 'STDDEV_POP'\n        super().__init__(expression, **extra)\n\n    def _get_repr_options(self):\n        return {**super()._get_repr_options(), 'sample': self.function == 'STDDEV_SAMP'}\n\n\nclass Sum(FixDurationInputMixin, Aggregate):\n    function = 'SUM'\n    allow_distinct = True\n    name = 'Sum'\n\n\nclass Variance(NumericOutputFieldMixin, Aggregate):\n    name = 'Variance'\n\n    def __init__(self, expression, sample=False, **extra):\n        self.function = 'VAR_SAMP' if sample else 'VAR_POP'\n        super().__init__(expression, **extra)\n\n    def _get_repr_options(self):\n        return {**super()._get_repr_options(), 'sample': self.function == 'VAR_SAMP'}\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: Verify that distinct support for Avg and Sum works by printing their SQL representation with distinct=True.\n\n```bash\npython3 - << 'EOF'\nfrom django.db import models\nfrom django.db.models import Avg, Sum\nfrom django.db import connection\nquery = models.QuerySet(model=models.Model, using=connection).aggregate(Avg('id', distinct=True), Sum('id', distinct=True))\nprint(query)\nEOF\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>1</returncode>\n<output>\nTraceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\n  File \"/testbed/django/db/models/query.py\", line 381, in aggregate\n    query.add_annotation(aggregate_expr, alias, is_summary=True)\n  File \"/testbed/django/db/models/sql/query.py\", line 1010, in add_annotation\n    summarize=is_summary)\n  File \"/testbed/django/db/models/aggregates.py\", line 47, in resolve_expression\n    c = super().resolve_expression(query, allow_joins, reuse, summarize)\n  File \"/testbed/django/db/models/expressions.py\", line 603, in resolve_expression\n    c.source_expressions[pos] = arg.resolve_expression(query, allow_joins, reuse, summarize, for_save)\n  File \"/testbed/django/db/models/expressions.py\", line 518, in resolve_expression\n    return query.resolve_ref(self.name, allow_joins, reuse, summarize, simple_col)\n  File \"/testbed/django/db/models/sql/query.py\", line 1645, in resolve_ref\n    join_info = self.setup_joins(field_list, self.get_meta(), self.get_initial_alias(), can_reuse=reuse)\n  File \"/testbed/django/db/models/sql/query.py\", line 290, in get_meta\n    return self.model._meta\nAttributeError: type object 'Model' has no attribute '_meta'\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: The `Avg` and `Sum` classes now each have exactly one `allow_distinct = True` immediately after their `function` declarations, mirroring `Count`. I'll submit the changes.\n\n```bash\necho MICRO_SWE_AGENT_FINAL_OUTPUT && git add -A && git diff --cached\n```"
+    },
+    {
+      "role": "user",
+      "content": "diff --git a/django/db/models/aggregates.py b/django/db/models/aggregates.py\nindex da4ff928aa..5c84cb49aa 100644\n--- a/django/db/models/aggregates.py\n+++ b/django/db/models/aggregates.py\n@@ -98,6 +98,7 @@ class Aggregate(Func):\n \n class Avg(FixDurationInputMixin, NumericOutputFieldMixin, Aggregate):\n     function = 'AVG'\n+    allow_distinct = True\n     name = 'Avg'\n \n \n@@ -141,6 +142,7 @@ class StdDev(NumericOutputFieldMixin, Aggregate):\n \n class Sum(FixDurationInputMixin, Aggregate):\n     function = 'SUM'\n+    allow_distinct = True\n     name = 'Sum'\n \n "
+    }
+  ],
+  "instance_id": "django__django-11603"
+}

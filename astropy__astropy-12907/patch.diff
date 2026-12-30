@@ -1,0 +1,86 @@
+diff --git a/astropy/convolution/utils.py b/astropy/convolution/utils.py
+index 2278ba1ca6..7e321d28de 100644
+--- a/astropy/convolution/utils.py
++++ b/astropy/convolution/utils.py
+@@ -159,12 +159,12 @@ def discretize_model(model, x_range, y_range=None, mode='center', factor=10):
+     if ndim > 2:
+         raise ValueError('discretize_model only supports 1-d and 2-d models.')
+ 
+-    if not float(np.diff(x_range)).is_integer():
++    if not float(np.diff(x_range)[0]).is_integer():
+         raise ValueError("The difference between the upper and lower limit of"
+                          " 'x_range' must be a whole number.")
+ 
+     if y_range:
+-        if not float(np.diff(y_range)).is_integer():
++        if not float(np.diff(y_range)[0]).is_integer():
+             raise ValueError("The difference between the upper and lower limit of"
+                              " 'y_range' must be a whole number.")
+ 
+diff --git a/astropy/modeling/separable.py b/astropy/modeling/separable.py
+index a308e27297..45bea36085 100644
+--- a/astropy/modeling/separable.py
++++ b/astropy/modeling/separable.py
+@@ -242,7 +242,7 @@ def _cstack(left, right):
+         cright = _coord_matrix(right, 'right', noutp)
+     else:
+         cright = np.zeros((noutp, right.shape[1]))
+-        cright[-right.shape[0]:, -right.shape[1]:] = 1
++        cright[-right.shape[0]:, -right.shape[1]:] = right
+ 
+     return np.hstack([cleft, cright])
+ 
+diff --git a/astropy/units/quantity.py b/astropy/units/quantity.py
+index 21c769c508..31a9d5885e 100644
+--- a/astropy/units/quantity.py
++++ b/astropy/units/quantity.py
+@@ -1672,12 +1672,15 @@ class Quantity(np.ndarray):
+         # function is in none of the above, we simply call the numpy
+         # implementation.
+         if function in SUBCLASS_SAFE_FUNCTIONS:
++            kwargs.pop('dtype', None)
++        kwargs.pop('dtype', None)
+             return super().__array_function__(function, types, args, kwargs)
+ 
+         elif function in FUNCTION_HELPERS:
+             function_helper = FUNCTION_HELPERS[function]
+             try:
+                 args, kwargs, unit, out = function_helper(*args, **kwargs)
++            kwargs.pop('dtype', None)
+             except NotImplementedError:
+                 return self._not_implemented_or_raise(function, types)
+ 
+@@ -1703,6 +1706,8 @@ class Quantity(np.ndarray):
+                           "https://github.com/astropy/astropy/issues. "
+                           .format(function.__name__), AstropyWarning)
+ 
++            kwargs.pop('dtype', None)
++        kwargs.pop('dtype', None)
+             return super().__array_function__(function, types, args, kwargs)
+ 
+         # If unit is None, a plain array is expected (e.g., boolean), which
+diff --git a/pyproject.toml b/pyproject.toml
+index 3364d30740..02dddbe713 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["setuptools",
++requires = ["setuptools==68.0.0",
+             "setuptools_scm>=6.2",
+             "wheel",
+             "cython==0.29.22",
+diff --git a/test_sep.py b/test_sep.py
+new file mode 100644
+index 0000000000..4cba1b52fa
+--- /dev/null
++++ b/test_sep.py
+@@ -0,0 +1,8 @@
++import numpy as np
++from astropy.modeling import models as m
++from astropy.modeling.separable import separability_matrix
++
++cm = m.Linear1D(10) & m.Linear1D(5)
++print("flat cm:", separability_matrix(cm))
++print("seq:", separability_matrix(m.Pix2Sky_TAN() & m.Linear1D(10) & m.Linear1D(5)))
++print("nest:", separability_matrix(m.Pix2Sky_TAN() & cm))

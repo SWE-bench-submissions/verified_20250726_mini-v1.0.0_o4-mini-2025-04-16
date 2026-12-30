@@ -1,0 +1,32 @@
+diff --git a/pylint/pyreverse/writer.py b/pylint/pyreverse/writer.py
+index 0d80bb9ca..425760e58 100644
+--- a/pylint/pyreverse/writer.py
++++ b/pylint/pyreverse/writer.py
+@@ -133,12 +133,21 @@ class DotWriter(DiagramWriter):
+             label = "«interface»\\n%s" % label
+         if not self.config.only_classnames:
+             label = r"{}|{}\l|".format(label, r"\l".join(obj.attrs))
+-            for func in obj.methods:
+-                if func.args.args:
+-                    args = [arg.name for arg in func.args.args if arg.name != "self"]
+-                else:
+-                    args = []
+-                label = r"{}{}({})\l".format(label, func.name, ", ".join(args))
++            # edited line 136
++                    params = []
++                    for arg in getattr(func.args, 'args', []):
++                        if arg.name == "self":
++                            continue
++                        ann = getattr(arg, 'annotation', None)
++                        if ann is not None:
++                            try:
++                                ann_str = ann.as_string()
++                            except Exception:
++                                ann_str = str(ann)
++                            params.append(f"{arg.name}: {ann_str}")
++                        else:
++                            params.append(arg.name)
++                    label = r"{}{}({})\l".format(label, func.name, ", ".join(params))
+             label = "{%s}" % label
+         if is_exception(obj.node):
+             return dict(fontcolor="red", label=label, shape="record")

@@ -1,0 +1,44 @@
+diff --git a/.a/foo.py b/.a/foo.py
+new file mode 100644
+index 000000000..b199df542
+--- /dev/null
++++ b/.a/foo.py
+@@ -0,0 +1 @@
++import re
+diff --git a/bar.py b/bar.py
+new file mode 100644
+index 000000000..b199df542
+--- /dev/null
++++ b/bar.py
+@@ -0,0 +1 @@
++import re
+diff --git a/pylint/lint/pylinter.py b/pylint/lint/pylinter.py
+index 53345a6b1..2768ea56c 100644
+--- a/pylint/lint/pylinter.py
++++ b/pylint/lint/pylinter.py
+@@ -605,7 +605,10 @@ class PyLinter(
+             )
+             files_or_modules = (files_or_modules,)  # type: ignore[assignment]
+         if self.config.recursive:
+-            files_or_modules = tuple(self._discover_files(files_or_modules))
++            discovered = tuple(self._discover_files(files_or_modules))
++            discovered = tuple(p for p in discovered if not any('/' + ign + '/' in p or p.endswith('/' + ign) for ign in self.config.ignore))
++            result, _ = expand_modules(discovered, self.config.ignore, self.config.ignore_patterns, self.config.ignore_paths)
++            files_or_modules = tuple(item['path'] for item in result)
+         if self.config.from_stdin:
+             if len(files_or_modules) != 1:
+                 raise exceptions.InvalidArgsError(
+diff --git a/testtemp/.a/foo.py b/testtemp/.a/foo.py
+new file mode 100644
+index 000000000..b199df542
+--- /dev/null
++++ b/testtemp/.a/foo.py
+@@ -0,0 +1 @@
++import re
+diff --git a/testtemp/bar.py b/testtemp/bar.py
+new file mode 100644
+index 000000000..b199df542
+--- /dev/null
++++ b/testtemp/bar.py
+@@ -0,0 +1 @@
++import re

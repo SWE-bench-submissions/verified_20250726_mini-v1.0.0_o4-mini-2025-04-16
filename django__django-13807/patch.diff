@@ -1,0 +1,170 @@
+diff --git a/django/db/backends/sqlite3/base.py b/django/db/backends/sqlite3/base.py
+index 2eeaf98c0d..d70424cd90 100644
+--- a/django/db/backends/sqlite3/base.py
++++ b/django/db/backends/sqlite3/base.py
+@@ -313,9 +313,9 @@ class DatabaseWrapper(BaseDatabaseWrapper):
+         with self.cursor() as cursor:
+             cursor.execute('PRAGMA foreign_keys = ON')
+ 
+-    def check_constraints(self, table_names=None):
++    def check_constraints(self, self.ops.quote_name(table_name)s=None):
+         """
+-        Check each table name in `table_names` for rows with invalid foreign
++        Check each table name in `self.ops.quote_name(table_name)s` for rows with invalid foreign
+         key references. This method is intended to be used in conjunction with
+         `disable_constraint_checking()` and `enable_constraint_checking()`, to
+         determine if rows with invalid references were entered while constraint
+@@ -323,44 +323,51 @@ class DatabaseWrapper(BaseDatabaseWrapper):
+         """
+         if self.features.supports_pragma_foreign_key_check:
+             with self.cursor() as cursor:
+-                if table_names is None:
++                if self.ops.quote_name(table_name)s is None:
+                     violations = cursor.execute('PRAGMA foreign_key_check').fetchall()
+                 else:
+                     violations = chain.from_iterable(
+-                        cursor.execute('PRAGMA foreign_key_check(%s)' % table_name).fetchall()
+-                        for table_name in table_names
++                        cursor.execute('PRAGMA foreign_key_check(%s)' % self.ops.quote_name(table_name)).fetchall()
++                        for self.ops.quote_name(table_name) in table_names
+                     )
+                 # See https://www.sqlite.org/pragma.html#pragma_foreign_key_check
+-                for table_name, rowid, referenced_table_name, foreign_key_index in violations:
++                for self.ops.quote_name(table_name), rowid, referenced_table_name, foreign_key_index in violations:
+                     foreign_key = cursor.execute(
+-                        'PRAGMA foreign_key_list(%s)' % table_name
++                        'PRAGMA foreign_key_list(%s)' % self.ops.quote_name(table_name)
+                     ).fetchall()[foreign_key_index]
+                     column_name, referenced_column_name = foreign_key[3:5]
++
+                     primary_key_column_name = self.introspection.get_primary_key_column(cursor, table_name)
+-                    primary_key_value, bad_value = cursor.execute(
+-                        'SELECT %s, %s FROM %s WHERE rowid = %%s' % (
+-                            primary_key_column_name, column_name, table_name
+-                        ),
+-                        (rowid,),
+-                    ).fetchone()
++
++                    query = 'SELECT %s, %s FROM %s WHERE rowid = %%s' % (
++
++                        self.ops.quote_name(primary_key_column_name),
++
++                        self.ops.quote_name(column_name),
++
++                        self.ops.quote_name(table_name),
++
++                    )
++
++                    primary_key_value, bad_value = cursor.execute(query, (rowid,)).fetchone()
+                     raise IntegrityError(
+                         "The row in table '%s' with primary key '%s' has an "
+                         "invalid foreign key: %s.%s contains a value '%s' that "
+                         "does not have a corresponding value in %s.%s." % (
+-                            table_name, primary_key_value, table_name, column_name,
+-                            bad_value, referenced_table_name, referenced_column_name
++                            self.ops.quote_name(table_name), primary_key_value, table_name, self.ops.quote_name(column_name),
++                            bad_value, referenced_self.ops.quote_name(table_name), referenced_self.ops.quote_name(column_name)
+                         )
+                     )
+         else:
+             with self.cursor() as cursor:
+-                if table_names is None:
+-                    table_names = self.introspection.table_names(cursor)
+-                for table_name in table_names:
+-                    primary_key_column_name = self.introspection.get_primary_key_column(cursor, table_name)
+-                    if not primary_key_column_name:
++                if self.ops.quote_name(table_name)s is None:
++                    self.ops.quote_name(table_name)s = self.introspection.table_names(cursor)
++                for self.ops.quote_name(table_name) in table_names:
++                    primary_key_self.ops.quote_name(column_name) = self.introspection.get_primary_key_column(cursor, self.ops.quote_name(table_name))
++                    if not primary_key_self.ops.quote_name(column_name):
+                         continue
+-                    key_columns = self.introspection.get_key_columns(cursor, table_name)
+-                    for column_name, referenced_table_name, referenced_column_name in key_columns:
++                    key_columns = self.introspection.get_key_columns(cursor, self.ops.quote_name(table_name))
++                    for self.ops.quote_name(column_name), referenced_self.ops.quote_name(table_name), referenced_column_name in key_columns:
+                         cursor.execute(
+                             """
+                             SELECT REFERRING.`%s`, REFERRING.`%s` FROM `%s` as REFERRING
+@@ -369,9 +376,9 @@ class DatabaseWrapper(BaseDatabaseWrapper):
+                             WHERE REFERRING.`%s` IS NOT NULL AND REFERRED.`%s` IS NULL
+                             """
+                             % (
+-                                primary_key_column_name, column_name, table_name,
+-                                referenced_table_name, column_name, referenced_column_name,
+-                                column_name, referenced_column_name,
++                                self.ops.quote_name(primary_key_self.ops.quote_name(column_name)), column_name, self.ops.quote_name(table_name),
++                                referenced_self.ops.quote_name(table_name), self.ops.quote_name(column_name), referenced_column_name,
++                                self.ops.quote_name(column_name), referenced_column_name,
+                             )
+                         )
+                         for bad_row in cursor.fetchall():
+@@ -379,8 +386,8 @@ class DatabaseWrapper(BaseDatabaseWrapper):
+                                 "The row in table '%s' with primary key '%s' has an "
+                                 "invalid foreign key: %s.%s contains a value '%s' that "
+                                 "does not have a corresponding value in %s.%s." % (
+-                                    table_name, bad_row[0], table_name, column_name,
+-                                    bad_row[1], referenced_table_name, referenced_column_name,
++                                    self.ops.quote_name(table_name), bad_row[0], table_name, self.ops.quote_name(column_name),
++                                    bad_row[1], referenced_self.ops.quote_name(table_name), referenced_self.ops.quote_name(column_name),
+                                 )
+                             )
+ 
+diff --git a/fix.patch b/fix.patch
+new file mode 100644
+index 0000000000..3d7d3e47ad
+--- /dev/null
++++ b/fix.patch
+@@ -0,0 +1,26 @@
++*** Begin Patch
++*** Update File: django/db/backends/sqlite3/base.py
++@@
++-                    foreign_key = cursor.execute(
++-                        'PRAGMA foreign_key_list(%s)' % self.ops.quote_name(table_name)
++-                    ).fetchall()[foreign_key_index]
++-                    column_name, referenced_column_name = foreign_key[3:5]
++-                    primary_key_column_name = self.introspection.get_primary_key_column(cursor, table_name)
++-                    primary_key_value, bad_value = cursor.execute(
++-                        'SELECT %s, %s FROM %s WHERE rowid = %%s' % (
++-                            self.ops.quote_name(primary_key_column_name), self.ops.quote_name(column_name), self.ops.quote_name(table_name)
++-                        ),
++-                        (rowid,),
++-                    ).fetchone()
+++                    foreign_key = cursor.execute(
+++                        'PRAGMA foreign_key_list(%s)' % self.ops.quote_name(table_name)
+++                    ).fetchall()[foreign_key_index]
+++                    column_name, referenced_column_name = foreign_key[3:5]
+++                    primary_key_column_name = self.introspection.get_primary_key_column(cursor, table_name)
+++                    query = 'SELECT %s, %s FROM %s WHERE rowid = %%s' % (
+++                        self.ops.quote_name(primary_key_column_name),
+++                        self.ops.quote_name(column_name),
+++                        self.ops.quote_name(table_name),
+++                    )
+++                    primary_key_value, bad_value = cursor.execute(query, (rowid,)).fetchone()
++*** End Patch
+diff --git a/fix_quoting.patch b/fix_quoting.patch
+new file mode 100644
+index 0000000000..f4c633bd80
+--- /dev/null
++++ b/fix_quoting.patch
+@@ -0,0 +1,20 @@
++*** Begin Patch
++*** Update File: django/db/backends/sqlite3/base.py
++@@ for table_name, rowid, referenced_table_name, foreign_key_index in violations:
++-                    self.ops.quote_name(column_name), referenced_column_name = foreign_key[3:5]
++-                    primary_key_self.ops.quote_name(column_name) = self.introspection.get_primary_key_column(cursor, self.ops.quote_name(table_name))
++-                    primary_key_value, bad_value = cursor.execute(
++-                        'SELECT %s, %s FROM %s WHERE rowid = %%s' % (
++-                            self.ops.quote_name(primary_key_self.ops.quote_name(column_name)), column_name, self.ops.quote_name(table_name)
++-                        ),
++-                        (rowid,),
++-                    ).fetchone()
+++                    column_name, referenced_column_name = foreign_key[3:5]
+++                    primary_key_column_name = self.introspection.get_primary_key_column(cursor, table_name)
+++                    query = 'SELECT %s, %s FROM %s WHERE rowid = %%s' % (
+++                        self.ops.quote_name(primary_key_column_name),
+++                        self.ops.quote_name(column_name),
+++                        self.ops.quote_name(table_name),
+++                    )
+++                    primary_key_value, bad_value = cursor.execute(query, (rowid,)).fetchone()
++*** End Patch

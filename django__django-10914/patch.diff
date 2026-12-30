@@ -1,0 +1,116 @@
+diff --git a/django/conf/global_settings.py b/django/conf/global_settings.py
+index acee9887d2..bdeec80610 100644
+--- a/django/conf/global_settings.py
++++ b/django/conf/global_settings.py
+@@ -304,7 +304,7 @@ FILE_UPLOAD_TEMP_DIR = None
+ 
+ # The numeric mode to set newly-uploaded files to. The value should be a mode
+ # you'd pass directly to os.chmod; see https://docs.python.org/library/os.html#files-and-directories.
+-FILE_UPLOAD_PERMISSIONS = None
++FILE_UPLOAD_PERMISSIONS = 0o644
+ 
+ # The numeric mode to assign to newly-created directories, when uploading files.
+ # The value should be a mode as you'd pass to os.chmod;
+diff --git a/django/core/files/storage.py b/django/core/files/storage.py
+index cbdab1de47..052d1f9a98 100644
+--- a/django/core/files/storage.py
++++ b/django/core/files/storage.py
+@@ -261,10 +261,10 @@ class FileSystemStorage(Storage):
+                     _file = None
+                     try:
+                         locks.lock(fd, locks.LOCK_EX)
++                        _file = os.fdopen(fd, 'wb')
+                         for chunk in content.chunks():
+-                            if _file is None:
+-                                mode = 'wb' if isinstance(chunk, bytes) else 'wt'
+-                                _file = os.fdopen(fd, mode)
++                            if isinstance(chunk, str):
++                                chunk = chunk.encode('utf-8')
+                             _file.write(chunk)
+                     finally:
+                         locks.unlock(fd)
+diff --git a/docs/ref/files/storage.txt b/docs/ref/files/storage.txt
+index 2a82402fac..2eddd448bd 100644
+--- a/docs/ref/files/storage.txt
++++ b/docs/ref/files/storage.txt
+@@ -58,6 +58,9 @@ The ``FileSystemStorage`` class
+         saved. Defaults to :setting:`FILE_UPLOAD_DIRECTORY_PERMISSIONS`.
+ 
+     .. note::
++.. warning::
++
++   If you do not set ``FILE_UPLOAD_PERMISSIONS``, files uploaded via TemporaryUploadedFile + os.rename may inherit the temporary file's default permissions (often ``0o600``), leading to inconsistent file permissions. To enforce uniform permissions, configure ``FILE_UPLOAD_PERMISSIONS`` in your settings.
+ 
+         The ``FileSystemStorage.delete()`` method will not raise
+         an exception if the given file name does not exist.
+diff --git a/fix.patch b/fix.patch
+new file mode 100644
+index 0000000000..bd9f3e0410
+--- /dev/null
++++ b/fix.patch
+@@ -0,0 +1,17 @@
++*** Begin Patch
++*** Update File: django/core/files/storage.py
++@@ -263,7 +263,11 @@
++-                        for chunk in content.chunks():
++-                            if _file is None:
++-                                mode = 'wb' if isinstance(chunk, bytes) else 'wt'
++-                                _file = os.fdopen(fd, mode)
++-                            _file.write(chunk)
+++                        for chunk in content.chunks():
+++                            if _file is None:
+++                                if isinstance(chunk, bytes):
+++                                    _file = os.fdopen(fd, 'wb')
+++                                else:
+++                                    # Open text mode with UTF-8 encoding to handle unicode content
+++                                    _file = os.fdopen(fd, 'wt', encoding='utf-8')
+++                            _file.write(chunk)
++*** End Patch
+diff --git a/fix_unicode.patch b/fix_unicode.patch
+new file mode 100644
+index 0000000000..40c4b6467d
+--- /dev/null
++++ b/fix_unicode.patch
+@@ -0,0 +1,16 @@
++*** Begin Patch
++*** Update File: django/core/files/storage.py
++@@ def _save(self, name, content):
++-                        for chunk in content.chunks():
++-                            if _file is None:
++-                                mode = 'wb' if isinstance(chunk, bytes) else 'wt'
++-                                _file = os.fdopen(fd, mode)
++-                            _file.write(chunk)
+++                        if _file is None:
+++                            # Open in binary mode for consistent behavior
+++                            _file = os.fdopen(fd, 'wb')
+++                        for chunk in content.chunks():
+++                            if isinstance(chunk, str):
+++                                chunk = chunk.encode('utf-8')
+++                            _file.write(chunk)
++*** End Patch
+diff --git a/fix_unicode_encoding.patch b/fix_unicode_encoding.patch
+new file mode 100644
+index 0000000000..e685667075
+--- /dev/null
++++ b/fix_unicode_encoding.patch
+@@ -0,0 +1,20 @@
++*** Begin Patch
++*** Update File: django/core/files/storage.py
++@@ -262,9 +262,14 @@
++                         locks.lock(fd, locks.LOCK_EX)
++-                        for chunk in content.chunks():
++-                            if _file is None:
++-                                mode = 'wb' if isinstance(chunk, bytes) else 'wt'
++-                                _file = os.fdopen(fd, mode)
++-                            _file.write(chunk)
+++                        for chunk in content.chunks():
+++                            if _file is None:
+++                                if isinstance(chunk, bytes):
+++                                    _file = os.fdopen(fd, 'wb')
+++                                else:
+++                                    # Open text mode with UTF-8 encoding to handle unicode content
+++                                    _file = os.fdopen(fd, 'wt', encoding='utf-8')
+++                            _file.write(chunk)
++                     finally:
++                         locks.unlock(fd)
++*** End Patch

@@ -1,0 +1,60 @@
+diff --git a/django/db/models/base.py b/django/db/models/base.py
+index e3b14a41a0..f9c2f51790 100644
+--- a/django/db/models/base.py
++++ b/django/db/models/base.py
+@@ -850,7 +850,7 @@ class Model(metaclass=ModelBase):
+         # Skip an UPDATE when adding an instance and primary key has a default.
+         if (
+             not force_insert and
+-            self._state.adding and
++            self._state.adding and not pk_set and
+             self._meta.pk.default and
+             self._meta.pk.default is not NOT_PROVIDED
+         ):
+@@ -1099,7 +1099,7 @@ class Model(metaclass=ModelBase):
+             # allows single model to have effectively multiple primary keys.
+             # Refs #17615.
+             model_class_pk = self._get_pk_val(model_class._meta)
+-            if not self._state.adding and model_class_pk is not None:
++            if not self._state.adding and not pk_set and model_class_pk is not None:
+                 qs = qs.exclude(pk=model_class_pk)
+             if qs.exists():
+                 if len(unique_check) == 1:
+@@ -1130,7 +1130,7 @@ class Model(metaclass=ModelBase):
+             qs = model_class._default_manager.filter(**lookup_kwargs)
+             # Exclude the current object from the query if we are editing an
+             # instance (as opposed to creating a new one)
+-            if not self._state.adding and self.pk is not None:
++            if not self._state.adding and not pk_set and self.pk is not None:
+                 qs = qs.exclude(pk=self.pk)
+ 
+             if qs.exists():
+diff --git a/tmp_test_pk.py b/tmp_test_pk.py
+new file mode 100644
+index 0000000000..6cd20c1f03
+--- /dev/null
++++ b/tmp_test_pk.py
+@@ -0,0 +1,23 @@
++import django
++from uuid import uuid4
++from django.conf import settings
++settings.configure(
++    DATABASES={'default':{'ENGINE':'django.db.backends.sqlite3','NAME':':memory:'}},
++    INSTALLED_APPS=['__main__'],
++    SECRET_KEY='foo',
++    USE_TZ=False,
++    DEFAULT_AUTO_FIELD='django.db.models.AutoField',
++)
++django.setup()
++from django.db import models, connection
++class Sample(models.Model):
++    id = models.UUIDField(primary_key=True, default=uuid4)
++    name = models.CharField(blank=True, max_length=100)
++    class Meta: app_label = '__main__'
++with connection.schema_editor() as editor:
++    editor.create_model(Sample)
++s0 = Sample.objects.create()
++s1 = Sample(pk=s0.pk, name='Test 1')
++s1.save()
++print('Name after update:', Sample.objects.get(pk=s0.pk).name)
++EOF && python3 tmp_test_pk.py

@@ -1,0 +1,89 @@
+diff --git a/sympy/geometry/point.py b/sympy/geometry/point.py
+index 7c978c47be..23f0b4e9cf 100644
+--- a/sympy/geometry/point.py
++++ b/sympy/geometry/point.py
+@@ -39,6 +39,7 @@
+ 
+ 
+ class Point(GeometryEntity):
++    __symp_priority__ = 10
+     """A point in a n-dimensional Euclidean space.
+ 
+     Parameters
+@@ -182,44 +183,16 @@ def __abs__(self):
+         origin = Point([0]*len(self))
+         return Point.distance(origin, self)
+ 
+-    def __add__(self, other):
+-        """Add other to self by incrementing self's coordinates by
+-        those of other.
+-
+-        Notes
+-        =====
+-
+-        >>> from sympy.geometry.point import Point
+-
+-        When sequences of coordinates are passed to Point methods, they
+-        are converted to a Point internally. This __add__ method does
+-        not do that so if floating point values are used, a floating
+-        point result (in terms of SymPy Floats) will be returned.
+-
+-        >>> Point(1, 2) + (.1, .2)
+-        Point2D(1.1, 2.2)
+-
+-        If this is not desired, the `translate` method can be used or
+-        another Point can be added:
+-
+-        >>> Point(1, 2).translate(.1, .2)
+-        Point2D(11/10, 11/5)
+-        >>> Point(1, 2) + Point(.1, .2)
+-        Point2D(11/10, 11/5)
+-
+-        See Also
+-        ========
+-
+-        sympy.geometry.point.Point.translate
+-
+-        """
+-        try:
++def __add__(self, other):        """Add other to self by incrementing self's coordinates by those of other."""        from sympy.core.mul import Mul        # support reversed scalar multiplication: scalar * Point        if isinstance(other, Mul):            pt = next((a for a in other.args if isinstance(a, Point)), None)            if pt is not None:                other = pt * (other/pt)        try:
+             s, o = Point._normalize_dimension(self, Point(other, evaluate=False))
+         except TypeError:
+             raise GeometryError("Don't know how to add {} and a Point object".format(other))
+ 
+         coords = [simplify(a + b) for a, b in zip(s, o)]
+         return Point(coords, evaluate=False)
++        def __rmul__(self, factor):
++            """Allow scalar * Point by delegating to __mul__."""
++            return self * factor
+ 
+     def __contains__(self, item):
+         return item in self.args
+@@ -229,6 +202,9 @@ def __div__(self, divisor):
+         divisor = sympify(divisor)
+         coords = [simplify(x/divisor) for x in self.args]
+         return Point(coords, evaluate=False)
++        def __rmul__(self, factor):
++            """Allow scalar * Point by delegating to __mul__."""
++            return self * factor
+ 
+     def __eq__(self, other):
+         if not isinstance(other, Point) or len(self.args) != len(other.args):
+@@ -277,11 +253,17 @@ def __mul__(self, factor):
+         factor = sympify(factor)
+         coords = [simplify(x*factor) for x in self.args]
+         return Point(coords, evaluate=False)
++        def __rmul__(self, factor):
++            """Allow scalar * Point by delegating to __mul__."""
++            return self * factor
+ 
+     def __neg__(self):
+         """Negate the point."""
+         coords = [-x for x in self.args]
+         return Point(coords, evaluate=False)
++        def __rmul__(self, factor):
++            """Allow scalar * Point by delegating to __mul__."""
++            return self * factor
+ 
+     def __sub__(self, other):
+         """Subtract two points, or subtract a factor from this point's

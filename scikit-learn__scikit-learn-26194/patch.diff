@@ -1,0 +1,22 @@
+diff --git a/sklearn/metrics/_ranking.py b/sklearn/metrics/_ranking.py
+index 0cdead923..ce84323fe 100644
+--- a/sklearn/metrics/_ranking.py
++++ b/sklearn/metrics/_ranking.py
+@@ -1079,11 +1079,14 @@ def roc_curve(
+         tps = tps[optimal_idxs]
+         thresholds = thresholds[optimal_idxs]
+ 
+-    # Add an extra threshold position
+-    # to make sure that the curve starts at (0, 0)
++    # Add an extra threshold position to make sure that the curve starts at (0, 0)
+     tps = np.r_[0, tps]
+     fps = np.r_[0, fps]
+-    thresholds = np.r_[thresholds[0] + 1, thresholds]
++    # Compute the first threshold: ensure it starts above the maximum score, but not above 1 for probability estimates
++    first_thresh = thresholds[0] + 1
++    if thresholds[0] <= 1:
++        first_thresh = 1.0
++    thresholds = np.r_[first_thresh, thresholds]
+ 
+     if fps[-1] <= 0:
+         warnings.warn(

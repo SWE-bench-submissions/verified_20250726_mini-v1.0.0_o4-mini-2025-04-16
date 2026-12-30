@@ -1,0 +1,42 @@
+diff --git a/django/contrib/admin/sites.py b/django/contrib/admin/sites.py
+index 61be31d890..10e13ca62d 100644
+--- a/django/contrib/admin/sites.py
++++ b/django/contrib/admin/sites.py
+@@ -445,16 +445,21 @@ class AdminSite:
+ 
+     @no_append_slash
+     def catch_all_view(self, request, url):
+-        if settings.APPEND_SLASH and not url.endswith("/"):
+-            urlconf = getattr(request, "urlconf", None)
+-            try:
+-                match = resolve("%s/" % request.path_info, urlconf)
+-            except Resolver404:
+-                pass
+-            else:
+-                if getattr(match.func, "should_append_slash", True):
+-                    return HttpResponsePermanentRedirect("%s/" % request.path)
+-        raise Http404
++    if settings.APPEND_SLASH and not url.endswith("/"):
++        urlconf = getattr(request, "urlconf", None)
++        try:
++            match = resolve("%s/" % request.path_info, urlconf)
++        except Resolver404:
++            pass
++        else:
++            if getattr(match.func, "should_append_slash", True):
++                # Preserve query string when redirecting for APPEND_SLASH
++                qs = request.META.get("QUERY_STRING", "")
++                new_path = "%s/" % request.path
++                if qs:
++                    new_path = "%s?%s" % (new_path, qs)
++                return HttpResponsePermanentRedirect(new_path)
++    raise Http404        raise Http404
+ 
+     def _build_app_dict(self, request, label=None):
+         """
+diff --git a/django/contrib/admin/sites.py.tmp b/django/contrib/admin/sites.py.tmp
+new file mode 100644
+index 0000000000..e69de29bb2
+diff --git a/tmp b/tmp
+new file mode 100644
+index 0000000000..e69de29bb2

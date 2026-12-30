@@ -1,0 +1,57 @@
+diff --git a/django/db/models/functions/datetime.py b/django/db/models/functions/datetime.py
+index 20161bef38..070c13ca07 100644
+--- a/django/db/models/functions/datetime.py
++++ b/django/db/models/functions/datetime.py
+@@ -25,6 +25,15 @@ class TimezoneMixin:
+                 tzname = timezone.get_current_timezone_name()
+             else:
+                 tzname = timezone._get_timezone_name(self.tzinfo)
++                # Normalize Etc/GMT zones to numeric offsets
++                if isinstance(tzname, str) and tzname.startswith("Etc/GMT"):
++                    try:
++                        offset = self.tzinfo.utcoffset(datetime.now())
++                        hours = int(offset.total_seconds() / 3600)
++                        tzname = ("+" if hours >= 0 else "-") + str(abs(hours))
++                    except Exception:
++                        pass
++						# Normalize Etc/GMT zones to numeric offsets
+         return tzname
+ 
+ 
+diff --git a/fix.diff b/fix.diff
+new file mode 100644
+index 0000000000..eb398ae265
+--- /dev/null
++++ b/fix.diff
+@@ -0,0 +1,16 @@
++*** Begin Patch
++*** Update File: django/db/models/functions/datetime.py
++@@     def get_tzname(self):
++-            else:
++-                tzname = timezone._get_timezone_name(self.tzinfo)
+++            else:
+++                tzname = timezone._get_timezone_name(self.tzinfo)
+++                # Normalize Etc/GMT zones to numeric offsets
+++                if isinstance(tzname, str) and tzname.startswith('Etc/GMT'):
+++                    try:
+++                        offset = self.tzinfo.utcoffset(datetime.now())
+++                        hours = int(offset.total_seconds() / 3600)
+++                        tzname = ('+' if hours >= 0 else '-') + str(abs(hours))
+++                    except Exception:
+++                        pass
++*** End Patch
+diff --git a/test_tzname.py b/test_tzname.py
+new file mode 100644
+index 0000000000..fc126a8577
+--- /dev/null
++++ b/test_tzname.py
+@@ -0,0 +1,9 @@
++import pytz
++from django.conf import settings
++settings.configure(USE_TZ=True)
++from datetime import datetime
++from django.db.models.functions.datetime import TimezoneMixin
++tz = pytz.timezone('Etc/GMT-10')
++m = TimezoneMixin()
++m.tzinfo = tz
++print(m.get_tzname())

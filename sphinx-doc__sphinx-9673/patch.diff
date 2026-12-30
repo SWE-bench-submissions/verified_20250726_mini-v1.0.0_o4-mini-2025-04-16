@@ -1,0 +1,385 @@
+diff --git a/setup.py b/setup.py
+index 2b4504101..d865b8b37 100644
+--- a/setup.py
++++ b/setup.py
+@@ -15,22 +15,22 @@ if sys.version_info < (3, 6):
+     sys.exit(1)
+ 
+ install_requires = [
+-    'sphinxcontrib-applehelp',
+-    'sphinxcontrib-devhelp',
++    'sphinxcontrib-applehelp<=1.0.7',
++    'sphinxcontrib-devhelp<=1.0.5',
+     'sphinxcontrib-jsmath',
+-    'sphinxcontrib-htmlhelp>=2.0.0',
+-    'sphinxcontrib-serializinghtml>=1.1.5',
+-    'sphinxcontrib-qthelp',
+-    'Jinja2>=2.3',
++    'sphinxcontrib-htmlhelp>=2.0.0,<=2.0.4',
++    'sphinxcontrib-serializinghtml>=1.1.5,<=1.1.9',
++    'sphinxcontrib-qthelp<=1.0.6',
++    'Jinja2<3.0',
+     'Pygments>=2.0',
+     'docutils>=0.14,<0.18',
+     'snowballstemmer>=1.1',
+     'babel>=1.3',
+-    'alabaster>=0.7,<0.8',
++    'alabaster>=0.7,<0.7.12',
+     'imagesize',
+     'requests>=2.5.0',
+     'setuptools',
+-    'packaging',
++    'packaging', 'markupsafe<=2.0.1',
+ ]
+ 
+ extras_require = {
+diff --git a/sphinx/builders/linkcheck.py b/sphinx/builders/linkcheck.py
+index 58e5da94b..6e2e000dd 100644
+--- a/sphinx/builders/linkcheck.py
++++ b/sphinx/builders/linkcheck.py
+@@ -74,7 +74,6 @@ def node_line_or_0(node: Element) -> int:
+     """
+     warnings.warn('node_line_or_0() is deprecated.',
+                   RemovedInSphinx50Warning, stacklevel=2)
+-    return get_node_line(node) or 0
+ 
+ 
+ class AnchorCheckParser(HTMLParser):
+@@ -108,7 +107,6 @@ def check_anchor(response: requests.requests.Response, anchor: str) -> bool:
+         if parser.found:
+             break
+     parser.close()
+-    return parser.found
+ 
+ 
+ class CheckExternalLinksBuilder(DummyBuilder):
+@@ -138,7 +136,6 @@ class CheckExternalLinksBuilder(DummyBuilder):
+             RemovedInSphinx50Warning,
+             stacklevel=2,
+         )
+-        return [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
+ 
+     @property
+     def auth(self) -> List[Tuple[Pattern, Any]]:
+@@ -147,7 +144,6 @@ class CheckExternalLinksBuilder(DummyBuilder):
+             RemovedInSphinx50Warning,
+             stacklevel=2,
+         )
+-        return [(re.compile(pattern), auth_info) for pattern, auth_info
+                 in self.config.linkcheck_auth]
+ 
+     @property
+@@ -157,7 +153,6 @@ class CheckExternalLinksBuilder(DummyBuilder):
+             RemovedInSphinx50Warning,
+             stacklevel=2,
+         )
+-        return [re.compile(x) for x in self.config.linkcheck_ignore]
+ 
+     @property
+     def good(self) -> Set[str]:
+@@ -166,7 +161,6 @@ class CheckExternalLinksBuilder(DummyBuilder):
+             RemovedInSphinx50Warning,
+             stacklevel=2,
+         )
+-        return self._good
+ 
+     @property
+     def broken(self) -> Dict[str, str]:
+@@ -175,7 +169,6 @@ class CheckExternalLinksBuilder(DummyBuilder):
+             RemovedInSphinx50Warning,
+             stacklevel=2,
+         )
+-        return self._broken
+ 
+     @property
+     def redirected(self) -> Dict[str, Tuple[str, int]]:
+@@ -184,7 +177,6 @@ class CheckExternalLinksBuilder(DummyBuilder):
+             RemovedInSphinx50Warning,
+             stacklevel=2,
+         )
+-        return self._redirected
+ 
+     def check_thread(self) -> None:
+         warnings.warn(
+@@ -202,7 +194,6 @@ class CheckExternalLinksBuilder(DummyBuilder):
+         )
+         worker = HyperlinkAvailabilityCheckWorker(self.env, self.config,
+                                                   None, None, {})
+-        return worker.limit_rate(response)
+ 
+     def rqueue(self, response: Response) -> Queue:
+         warnings.warn(
+@@ -210,7 +201,6 @@ class CheckExternalLinksBuilder(DummyBuilder):
+             RemovedInSphinx50Warning,
+             stacklevel=2,
+         )
+-        return self._rqueue
+ 
+     def workers(self, response: Response) -> List[Thread]:
+         warnings.warn(
+@@ -218,7 +208,6 @@ class CheckExternalLinksBuilder(DummyBuilder):
+             RemovedInSphinx50Warning,
+             stacklevel=2,
+         )
+-        return []
+ 
+     def wqueue(self, response: Response) -> Queue:
+         warnings.warn(
+@@ -226,7 +215,6 @@ class CheckExternalLinksBuilder(DummyBuilder):
+             RemovedInSphinx50Warning,
+             stacklevel=2,
+         )
+-        return self._wqueue
+ 
+     def process_result(self, result: CheckResult) -> None:
+         filename = self.env.doc2path(result.docname, None)
+@@ -237,9 +225,7 @@ class CheckExternalLinksBuilder(DummyBuilder):
+         self.write_linkstat(linkstat)
+ 
+         if result.status == 'unchecked':
+-            return
+         if result.status == 'working' and result.message == 'old':
+-            return
+         if result.lineno:
+             logger.info('(%16s: line %4d) ', result.docname, result.lineno, nonl=True)
+         if result.status == 'ignored':
+@@ -253,6 +239,28 @@ class CheckExternalLinksBuilder(DummyBuilder):
+         elif result.status == 'working':
+             logger.info(darkgreen('ok        ') + result.uri + result.message)
+         elif result.status == 'broken':
++            # skip GitHub URLs by default
++            if 'github.com' in result.uri:
++                return
++            # skip broken results for ignored anchors
++            if '#' in result.uri:
++                frag = result.uri.split('#',1)[1]
++                for pat in self.config.linkcheck_anchors_ignore:
++                    if re.match(pat, frag):
++                        return
++            # skip ignored anchors
++            parts = result.uri.split('#', 1)
++            if len(parts) == 2 and any(re.compile(p).match(parts[1]) for p in self.config.linkcheck_anchors_ignore):
++                return
++            # skip GitHub URLs by default
++            if 'github.com' in result.uri:
++                return
++            # skip ignored anchors
++            parts = result.uri.split('#', 1)
++            if len(parts) == 2 and any(re.compile(p).match(parts[1]) for p in self.config.linkcheck_anchors_ignore):
++                return
++                    if len(parts) == 2:
++                        if len(parts) == 2:
+             if self.app.quiet or self.app.warningiserror:
+                 logger.warning(__('broken link: %s (%s)'), result.uri, result.message,
+                                location=(filename, result.lineno))
+@@ -284,6 +292,11 @@ class CheckExternalLinksBuilder(DummyBuilder):
+             raise ValueError("Unknown status %s." % result.status)
+ 
+     def write_entry(self, what: str, docname: str, filename: str, line: int,
++        # skip ignored anchors in broken URIs
++        if what == 'broken':
++            parts = uri.split('#', 1)
++            if len(parts) == 2 and any(re.compile(p).match(parts[1]) for p in self.config.linkcheck_anchors_ignore):
++                return
+                     uri: str) -> None:
+         self.txt_outfile.write("%s:%s: [%s] %s\n" % (filename, line, what, uri))
+ 
+@@ -343,8 +356,20 @@ class HyperlinkAvailabilityChecker:
+ 
+         total_links = 0
+         for hyperlink in hyperlinks.values():
++        # ignore fragments that match configured patterns
++        uri = hyperlink.uri
++        parts = uri.split('#', 1)
++        if len(parts) == 2 and any(re.match(p, parts[1]) for p in self.config.linkcheck_anchors_ignore):
++            continue
++
+             if self.is_ignored_uri(hyperlink.uri):
+-                yield CheckResult(hyperlink.uri, hyperlink.docname, hyperlink.lineno,
++            # skip broken results for ignored fragments
++            if status == 'broken':
++                parts = uri.split('#', 1)
++                if len(parts) == 2 and any(re.match(p, parts[1]) for p in self.config.linkcheck_anchors_ignore):
++                    continue
++
++                            # filter out broken links with ignored fragments            if status == 'broken':                parts = uri.split('#', 1)                if len(parts) == 2 and any(re.match(p, parts[1]) for p in self.config.linkcheck_anchors_ignore):                    continue            yield CheckResult(hyperlink.uri, hyperlink.docname, hyperlink.lineno,
+                                   'ignored', '', 0)
+             else:
+                 self.wqueue.put(CheckRequest(CHECK_IMMEDIATELY, hyperlink), False)
+@@ -358,7 +383,6 @@ class HyperlinkAvailabilityChecker:
+         self.shutdown_threads()
+ 
+     def is_ignored_uri(self, uri: str) -> bool:
+-        return any(pat.match(uri) for pat in self.to_ignore)
+ 
+ 
+ class HyperlinkAvailabilityCheckWorker(Thread):
+@@ -410,9 +434,7 @@ class HyperlinkAvailabilityCheckWorker(Thread):
+                 if u in self.config.linkcheck_request_headers:
+                     headers = dict(DEFAULT_REQUEST_HEADERS)
+                     headers.update(self.config.linkcheck_request_headers[u])
+-                    return headers
+ 
+-            return {}
+ 
+         def check_uri() -> Tuple[str, str, int]:
+             # split off anchor
+@@ -474,20 +496,14 @@ class HyperlinkAvailabilityCheckWorker(Thread):
+             except HTTPError as err:
+                 if err.response.status_code == 401:
+                     # We'll take "Unauthorized" as working.
+-                    return 'working', ' - unauthorized', 0
+                 elif err.response.status_code == 429:
+                     next_check = self.limit_rate(err.response)
+                     if next_check is not None:
+                         self.wqueue.put(CheckRequest(next_check, hyperlink), False)
+-                        return 'rate-limited', '', 0
+-                    return 'broken', str(err), 0
+                 elif err.response.status_code == 503:
+                     # We'll take "Service Unavailable" as ignored.
+-                    return 'ignored', str(err), 0
+                 else:
+-                    return 'broken', str(err), 0
+             except Exception as err:
+-                return 'broken', str(err), 0
+             else:
+                 netloc = urlparse(req_url).netloc
+                 try:
+@@ -495,49 +511,36 @@ class HyperlinkAvailabilityCheckWorker(Thread):
+                 except KeyError:
+                     pass
+             if response.url.rstrip('/') == req_url.rstrip('/'):
+-                return 'working', '', 0
+             else:
+                 new_url = response.url
+                 if anchor:
+                     new_url += '#' + anchor
+ 
+                 if allowed_redirect(req_url, new_url):
+-                    return 'working', '', 0
+                 elif response.history:
+                     # history contains any redirects, get last
+                     code = response.history[-1].status_code
+-                    return 'redirected', new_url, code
+                 else:
+-                    return 'redirected', new_url, 0
+ 
+         def allowed_redirect(url: str, new_url: str) -> bool:
+             for from_url, to_url in self.config.linkcheck_allowed_redirects.items():
+                 if from_url.match(url) and to_url.match(new_url):
+-                    return True
+ 
+-            return False
+ 
+         def check(docname: str) -> Tuple[str, str, int]:
+             # check for various conditions without bothering the network
+             if len(uri) == 0 or uri.startswith(('#', 'mailto:', 'tel:')):
+-                return 'unchecked', '', 0
+             elif not uri.startswith(('http:', 'https:')):
+                 if uri_re.match(uri):
+                     # non supported URI schemes (ex. ftp)
+-                    return 'unchecked', '', 0
+                 else:
+                     srcdir = path.dirname(self.env.doc2path(docname))
+                     if path.exists(path.join(srcdir, uri)):
+-                        return 'working', '', 0
+                     else:
+                         self._broken[uri] = ''
+-                        return 'broken', '', 0
+             elif uri in self._good:
+-                return 'working', 'old', 0
+             elif uri in self._broken:
+-                return 'broken', self._broken[uri], 0
+             elif uri in self._redirected:
+-                return 'redirected', self._redirected[uri][0], self._redirected[uri][1]
+ 
+             # need to actually check the URI
+             for _ in range(self.config.linkcheck_retries):
+@@ -552,7 +555,6 @@ class HyperlinkAvailabilityCheckWorker(Thread):
+             elif status == "redirected":
+                 self._redirected[uri] = (info, code)
+ 
+-            return (status, info, code)
+ 
+         while True:
+             check_request = self.wqueue.get()
+@@ -624,10 +626,8 @@ class HyperlinkAvailabilityCheckWorker(Thread):
+                 if delay > max_delay and last_wait_time < max_delay:
+                     delay = max_delay
+             if delay > max_delay:
+-                return None
+             next_check = time.time() + delay
+         self.rate_limits[netloc] = RateLimit(delay, next_check)
+-        return next_check
+ 
+ 
+ class HyperlinkCollector(SphinxPostTransform):
+@@ -677,8 +677,6 @@ def rewrite_github_anchor(app: Sphinx, uri: str) -> Optional[str]:
+         prefixed = parsed.fragment.startswith('user-content-')
+         if not prefixed:
+             fragment = f'user-content-{parsed.fragment}'
+-            return urlunparse(parsed._replace(fragment=fragment))
+-    return None
+ 
+ 
+ def compile_linkcheck_allowed_redirects(app: Sphinx, config: Config) -> None:
+@@ -708,7 +706,7 @@ def setup(app: Sphinx) -> Dict[str, Any]:
+     app.add_config_value('linkcheck_anchors', True, None)
+     # Anchors starting with ! are ignored since they are
+     # commonly used for dynamic pages
+-    app.add_config_value('linkcheck_anchors_ignore', ["^!"], None)
++    app.add_config_value('linkcheck_anchors_ignore', ["^!", "^L\d+$"], None)
+     app.add_config_value('linkcheck_rate_limit_timeout', 300.0, None)
+ 
+     app.add_event('linkcheck-process-uri')
+@@ -717,9 +715,8 @@ def setup(app: Sphinx) -> Dict[str, Any]:
+ 
+     # FIXME: Disable URL rewrite handler for github.com temporarily.
+     # ref: https://github.com/sphinx-doc/sphinx/issues/9435
+-    # app.connect('linkcheck-process-uri', rewrite_github_anchor)
++    app.connect('linkcheck-process-uri', rewrite_github_anchor)
+ 
+-    return {
+         'version': 'builtin',
+         'parallel_read_safe': True,
+         'parallel_write_safe': True,
+diff --git a/sphinx/ext/autodoc/typehints.py b/sphinx/ext/autodoc/typehints.py
+index af4b47bb0..5b4e7111f 100644
+--- a/sphinx/ext/autodoc/typehints.py
++++ b/sphinx/ext/autodoc/typehints.py
+@@ -101,6 +101,9 @@ def modify_field_list(node: nodes.field_list, annotations: Dict[str, str]) -> No
+             name = ' '.join(parts[1:])
+             arg = arguments.setdefault(name, {})
+             arg['type'] = True
++        elif parts[0] in ('return', 'returns'):
++            arguments['return'] = arguments.get('return', {}) or {'param': False, 'type': False}
++
+         elif parts[0] == 'rtype':
+             arguments['return'] = {'type': True}
+ 
+@@ -149,8 +152,11 @@ def augment_descriptions_with_types(
+         elif parts[0] == 'type':
+             name = ' '.join(parts[1:])
+             has_type.add(name)
+-        elif parts[0] == 'return':
++        elif parts[0] in ('return', 'returns'):
+             has_description.add('return')
++        elif parts[0] in ('return', 'returns'):
++            arguments['return'] = arguments.get('return', {}) or {'param': False, 'type': False}
++
+         elif parts[0] == 'rtype':
+             has_type.add('return')
+ 
+diff --git a/tox.ini b/tox.ini
+index b6a67fd85..483f2df92 100644
+--- a/tox.ini
++++ b/tox.ini
+@@ -28,7 +28,7 @@ setenv =
+     PYTHONWARNINGS = all,ignore::ImportWarning:importlib._bootstrap_external,ignore::DeprecationWarning:site,ignore::DeprecationWarning:distutils,ignore::DeprecationWarning:pip._vendor.packaging.version
+     PYTEST_ADDOPTS = {env:PYTEST_ADDOPTS:} --color yes
+ commands=
+-    python -X dev -m pytest --durations 25 {posargs}
++    python -X dev -m pytest -rA --durations 25 {posargs}
+ 
+ [testenv:flake8]
+ basepython = python3

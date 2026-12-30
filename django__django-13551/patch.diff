@@ -1,0 +1,41 @@
+diff --git a/django/contrib/auth/tokens.py b/django/contrib/auth/tokens.py
+index 93e2d71af2..64ef523434 100644
+--- a/django/contrib/auth/tokens.py
++++ b/django/contrib/auth/tokens.py
+@@ -94,7 +94,7 @@ class PasswordResetTokenGenerator:
+         # Truncate microseconds so that tokens are consistent even if the
+         # database doesn't support microseconds.
+         login_timestamp = '' if user.last_login is None else user.last_login.replace(microsecond=0, tzinfo=None)
+-        return str(user.pk) + user.password + str(login_timestamp) + str(timestamp)
++        return str(user.pk) + user.password + getattr(user, 'email', '') + str(login_timestamp) + str(timestamp)
+ 
+     def _num_seconds(self, dt):
+         return int((dt - datetime(2001, 1, 1)).total_seconds())
+diff --git a/test_token_includes_email.py b/test_token_includes_email.py
+new file mode 100644
+index 0000000000..f71ca91b0a
+--- /dev/null
++++ b/test_token_includes_email.py
+@@ -0,0 +1,22 @@
++import django
++from django.conf import settings
++settings.configure(SECRET_KEY='test', USE_TZ=False)
++django.setup()
++from django.utils import timezone
++from django.contrib.auth.tokens import PasswordResetTokenGenerator
++from django.contrib.auth.hashers import make_password
++
++class DummyUser:
++    def __init__(self, pk, password, last_login, email):
++        self.pk = pk
++        self.password = password
++        self.last_login = last_login
++        self.email = email
++
++user = DummyUser(1, make_password('secret'), timezone.now().replace(microsecond=0), 'foo@example.com')
++gen = PasswordResetTokenGenerator()
++ts = gen._num_seconds(user.last_login)
++token1 = gen._make_token_with_timestamp(user, ts)
++user.email = 'bar@example.com'
++token2 = gen._make_token_with_timestamp(user, ts)
++print('Tokens equal after email change:', token1 == token2)

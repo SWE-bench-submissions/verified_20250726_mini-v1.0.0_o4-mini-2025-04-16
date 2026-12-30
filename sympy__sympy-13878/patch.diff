@@ -1,0 +1,69 @@
+diff --git a/sympy/stats/crv_types.py b/sympy/stats/crv_types.py
+index fff7da80ae..8604f88895 100644
+--- a/sympy/stats/crv_types.py
++++ b/sympy/stats/crv_types.py
+@@ -49,7 +49,7 @@
+                    Piecewise, And, Eq, binomial, factorial, Sum, floor, Abs,
+                    Lambda, Basic, lowergamma, erf, erfc, I)
+ from sympy import beta as beta_fn
+-from sympy import cos, exp, besseli
++from sympy import cos, exp, besseli, asin
+ from sympy.stats.crv import (SingleContinuousPSpace, SingleContinuousDistribution,
+         ContinuousDistributionHandmade)
+ from sympy.stats.rv import _value_check
+@@ -152,6 +152,10 @@ class ArcsinDistribution(SingleContinuousDistribution):
+ 
+     def pdf(self, x):
+         return 1/(pi*sqrt((x - self.a)*(self.b - x)))
++    def _cdf(self, x):
++        a = self.a
++        b = self.b
++        return Piecewise((S.Zero, x < a), (2/pi*asin(sqrt((x - a)/(b - a))), (x >= a) & (x <= b)), (S.One, True))
+ 
+ def Arcsin(name, a=0, b=1):
+     r"""
+@@ -537,7 +541,7 @@ class ChiNoncentralDistribution(SingleContinuousDistribution):
+ 
+     def pdf(self, x):
+         k, l = self.k, self.l
+-        return exp(-(x**2+l**2)/2)*x**k*l / (l*x)**(k/2) * besseli(k/2-1, l*x)
++        return exp(-(x**2+l**2)/2)*x**k*l / (l*x)**(k/2) * besseli, asin(k/2-1, l*x)
+ 
+ 
+ def ChiNoncentral(name, k, l):
+@@ -551,7 +555,7 @@ def ChiNoncentral(name, k, l):
+                 {(\lambda x)^{k/2}} I_{k/2-1}(\lambda x)
+ 
+     with `x \geq 0`. Here, `I_\nu (x)` is the
+-    :ref:`modified Bessel function of the first kind <besseli>`.
++    :ref:`modified Bessel function of the first kind <besseli, asin>`.
+ 
+     Parameters
+     ==========
+@@ -577,7 +581,7 @@ def ChiNoncentral(name, k, l):
+     >>> X = ChiNoncentral("x", k, l)
+ 
+     >>> density(X)(z)
+-    l*z**k*(l*z)**(-k/2)*exp(-l**2/2 - z**2/2)*besseli(k/2 - 1, l*z)
++    l*z**k*(l*z)**(-k/2)*exp(-l**2/2 - z**2/2)*besseli, asin(k/2 - 1, l*z)
+ 
+     References
+     ==========
+@@ -2627,7 +2631,7 @@ def check(mu, k):
+ 
+     def pdf(self, x):
+         mu, k = self.mu, self.k
+-        return exp(k*cos(x-mu)) / (2*pi*besseli(0, k))
++        return exp(k*cos(x-mu)) / (2*pi*besseli, asin(0, k))
+ 
+ 
+ def VonMises(name, mu, k):
+@@ -2669,7 +2673,7 @@ def VonMises(name, mu, k):
+          k*cos(mu - z)
+         e
+     ------------------
+-    2*pi*besseli(0, k)
++    2*pi*besseli, asin(0, k)
+ 
+ 
+     References

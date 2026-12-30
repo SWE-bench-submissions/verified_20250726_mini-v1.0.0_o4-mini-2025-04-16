@@ -1,0 +1,65 @@
+diff --git a/legend.patch b/legend.patch
+new file mode 100644
+index 0000000000..116e0ff589
+--- /dev/null
++++ b/legend.patch
+@@ -0,0 +1,16 @@
++--- a/lib/matplotlib/legend.py
+++++ b/lib/matplotlib/legend.py
++@@ def get_draggable(self):
++-        return self._draggable is not None
+++        return self._draggable is not None
+++
+++    def __getstate__(self):
+++        # Exclude draggable state for pickling
+++        state = self.__dict__.copy()
+++        state.pop('_draggable', None)
+++        return state
+++
+++    def __setstate__(self, state):
+++        # Restore state and reset draggable to None
+++        self.__dict__.update(state)
+++        self._draggable = None
+diff --git a/lib/matplotlib/legend.py b/lib/matplotlib/legend.py
+index ff6abdb958..d95d8cc472 100644
+--- a/lib/matplotlib/legend.py
++++ b/lib/matplotlib/legend.py
+@@ -1207,6 +1207,17 @@ class Legend(Artist):
+     def get_draggable(self):
+         """Return ``True`` if the legend is draggable, ``False`` otherwise."""
+         return self._draggable is not None
++    def __getstate__(self):
++        # Exclude draggable state for pickling
++        state = self.__dict__.copy()
++        state.pop('_draggable', None)
++        return state
++
++    def __setstate__(self, state):
++        # Restore state and reset draggable to None
++        self.__dict__.update(state)
++        self._draggable = None
++        return self._draggable is not None
+ 
+ 
+ # Helper functions to parse legend arguments for both `figure.legend` and
+diff --git a/lib/matplotlib/text.py b/lib/matplotlib/text.py
+index 0f874ba33d..7b1f198e09 100644
+--- a/lib/matplotlib/text.py
++++ b/lib/matplotlib/text.py
+@@ -1667,6 +1667,16 @@ class Annotation(Text, _AnnotationBase):
+     """
+ 
+     def __str__(self):
++def __getstate__(self):
++        # Exclude draggable state (holds unpicklable canvas references)
++        state = self.__dict__.copy()
++        state.pop('_draggable', None)
++        return state
++
++    def __setstate__(self, state):
++        # Restore state and reset draggable to None
++        self.__dict__.update(state)
++        self._draggable = None
+         return f"Annotation({self.xy[0]:g}, {self.xy[1]:g}, {self._text!r})"
+ 
+     def __init__(self, text, xy,

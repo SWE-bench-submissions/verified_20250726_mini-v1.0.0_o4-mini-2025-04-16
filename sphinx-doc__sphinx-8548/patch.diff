@@ -1,0 +1,112 @@
+diff --git a/fix_inherited_attr.patch b/fix_inherited_attr.patch
+new file mode 100644
+index 000000000..2ec36fd21
+--- /dev/null
++++ b/fix_inherited_attr.patch
+@@ -0,0 +1,28 @@
++--- sphinx/ext/autodoc/__init__.py
+++++ sphinx/ext/autodoc/__init__.py
++@@ -598,15 +598,27 @@ def add_content(self, more_content: Optional[StringList], no_docstring: bool =
++-                if self.objpath:
++-                    key = ('.'.join(self.objpath[:-1]), self.objpath[-1])
++-                    if key in attr_docs:
++-                        no_docstring = True
++-                        # make a copy of docstring for attributes to avoid cache
++-                        # the change of autodoc-process-docstring event.
++-                        docstrings = [list(attr_docs[key])]
++-
++-                        for i, line in enumerate(self.process_doc(docstrings)):
++-                            self.add_line(line, sourcename, i)
+++                if self.objpath:
+++                    # try direct and inherited attribute documentation
+++                    scopes = ['.'.join(self.objpath[:-1])]
+++                    for base in getattr(self.parent, '__mro__', [])[1:]:
+++                        scopes.append(base.__name__)
+++                    for scope in scopes:
+++                        key = (scope, self.objpath[-1])
+++                        if key in attr_docs:
+++                            no_docstring = True
+++                            # make a copy of docstring for attributes to avoid cache
+++                            # the change of autodoc-process-docstring event.
+++                            docstrings = [list(attr_docs[key])]
+++                            for i, line in enumerate(self.process_doc(docstrings)):
+++                                self.add_line(line, sourcename, i)
+++                            break
+diff --git a/setup.py b/setup.py
+index 8d40de1a8..03f325278 100644
+--- a/setup.py
++++ b/setup.py
+@@ -15,22 +15,22 @@ if sys.version_info < (3, 5):
+     sys.exit(1)
+ 
+ install_requires = [
+-    'sphinxcontrib-applehelp',
+-    'sphinxcontrib-devhelp',
++    'sphinxcontrib-applehelp<=1.0.7',
++    'sphinxcontrib-devhelp<=1.0.5',
+     'sphinxcontrib-jsmath',
+-    'sphinxcontrib-htmlhelp',
+-    'sphinxcontrib-serializinghtml',
+-    'sphinxcontrib-qthelp',
+-    'Jinja2>=2.3',
++    'sphinxcontrib-htmlhelp<=2.0.4',
++    'sphinxcontrib-serializinghtml<=1.1.9',
++    'sphinxcontrib-qthelp<=1.0.6',
++    'Jinja2<3.0',
+     'Pygments>=2.0',
+     'docutils>=0.12',
+     'snowballstemmer>=1.1',
+     'babel>=1.3',
+-    'alabaster>=0.7,<0.8',
++    'alabaster>=0.7,<0.7.12',
+     'imagesize',
+     'requests>=2.5.0',
+     'setuptools',
+-    'packaging',
++    'packaging', 'markupsafe<=2.0.1',
+ ]
+ 
+ extras_require = {
+diff --git a/sphinx/ext/autodoc/__init__.py b/sphinx/ext/autodoc/__init__.py
+index ddfd2b365..e45e0176d 100644
+--- a/sphinx/ext/autodoc/__init__.py
++++ b/sphinx/ext/autodoc/__init__.py
+@@ -596,6 +596,12 @@ class Documenter:
+         sourcename = self.get_sourcename()
+         if self.analyzer:
+             attr_docs = self.analyzer.find_attr_docs()
++            if self.objpath:
++                derived_scope = ".".join(self.objpath[:-1])
++                for base in getattr(self.parent, "__mro__", [])[1:]:
++                    for key in list(attr_docs):
++                        if key[0] == base.__name__:
++                            attr_docs[(derived_scope, key[1])] = attr_docs[key]
+             if self.objpath:
+                 key = ('.'.join(self.objpath[:-1]), self.objpath[-1])
+                 if key in attr_docs:
+@@ -686,6 +692,12 @@ class Documenter:
+ 
+         if self.analyzer:
+             attr_docs = self.analyzer.find_attr_docs()
++            if self.objpath:
++                derived_scope = ".".join(self.objpath[:-1])
++                for base in getattr(self.parent, "__mro__", [])[1:]:
++                    for key in list(attr_docs):
++                        if key[0] == base.__name__:
++                            attr_docs[(derived_scope, key[1])] = attr_docs[key]
+         else:
+             attr_docs = {}
+ 
+diff --git a/tox.ini b/tox.ini
+index dbb705a3a..9f4fc3a32 100644
+--- a/tox.ini
++++ b/tox.ini
+@@ -28,7 +28,7 @@ setenv =
+     PYTHONWARNINGS = all,ignore::ImportWarning:importlib._bootstrap_external,ignore::DeprecationWarning:site,ignore::DeprecationWarning:distutils
+     PYTEST_ADDOPTS = {env:PYTEST_ADDOPTS:} --color yes
+ commands=
+-    python -X dev -m pytest --durations 25 {posargs}
++    python -X dev -m pytest -rA --durations 25 {posargs}
+ 
+ [testenv:flake8]
+ basepython = python3

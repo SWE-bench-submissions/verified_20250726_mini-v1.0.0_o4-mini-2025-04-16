@@ -1,0 +1,72 @@
+diff --git a/astropy/io/fits/card.py b/astropy/io/fits/card.py
+index 1b3285ddce..4f57df2e09 100644
+--- a/astropy/io/fits/card.py
++++ b/astropy/io/fits/card.py
+@@ -768,7 +768,19 @@ class Card(_Verify):
+         if m.group("bool") is not None:
+             value = m.group("bool") == "T"
+         elif m.group("strg") is not None:
+-            value = re.sub("''", "'", m.group("strg"))
++            s = m.group("strg")
++            # Strip surrounding single quotes if present
++            inner = s[1:-1] if s.startswith("'") and s.endswith("'") else s
++            # Unescape doubled single quotes to single quotes
++            value = inner.replace("''", "'")
++            # Strip surrounding single quotes if present
++            inner = s[1:-1] if s.startswith("'") and s.endswith("'") else s
++            # Unescape doubled single quotes to single quotes
++            value = inner.replace("''", "'")
++            # Strip surrounding single quotes if present
++            inner = s[1:-1] if s.startswith("'") and s.endswith("'") else s
++            # Unescape doubled single quotes
++            value = inner.replace("''", "'")
+         elif m.group("numr") is not None:
+             #  Check for numbers with leading 0s.
+             numr = self._number_NFSC_RE.match(m.group("numr"))
+@@ -858,8 +870,13 @@ class Card(_Verify):
+                 if not m:
+                     return kw, vc
+ 
+-                value = m.group("strg") or ""
+-                value = value.rstrip().replace("''", "'")
++                frag = m.group("strg") or ""
++                # Preserve null string fragments
++                if frag == "''":
++                                value = ""
++                else:
++                                # Strip trailing spaces and unescape doubled single quotes
++                                value = frag.rstrip().replace("''", "'")
+                 if value and value[-1] == "&":
+                     value = value[:-1]
+                 values.append(value)
+diff --git a/fix.patch b/fix.patch
+new file mode 100644
+index 0000000000..97e6384461
+--- /dev/null
++++ b/fix.patch
+@@ -0,0 +1,14 @@
++--- astropy/io/fits/card.py
+++++ astropy/io/fits/card.py
++@@ def _parse_value(self):
++-        elif m.group("strg") is not None:
++-            value = re.sub("''", "'", m.group("strg"))
+++        elif m.group("strg") is not None:
+++            s = m.group("strg")
+++            # Strip the surrounding quotes if present
+++            if len(s) >= 2 and s[0] == "'" and s[-1] == "'":
+++                inner = s[1:-1]
+++            else:
+++                inner = s
+++            # Unescape doubled single-quotes
+++            value = inner.replace("''", "'")
+diff --git a/pyproject.toml b/pyproject.toml
+index 243782fdfc..b2688da2a5 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["setuptools",
++requires = ["setuptools==68.0.0",
+             "setuptools_scm>=6.2",
+             "wheel",
+             "cython==0.29.30",

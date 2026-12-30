@@ -1,0 +1,70 @@
+diff --git a/pylint/config/argument.py b/pylint/config/argument.py
+index 30a5fd175..246883baa 100644
+--- a/pylint/config/argument.py
++++ b/pylint/config/argument.py
+@@ -111,15 +111,6 @@ def _regex_transformer(value: str) -> Pattern[str]:
+         raise argparse.ArgumentTypeError(msg) from e
+ 
+ 
+-def _regexp_csv_transfomer(value: str) -> Sequence[Pattern[str]]:
+-    """Transforms a comma separated list of regular expressions."""
+-    patterns: list[Pattern[str]] = []
+-    for pattern in _csv_transformer(value):
+-        patterns.append(_regex_transformer(pattern))
+-    return patterns
+-
+-
+-def _regexp_paths_csv_transfomer(value: str) -> Sequence[Pattern[str]]:
+     """Transforms a comma separated list of regular expressions paths."""
+     patterns: list[Pattern[str]] = []
+     for pattern in _csv_transformer(value):
+@@ -133,6 +124,39 @@ def _regexp_paths_csv_transfomer(value: str) -> Sequence[Pattern[str]]:
+     return patterns
+ 
+ 
++def _regexp_csv_transfomer(value: str) -> Sequence[Pattern[str]]:
++    """Transforms a comma separated list of regular expressions.
++    Splits on commas not escaped by backslash and not inside {...} quantifiers."""
++    patterns: list[Pattern[str]] = []
++    cur = ""
++    depth = 0
++    escape = False
++    for ch in value:
++        if escape:
++            cur += ch
++            escape = False
++        elif ch == "\\":
++            escape = True
++            cur += ch
++        elif ch == "{":
++            depth += 1
++            cur += ch
++        elif ch == "}":
++            if depth > 0:
++                depth -= 1
++            cur += ch
++        elif ch == "," and depth == 0:
++            part = cur.strip()
++            if part:
++                patterns.append(_regex_transformer(part))
++            cur = ""
++        else:
++            cur += ch
++    part = cur.strip()
++    if part:
++        patterns.append(_regex_transformer(part))
++    return patterns
++
+ _TYPE_TRANSFORMERS: dict[str, Callable[[str], _ArgumentTypes]] = {
+     "choice": str,
+     "csv": _csv_transformer,
+@@ -500,3 +524,9 @@ class _CallableArgument(_Argument):
+         See:
+         https://docs.python.org/3/library/argparse.html#metavar
+         """
++def _regexp_paths_csv_transfomer(value: str) -> Sequence[Pattern[str]]:
++    """Transforms a comma separated list of regular expression file‐path patterns."""
++    patterns: list[Pattern[str]] = []
++    for pattern in _csv_transformer(value):
++        patterns.append(_regex_transformer(pattern))
++    return patterns

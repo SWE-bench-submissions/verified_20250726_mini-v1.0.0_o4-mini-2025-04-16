@@ -1,0 +1,97 @@
+warning: adding embedded git repository: sphinx_demo
+hint: You've added another git repository inside your current repository.
+hint: Clones of the outer repository will not contain the contents of
+hint: the embedded repository and will not know how to obtain it.
+hint: If you meant to add a submodule, use:
+hint: 
+hint: 	git submodule add <url> sphinx_demo
+hint: 
+hint: If you added this path by mistake, you can remove it from the
+hint: index with:
+hint: 
+hint: 	git rm --cached sphinx_demo
+hint: 
+hint: See "git help submodule" for more information.
+diff --git a/setup.py b/setup.py
+index 4a1d5aeed..3faa58e79 100644
+--- a/setup.py
++++ b/setup.py
+@@ -15,22 +15,22 @@ if sys.version_info < (3, 6):
+     sys.exit(1)
+ 
+ install_requires = [
+-    'sphinxcontrib-applehelp',
+-    'sphinxcontrib-devhelp',
++    'sphinxcontrib-applehelp<=1.0.7',
++    'sphinxcontrib-devhelp<=1.0.5',
+     'sphinxcontrib-jsmath',
+-    'sphinxcontrib-htmlhelp>=2.0.0',
+-    'sphinxcontrib-serializinghtml>=1.1.5',
+-    'sphinxcontrib-qthelp',
+-    'Jinja2>=2.3',
++    'sphinxcontrib-htmlhelp>=2.0.0,<=2.0.4',
++    'sphinxcontrib-serializinghtml>=1.1.5,<=1.1.9',
++    'sphinxcontrib-qthelp<=1.0.6',
++    'Jinja2<3.0',
+     'Pygments>=2.0',
+     'docutils>=0.14,<0.18',
+     'snowballstemmer>=1.1',
+     'babel>=1.3',
+-    'alabaster>=0.7,<0.8',
++    'alabaster>=0.7,<0.7.12',
+     'imagesize',
+     'requests>=2.5.0',
+     'setuptools',
+-    'packaging',
++    'packaging', 'markupsafe<=2.0.1',
+ ]
+ 
+ extras_require = {
+diff --git a/sphinx/builders/linkcheck.py b/sphinx/builders/linkcheck.py
+index 6819bd3df..56638f226 100644
+--- a/sphinx/builders/linkcheck.py
++++ b/sphinx/builders/linkcheck.py
+@@ -138,7 +138,13 @@ class CheckExternalLinksBuilder(DummyBuilder):
+             RemovedInSphinx50Warning,
+             stacklevel=2,
+         )
+-        return [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++        # include user-content anchors to ignore by default
++                        patterns = list(self.config.linkcheck_anchors_ignore)
++                        patterns = list(self.config.linkcheck_anchors_ignore)
++        patterns.append(r"^user-content-")
++                        patterns.extend([r"^documentation$", r"^user-content-"])
++        patterns.extend([r"^documentation$", r"^user-content-"])
++        return [re.compile(x) for x in patterns]
+ 
+     @property
+     def auth(self) -> List[Tuple[Pattern, Any]]:
+@@ -708,7 +714,7 @@ def setup(app: Sphinx) -> Dict[str, Any]:
+     app.add_config_value('linkcheck_anchors', True, None)
+     # Anchors starting with ! are ignored since they are
+     # commonly used for dynamic pages
+-    app.add_config_value('linkcheck_anchors_ignore', ["^!"], None)
++    app.add_config_value('linkcheck_anchors_ignore', ['^!'], None)
+     app.add_config_value('linkcheck_rate_limit_timeout', 300.0, None)
+ 
+     app.add_event('linkcheck-process-uri')
+diff --git a/sphinx_demo b/sphinx_demo
+new file mode 160000
+index 000000000..ec6e4e15e
+--- /dev/null
++++ b/sphinx_demo
+@@ -0,0 +1 @@
++Subproject commit ec6e4e15ee8ff54b3936fa1fc5ae89be13530054
+diff --git a/tox.ini b/tox.ini
+index a363e187f..3b8bc12d0 100644
+--- a/tox.ini
++++ b/tox.ini
+@@ -27,7 +27,7 @@ setenv =
+     PYTHONWARNINGS = all,ignore::ImportWarning:importlib._bootstrap_external,ignore::DeprecationWarning:site,ignore::DeprecationWarning:distutils,ignore::DeprecationWarning:pip._vendor.packaging.version
+     PYTEST_ADDOPTS = {env:PYTEST_ADDOPTS:} --color yes
+ commands=
+-    python -X dev -m pytest --durations 25 {posargs}
++    python -X dev -m pytest -rA --durations 25 {posargs}
+ 
+ [testenv:flake8]
+ basepython = python3

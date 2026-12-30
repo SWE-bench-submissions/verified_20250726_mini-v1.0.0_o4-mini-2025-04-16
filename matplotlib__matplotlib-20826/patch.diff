@@ -1,0 +1,40 @@
+diff --git a/lib/matplotlib/axes/_base.py b/lib/matplotlib/axes/_base.py
+index 802fd3c997..c2c6207395 100644
+--- a/lib/matplotlib/axes/_base.py
++++ b/lib/matplotlib/axes/_base.py
+@@ -630,6 +630,8 @@ class _AxesBase(martist.Artist):
+ 
+         self._rasterization_zorder = None
+         self.cla()
++        if hasattr(self, 'label_outer'):
++            self.label_outer()
+ 
+         # funcs used to format x and y - fall back on major formatters
+         self.fmt_xdata = None
+@@ -1246,14 +1248,6 @@ class _AxesBase(martist.Artist):
+         self.legend_ = None
+         self.containers = []
+ 
+-        self.grid(False)  # Disable grid on init to use rcParameter
+-        self.grid(self._gridOn, which=mpl.rcParams['axes.grid.which'],
+-                  axis=mpl.rcParams['axes.grid.axis'])
+-        props = font_manager.FontProperties(
+-            size=mpl.rcParams['axes.titlesize'],
+-            weight=mpl.rcParams['axes.titleweight'])
+-
+-        y = mpl.rcParams['axes.titley']
+         if y is None:
+             y = 1.0
+             self._autotitlepos = True
+@@ -1473,9 +1467,8 @@ class _AxesBase(martist.Artist):
+     def clear(self):
+         """Clear the axes."""
+         self.cla()
+-
+-    def get_facecolor(self):
+-        """Get the facecolor of the Axes."""
++        if hasattr(self, 'label_outer'):
++            self.label_outer()
+         return self.patch.get_facecolor()
+ 
+     def set_facecolor(self, color):

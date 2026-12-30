@@ -1,0 +1,21 @@
+diff --git a/django/views/generic/base.py b/django/views/generic/base.py
+index ea5baca08d..b8c2de2aa5 100644
+--- a/django/views/generic/base.py
++++ b/django/views/generic/base.py
+@@ -27,6 +27,16 @@ class ContextMixin:
+         kwargs.setdefault('view', self)
+         if self.extra_context is not None:
+             kwargs.update(self.extra_context)
++        # Unwrap lazy URL kwargs
++        
++        for key, val in list(kwargs.items()):
++            if isinstance(val, SimpleLazyObject):
++                try:
++                    val._setup()
++                    unwrapped = val._wrapped
++                except Exception:
++                    unwrapped = val
++                kwargs[key] = unwrapped
+         return kwargs
+ 
+ 

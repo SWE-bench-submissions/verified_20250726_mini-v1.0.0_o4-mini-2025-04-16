@@ -1,0 +1,191 @@
+diff --git a/django/contrib/messages/storage/base.py b/django/contrib/messages/storage/base.py
+index 01422066a6..f044393566 100644
+--- a/django/contrib/messages/storage/base.py
++++ b/django/contrib/messages/storage/base.py
+@@ -1,7 +1,12 @@
+ from django.conf import settings
++from django.core.exceptions import ImproperlyConfigured
++from django.core.exceptions import ImproperlyConfigured
+ from django.contrib.messages import constants, utils
+ 
+-LEVEL_TAGS = utils.get_level_tags()
++try:
++    LEVEL_TAGS = utils.get_level_tags()
++except ImproperlyConfigured:
++    LEVEL_TAGS = constants.DEFAULT_TAGS.copy()
+ 
+ 
+ class Message:
+@@ -38,7 +43,7 @@ class Message:
+ 
+     @property
+     def level_tag(self):
+-        return LEVEL_TAGS.get(self.level, '')
++        return utils.get_level_tags().get(self.level, '')
+ 
+ 
+ class BaseStorage:
+diff --git a/django/contrib/messages/utils.py b/django/contrib/messages/utils.py
+index 9013044969..701a0e3412 100644
+--- a/django/contrib/messages/utils.py
++++ b/django/contrib/messages/utils.py
+@@ -1,12 +1,16 @@
+ from django.conf import settings
+ from django.contrib.messages import constants
+-
++from django.core.exceptions import ImproperlyConfigured
+ 
+ def get_level_tags():
+     """
+     Return the message level tags.
+     """
++    try:
++        extra_tags = getattr(settings, 'MESSAGE_TAGS', {})
++    except ImproperlyConfigured:
++        extra_tags = {}
+     return {
+         **constants.DEFAULT_TAGS,
+-        **getattr(settings, 'MESSAGE_TAGS', {}),
++        **extra_tags,
+     }
+diff --git a/test_settings.py b/test_settings.py
+new file mode 100644
+index 0000000000..9383561d91
+--- /dev/null
++++ b/test_settings.py
+@@ -0,0 +1,56 @@
++SECRET_KEY = 'test'
++INSTALLED_APPS = ['django.contrib.sessions', 'django.contrib.messages']
++MIDDLEWARE = [
++    'django.contrib.sessions.middleware.SessionMiddleware',
++    'django.contrib.messages.middleware.MessageMiddleware',
++]
++ROOT_URLCONF = 'tests.messages_tests.urls'
++TEMPLATES = [{
++    'BACKEND': 'django.template.backends.django.DjangoTemplates',
++    'DIRS': [],
++    'APP_DIRS': True,
++    'OPTIONS': {
++        'context_processors': [
++            'django.contrib.auth.context_processors.auth',
++            'django.contrib.messages.context_processors.messages',
++        ],
++    },
++}]
++SESSION_ENGINE = 'django.contrib.sessions.backends.cache'
++CACHES = {'default': {'BACKEND': 'django.core.cache.backends.locmem.LocMemCache'}}
++EOF && patch -p0 << 'EOF'
++*** Begin Patch
++*** Update File: django/contrib/messages/utils.py
++@@
++-from django.conf import settings
+++from django.conf import settings
+++from django.core.exceptions import ImproperlyConfigured
++@@
++-    return {
++-        **constants.DEFAULT_TAGS,
++-        **getattr(settings, 'MESSAGE_TAGS', {}),
++-    }
+++    try:
+++        extra_tags = getattr(settings, 'MESSAGE_TAGS', {})
+++    except ImproperlyConfigured:
+++        extra_tags = {}
+++    return {
+++        **constants.DEFAULT_TAGS,
+++        **extra_tags,
+++    }
++*** End Patch
++EOF && patch -p0 << 'EOF'
++*** Begin Patch
++*** Update File: django/contrib/messages/storage/base.py
++@@
++-from django.conf import settings
+++from django.conf import settings
+++from django.core.exceptions import ImproperlyConfigured
++@@
++-LEVEL_TAGS = utils.get_level_tags()
+++try:
+++    LEVEL_TAGS = utils.get_level_tags()
+++except ImproperlyConfigured:
+++    LEVEL_TAGS = constants.DEFAULT_TAGS.copy()
++*** End Patch
++EOF && DJANGO_SETTINGS_MODULE=test_settings python3 -m unittest discover -q
+diff --git a/tests/settings.py b/tests/settings.py
+new file mode 100644
+index 0000000000..340342396c
+--- /dev/null
++++ b/tests/settings.py
+@@ -0,0 +1,56 @@
++SECRET_KEY = 'test'
++INSTALLED_APPS = ['django.contrib.sessions', 'django.contrib.messages']
++MIDDLEWARE = [
++    'django.contrib.sessions.middleware.SessionMiddleware',
++    'django.contrib.messages.middleware.MessageMiddleware',
++]
++ROOT_URLCONF = 'tests.messages_tests.urls'
++TEMPLATES = [{
++    'BACKEND': 'django.template.backends.django.DjangoTemplates',
++    'DIRS': [],
++    'APP_DIRS': True,
++    'OPTIONS': {
++        'context_processors': [
++            'django.contrib.auth.context_processors.auth',
++            'django.contrib.messages.context_processors.messages',
++        ],
++    },
++}]
++SESSION_ENGINE = 'django.contrib.sessions.backends.cache'
++CACHES = {'default': {'BACKEND': 'django.core.cache.backends.locmem.LocMemCache'}}
++EOF && patch -p0 << 'EOF'
++*** Begin Patch
++*** Update File: django/contrib/messages/utils.py
++@@
++-from django.conf import settings
+++from django.conf import settings
+++from django.core.exceptions import ImproperlyConfigured
++@@
++-    return {
++-        **constants.DEFAULT_TAGS,
++-        **getattr(settings, 'MESSAGE_TAGS', {}),
++-    }
+++    try:
+++        extra_tags = getattr(settings, 'MESSAGE_TAGS', {})
+++    except ImproperlyConfigured:
+++        extra_tags = {}
+++    return {
+++        **constants.DEFAULT_TAGS,
+++        **extra_tags,
+++    }
++*** End Patch
++EOF && patch -p0 << 'EOF'
++*** Begin Patch
++*** Update File: django/contrib/messages/storage/base.py
++@@
++-from django.conf import settings
+++from django.conf import settings
+++from django.core.exceptions import ImproperlyConfigured
++@@
++-LEVEL_TAGS = utils.get_level_tags()
+++try:
+++    LEVEL_TAGS = utils.get_level_tags()
+++except ImproperlyConfigured:
+++    LEVEL_TAGS = constants.DEFAULT_TAGS.copy()
++*** End Patch
++EOF && DJANGO_SETTINGS_MODULE=tests.settings python3 -m unittest discover -q
+diff --git a/tests/test_settings.py b/tests/test_settings.py
+new file mode 100644
+index 0000000000..e8a8b67711
+--- /dev/null
++++ b/tests/test_settings.py
+@@ -0,0 +1,11 @@
++SECRET_KEY = 'test'
++INSTALLED_APPS = ['django.contrib.messages', 'django.contrib.sessions']
++MIDDLEWARE = ['django.contrib.sessions.middleware.SessionMiddleware', 'django.contrib.messages.middleware.MessageMiddleware']
++ROOT_URLCONF = 'tests.messages_tests.urls'
++TEMPLATES = [{
++    'BACKEND': 'django.template.backends.django.DjangoTemplates',
++    'APP_DIRS': True,
++    'OPTIONS': {'context_processors': ['django.contrib.auth.context_processors.auth', 'django.contrib.messages.context_processors.messages']},
++}]
++SESSION_ENGINE = 'django.contrib.sessions.backends.cache'
++EOF && sed -i '/^LEVEL_TAGS = utils.get_level_tags()/d' django/contrib/messages/storage/base.py && sed -i '/from django.core.exceptions import ImproperlyConfigured/d' django/contrib/messages/storage/base.py && DJANGO_SETTINGS_MODULE=tests.test_settings python3 -m unittest discover -q

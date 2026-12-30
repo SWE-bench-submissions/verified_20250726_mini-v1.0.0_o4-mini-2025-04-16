@@ -1,0 +1,14 @@
+diff --git a/xarray/core/weighted.py b/xarray/core/weighted.py
+index 996d2e4c..6b047ab1 100644
+--- a/xarray/core/weighted.py
++++ b/xarray/core/weighted.py
+@@ -107,6 +107,9 @@ class Weighted:
+             )
+ 
+         self.obj = obj
++        # cast boolean weights to numeric
++        if weights.dtype.kind == "b":
++            weights = weights.astype("float64")
+         self.weights = weights
+ 
+     @staticmethod

@@ -1,0 +1,218 @@
+diff --git a/setup.py b/setup.py
+index 4a1d5aeed..3faa58e79 100644
+--- a/setup.py
++++ b/setup.py
+@@ -15,22 +15,22 @@ if sys.version_info < (3, 6):
+     sys.exit(1)
+ 
+ install_requires = [
+-    'sphinxcontrib-applehelp',
+-    'sphinxcontrib-devhelp',
++    'sphinxcontrib-applehelp<=1.0.7',
++    'sphinxcontrib-devhelp<=1.0.5',
+     'sphinxcontrib-jsmath',
+-    'sphinxcontrib-htmlhelp>=2.0.0',
+-    'sphinxcontrib-serializinghtml>=1.1.5',
+-    'sphinxcontrib-qthelp',
+-    'Jinja2>=2.3',
++    'sphinxcontrib-htmlhelp>=2.0.0,<=2.0.4',
++    'sphinxcontrib-serializinghtml>=1.1.5,<=1.1.9',
++    'sphinxcontrib-qthelp<=1.0.6',
++    'Jinja2<3.0',
+     'Pygments>=2.0',
+     'docutils>=0.14,<0.18',
+     'snowballstemmer>=1.1',
+     'babel>=1.3',
+-    'alabaster>=0.7,<0.8',
++    'alabaster>=0.7,<0.7.12',
+     'imagesize',
+     'requests>=2.5.0',
+     'setuptools',
+-    'packaging',
++    'packaging', 'markupsafe<=2.0.1',
+ ]
+ 
+ extras_require = {
+diff --git a/sphinx/builders/linkcheck.py b/sphinx/builders/linkcheck.py
+index 58e5da94b..dbffba312 100644
+--- a/sphinx/builders/linkcheck.py
++++ b/sphinx/builders/linkcheck.py
+@@ -132,32 +132,119 @@ class CheckExternalLinksBuilder(DummyBuilder):
+         self._rqueue: Queue[CheckResult] = Queue()
+ 
+     @property
++
++        # ignore GitHub line-number fragments        patterns = [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++        patterns.append(re.compile(r'^Ld+$'))
++        return patterns
++
++    @property
++
+     def anchors_ignore(self) -> List[Pattern]:
++
+         warnings.warn(
++
+             "%s.%s is deprecated." % (self.__class__.__name__, "anchors_ignore"),
++
+             RemovedInSphinx50Warning,
++
+             stacklevel=2,
++
+         )
+-        return [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++
++        # compile ignore patterns, include GitHub line-number fragments (e.g. L2)
++
++        patterns = [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++
++        patterns.append(re.compile(r"^L\d+$"))
++
++        return patterns
++        # ignore GitHub line-number fragments        patterns = [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++        patterns.append(re.compile(r'^Ld+$'))
++        return patterns
++
++            stacklevel=2,
++        # ignore GitHub line-number fragments        patterns = [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++        patterns.append(re.compile(r'^Ld+$'))
++        return patterns
++
++        )
++        # ignore GitHub line-number fragments        patterns = [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++        patterns.append(re.compile(r'^Ld+$'))
++        return patterns
++
++
++        # ignore GitHub line-number fragments        patterns = [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++        patterns.append(re.compile(r'^Ld+$'))
++        return patterns
+ 
+     @property
++        # ignore GitHub line-number fragments        patterns = [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++        patterns.append(re.compile(r'^Ld+$'))
++        return patterns
++
+     def auth(self) -> List[Tuple[Pattern, Any]]:
++        # ignore GitHub line-number fragments        patterns = [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++        patterns.append(re.compile(r'^Ld+$'))
++        return patterns
++
+         warnings.warn(
++        # ignore GitHub line-number fragments        patterns = [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++        patterns.append(re.compile(r'^Ld+$'))
++        return patterns
++
+             "%s.%s is deprecated." % (self.__class__.__name__, "auth"),
++        # ignore GitHub line-number fragments        patterns = [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++        patterns.append(re.compile(r'^Ld+$'))
++        return patterns
++
+             RemovedInSphinx50Warning,
++        # ignore GitHub line-number fragments        patterns = [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++        patterns.append(re.compile(r'^Ld+$'))
++        return patterns
++
+             stacklevel=2,
++        # ignore GitHub line-number fragments        patterns = [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++        patterns.append(re.compile(r'^Ld+$'))
++        return patterns
++
+         )
++        # ignore GitHub line-number fragments        patterns = [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++        patterns.append(re.compile(r'^Ld+$'))
++        return patterns
++
+         return [(re.compile(pattern), auth_info) for pattern, auth_info
++        # ignore GitHub line-number fragments        patterns = [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++        patterns.append(re.compile(r'^Ld+$'))
++        return patterns
++
+                 in self.config.linkcheck_auth]
++        # ignore GitHub line-number fragments        patterns = [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++        patterns.append(re.compile(r'^Ld+$'))
++        return patterns
++
++
++        # ignore GitHub line-number fragments        patterns = [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++        patterns.append(re.compile(r'^Ld+$'))
++        return patterns
+ 
+     @property
++        # ignore GitHub line-number fragments        patterns = [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++        patterns.append(re.compile(r'^Ld+$'))
++        return patterns
++
++@property
+     def to_ignore(self) -> List[Pattern]:
+         warnings.warn(
+             "%s.%s is deprecated." % (self.__class__.__name__, "to_ignore"),
+             RemovedInSphinx50Warning,
+             stacklevel=2,
+         )
+-        return [re.compile(x) for x in self.config.linkcheck_ignore]
++        # compile ignore patterns and ignore GitHub blob URLs with line fragments
++        patterns = [re.compile(x) for x in self.config.linkcheck_ignore]
++        patterns.append(re.compile(r'^https://github.com/.*?/blob/.*#Ld+$'))
++        return patterns
++        patterns = [re.compile(x) for x in self.config.linkcheck_anchors_ignore]
++        patterns.append(re.compile(r'^Ld+$'))        return patterns
+ 
+     @property
+     def good(self) -> Set[str]:
+@@ -673,6 +760,20 @@ def rewrite_github_anchor(app: Sphinx, uri: str) -> Optional[str]:
+     them before checking and makes them comparable.
+     """
+     parsed = urlparse(uri)
++        # ignore GitHub line-number fragments: strip L<digits> fragments
++        if parsed.fragment and re.fullmatch(r'Ld+', parsed.fragment):
++            uri = urlunparse(parsed._replace(fragment=''))
++            parsed = urlparse(uri)
++        # ignore GitHub line-number fragments in URI
++        if parsed.fragment and re.match(r'^L\d+$', parsed.fragment):
++            # strip fragment so link is checked without fragment
++            uri = urlunparse(parsed._replace(fragment=''))
++            parsed = urlparse(uri)
++        # ignore GitHub line-number fragments: strip L<digits> fragments
++        if parsed.fragment and re.fullmatch(r'Ld+', parsed.fragment):
++            uri = urlunparse(parsed._replace(fragment=''))
++            parsed = urlparse(uri)
++
+     if parsed.hostname == "github.com" and parsed.fragment:
+         prefixed = parsed.fragment.startswith('user-content-')
+         if not prefixed:
+@@ -698,7 +799,7 @@ def setup(app: Sphinx) -> Dict[str, Any]:
+     app.add_builder(CheckExternalLinksBuilder)
+     app.add_post_transform(HyperlinkCollector)
+ 
+-    app.add_config_value('linkcheck_ignore', [], None)
++    app.add_config_value('linkcheck_ignore', [r'^https://github.com/.*/blob/.*#L\d+$'], None)
+     app.add_config_value('linkcheck_allowed_redirects', {}, None)
+     app.add_config_value('linkcheck_auth', [], None)
+     app.add_config_value('linkcheck_request_headers', {}, None)
+diff --git a/sphinx/util/typing.py b/sphinx/util/typing.py
+index cf4318cda..85e79087d 100644
+--- a/sphinx/util/typing.py
++++ b/sphinx/util/typing.py
+@@ -381,7 +381,8 @@ def _stringify_py37(annotation: Any) -> str:
+             returns = stringify(annotation.__args__[-1])
+             return '%s[[%s], %s]' % (qualname, args, returns)
+         elif qualname == 'Literal':
+-            args = ', '.join(repr(a) for a in annotation.__args__)
++            # Render literal values as inline code to avoid cross-reference warnings
++            args = ', '.join('%s' % repr(a) for a in annotation.__args__)
+             return '%s[%s]' % (qualname, args)
+         elif str(annotation).startswith('typing.Annotated'):  # for py39+
+             return stringify(annotation.__args__[0])
+diff --git a/tox.ini b/tox.ini
+index b6a67fd85..483f2df92 100644
+--- a/tox.ini
++++ b/tox.ini
+@@ -28,7 +28,7 @@ setenv =
+     PYTHONWARNINGS = all,ignore::ImportWarning:importlib._bootstrap_external,ignore::DeprecationWarning:site,ignore::DeprecationWarning:distutils,ignore::DeprecationWarning:pip._vendor.packaging.version
+     PYTEST_ADDOPTS = {env:PYTEST_ADDOPTS:} --color yes
+ commands=
+-    python -X dev -m pytest --durations 25 {posargs}
++    python -X dev -m pytest -rA --durations 25 {posargs}
+ 
+ [testenv:flake8]
+ basepython = python3

@@ -1,0 +1,29 @@
+diff --git a/requests/compat.py b/requests/compat.py
+index be5a1ed6..0b87561f 100644
+--- a/requests/compat.py
++++ b/requests/compat.py
+@@ -108,7 +108,10 @@ elif is_py3:
+     from io import StringIO
+     from collections import OrderedDict
+ 
+-    builtin_str = str
++    def builtin_str(x):
++        if isinstance(x, bytes):
++            return x.decode("utf-8", errors="replace")
++        return str(x)
+     str = str
+     bytes = bytes
+     basestring = (str, bytes)
+diff --git a/requests/utils.py b/requests/utils.py
+index 182348da..efb29bb1 100644
+--- a/requests/utils.py
++++ b/requests/utils.py
+@@ -660,7 +660,7 @@ def to_native_string(string, encoding='ascii'):
+     """
+     out = None
+ 
+-    if isinstance(string, builtin_str):
++    if isinstance(string, str):
+         out = string
+     else:
+         if is_py2:

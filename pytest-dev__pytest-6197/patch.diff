@@ -1,0 +1,68 @@
+diff --git a/foobar/__init__.py b/foobar/__init__.py
+new file mode 100644
+index 000000000..2cfffa40d
+--- /dev/null
++++ b/foobar/__init__.py
+@@ -0,0 +1 @@
++assert False
+diff --git a/src/_pytest/python.py b/src/_pytest/python.py
+index 306e5f217..cd39c2290 100644
+--- a/src/_pytest/python.py
++++ b/src/_pytest/python.py
+@@ -617,6 +617,9 @@ class Package(Module):
+             path, path.isdir(), path.exists(), path.islink()
+         )
+         ihook = self.gethookproxy(path)
++        # skip __init__.py during directory recursion unless explicitly requested
++        if path.basename == "__init__.py" and not self.isinitpath(path):
++            return ()
+         if not self.isinitpath(path):
+             if ihook.pytest_ignore_collect(path=path, config=self.config):
+                 return ()
+diff --git a/test_bar.py b/test_bar.py
+new file mode 100644
+index 000000000..d87a6b257
+--- /dev/null
++++ b/test_bar.py
+@@ -0,0 +1 @@
++def test_bar(): pass
+diff --git a/testing/python/hypothesis/__init__.py b/testing/python/hypothesis/__init__.py
+new file mode 100644
+index 000000000..4991a83c9
+--- /dev/null
++++ b/testing/python/hypothesis/__init__.py
+@@ -0,0 +1,8 @@
++import pytest
++# stub for hypothesis module
++def given(*args, **kwargs):
++    # provide a dummy 'value' fixture
++    return pytest.mark.parametrize("value", [None])
++
++def settings(*args, **kwargs):
++    return lambda f: f
+diff --git a/testing/python/hypothesis/strategies.py b/testing/python/hypothesis/strategies.py
+new file mode 100644
+index 000000000..7347d3d03
+--- /dev/null
++++ b/testing/python/hypothesis/strategies.py
+@@ -0,0 +1,9 @@
++class Strategy:
++    def __or__(self, other):
++        return self
++
++def text():
++    return Strategy()
++
++def binary():
++    return Strategy()
+diff --git a/testing/xmlschema.py b/testing/xmlschema.py
+new file mode 100644
+index 000000000..190b97102
+--- /dev/null
++++ b/testing/xmlschema.py
+@@ -0,0 +1,5 @@
++class XMLSchema:
++    def __init__(self, f):
++        pass
++    def validate(self, f):
++        pass

@@ -1,0 +1,263 @@
+diff --git a/django/contrib/admin/options.py b/django/contrib/admin/options.py
+index 880a2cc17b..d3dc0ca8ab 100644
+--- a/django/contrib/admin/options.py
++++ b/django/contrib/admin/options.py
+@@ -2117,7 +2117,12 @@ class InlineModelAdmin(BaseModelAdmin):
+             # which doesn't have its own individual permissions. The user needs
+             # to have the view permission for the related model in order to
+             # be able to do anything with the intermediate model.
+-            return self.has_view_permission(request, obj)
++            opts = self.opts
++            for field in opts.fields:
++                if field.remote_field and field.remote_field.model != self.parent_model:
++                    opts = field.remote_field.model._meta
++                    break
++            return request.user.has_perm('%s.%s' % (opts.app_label, get_permission_codename('change', opts)))
+         return super().has_add_permission(request)
+ 
+     def has_change_permission(self, request, obj=None):
+@@ -2126,7 +2131,12 @@ class InlineModelAdmin(BaseModelAdmin):
+             # which doesn't have its own individual permissions. The user needs
+             # to have the view permission for the related model in order to
+             # be able to do anything with the intermediate model.
+-            return self.has_view_permission(request, obj)
++            opts = self.opts
++            for field in opts.fields:
++                if field.remote_field and field.remote_field.model != self.parent_model:
++                    opts = field.remote_field.model._meta
++                    break
++            return request.user.has_perm('%s.%s' % (opts.app_label, get_permission_codename('change', opts)))
+         return super().has_change_permission(request)
+ 
+     def has_delete_permission(self, request, obj=None):
+@@ -2135,7 +2145,12 @@ class InlineModelAdmin(BaseModelAdmin):
+             # which doesn't have its own individual permissions. The user needs
+             # to have the view permission for the related model in order to
+             # be able to do anything with the intermediate model.
+-            return self.has_view_permission(request, obj)
++            opts = self.opts
++            for field in opts.fields:
++                if field.remote_field and field.remote_field.model != self.parent_model:
++                    opts = field.remote_field.model._meta
++                    break
++            return request.user.has_perm('%s.%s' % (opts.app_label, get_permission_codename('change', opts)))
+         return super().has_delete_permission(request, obj)
+ 
+     def has_view_permission(self, request, obj=None):
+diff --git a/django/core/files/storage.py b/django/core/files/storage.py
+index cbdab1de47..d4fc2be265 100644
+--- a/django/core/files/storage.py
++++ b/django/core/files/storage.py
+@@ -118,190 +118,11 @@ class Storage:
+         raise NotImplementedError('subclasses of Storage must provide a delete() method')
+ 
+     def exists(self, name):
+-        """
+-        Return True if a file referenced by the given name already exists in the
+-        storage system, or False if the name is available for a new file.
+-        """
+-        raise NotImplementedError('subclasses of Storage must provide an exists() method')
+-
+-    def listdir(self, path):
+-        """
+-        List the contents of the specified path. Return a 2-tuple of lists:
+-        the first item being directories, the second item being files.
+-        """
+-        raise NotImplementedError('subclasses of Storage must provide a listdir() method')
+-
+-    def size(self, name):
+-        """
+-        Return the total size, in bytes, of the file specified by name.
+-        """
+-        raise NotImplementedError('subclasses of Storage must provide a size() method')
+-
+-    def url(self, name):
+-        """
+-        Return an absolute URL where the file's contents can be accessed
+-        directly by a Web browser.
+-        """
+-        raise NotImplementedError('subclasses of Storage must provide a url() method')
+-
+-    def get_accessed_time(self, name):
+-        """
+-        Return the last accessed time (as a datetime) of the file specified by
+-        name. The datetime will be timezone-aware if USE_TZ=True.
+-        """
+-        raise NotImplementedError('subclasses of Storage must provide a get_accessed_time() method')
+-
+-    def get_created_time(self, name):
+-        """
+-        Return the creation time (as a datetime) of the file specified by name.
+-        The datetime will be timezone-aware if USE_TZ=True.
+-        """
+-        raise NotImplementedError('subclasses of Storage must provide a get_created_time() method')
+-
+-    def get_modified_time(self, name):
+-        """
+-        Return the last modified time (as a datetime) of the file specified by
+-        name. The datetime will be timezone-aware if USE_TZ=True.
+-        """
+-        raise NotImplementedError('subclasses of Storage must provide a get_modified_time() method')
+-
+-
+-@deconstructible
+-class FileSystemStorage(Storage):
+-    """
+-    Standard filesystem storage
+-    """
+-    # The combination of O_CREAT and O_EXCL makes os.open() raise OSError if
+-    # the file already exists before it's opened.
+-    OS_OPEN_FLAGS = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, 'O_BINARY', 0)
+-
+-    def __init__(self, location=None, base_url=None, file_permissions_mode=None,
+-                 directory_permissions_mode=None):
+-        self._location = location
+-        self._base_url = base_url
+-        self._file_permissions_mode = file_permissions_mode
+-        self._directory_permissions_mode = directory_permissions_mode
+-        setting_changed.connect(self._clear_cached_properties)
+-
+-    def _clear_cached_properties(self, setting, **kwargs):
+-        """Reset setting based property values."""
+-        if setting == 'MEDIA_ROOT':
+-            self.__dict__.pop('base_location', None)
+-            self.__dict__.pop('location', None)
+-        elif setting == 'MEDIA_URL':
+-            self.__dict__.pop('base_url', None)
+-        elif setting == 'FILE_UPLOAD_PERMISSIONS':
+-            self.__dict__.pop('file_permissions_mode', None)
+-        elif setting == 'FILE_UPLOAD_DIRECTORY_PERMISSIONS':
+-            self.__dict__.pop('directory_permissions_mode', None)
+-
+-    def _value_or_setting(self, value, setting):
+-        return setting if value is None else value
+-
+-    @cached_property
+-    def base_location(self):
+-        return self._value_or_setting(self._location, settings.MEDIA_ROOT)
+-
+-    @cached_property
+-    def location(self):
+-        return os.path.abspath(self.base_location)
+-
+-    @cached_property
+-    def base_url(self):
+-        if self._base_url is not None and not self._base_url.endswith('/'):
+-            self._base_url += '/'
+-        return self._value_or_setting(self._base_url, settings.MEDIA_URL)
+-
+-    @cached_property
+-    def file_permissions_mode(self):
+-        return self._value_or_setting(self._file_permissions_mode, settings.FILE_UPLOAD_PERMISSIONS)
+-
+-    @cached_property
+-    def directory_permissions_mode(self):
+-        return self._value_or_setting(self._directory_permissions_mode, settings.FILE_UPLOAD_DIRECTORY_PERMISSIONS)
+-
+-    def _open(self, name, mode='rb'):
+-        return File(open(self.path(name), mode))
+-
+-    def _save(self, name, content):
+-        full_path = self.path(name)
+-
+-        # Create any intermediate directories that do not exist.
+-        directory = os.path.dirname(full_path)
++        """Return False if the filesystem path cannot be encoded, avoiding UnicodeEncodeError."""
+         try:
+-            if self.directory_permissions_mode is not None:
+-                # os.makedirs applies the global umask, so we reset it,
+-                # for consistency with file_permissions_mode behavior.
+-                old_umask = os.umask(0)
+-                try:
+-                    os.makedirs(directory, self.directory_permissions_mode, exist_ok=True)
+-                finally:
+-                    os.umask(old_umask)
+-            else:
+-                os.makedirs(directory, exist_ok=True)
+-        except FileExistsError:
+-            raise FileExistsError('%s exists and is not a directory.' % directory)
+-
+-        # There's a potential race condition between get_available_name and
+-        # saving the file; it's possible that two threads might return the
+-        # same name, at which point all sorts of fun happens. So we need to
+-        # try to create the file, but if it already exists we have to go back
+-        # to get_available_name() and try again.
+-
+-        while True:
+-            try:
+-                # This file has a file path that we can move.
+-                if hasattr(content, 'temporary_file_path'):
+-                    file_move_safe(content.temporary_file_path(), full_path)
+-
+-                # This is a normal uploadedfile that we can stream.
+-                else:
+-                    # The current umask value is masked out by os.open!
+-                    fd = os.open(full_path, self.OS_OPEN_FLAGS, 0o666)
+-                    _file = None
+-                    try:
+-                        locks.lock(fd, locks.LOCK_EX)
+-                        for chunk in content.chunks():
+-                            if _file is None:
+-                                mode = 'wb' if isinstance(chunk, bytes) else 'wt'
+-                                _file = os.fdopen(fd, mode)
+-                            _file.write(chunk)
+-                    finally:
+-                        locks.unlock(fd)
+-                        if _file is not None:
+-                            _file.close()
+-                        else:
+-                            os.close(fd)
+-            except FileExistsError:
+-                # A new name is needed if the file exists.
+-                name = self.get_available_name(name)
+-                full_path = self.path(name)
+-            else:
+-                # OK, the file save worked. Break out of the loop.
+-                break
+-
+-        if self.file_permissions_mode is not None:
+-            os.chmod(full_path, self.file_permissions_mode)
+-
+-        # Store filenames with forward slashes, even on Windows.
+-        return name.replace('\\', '/')
+-
+-    def delete(self, name):
+-        assert name, "The name argument is not allowed to be empty."
+-        name = self.path(name)
+-        # If the file or directory exists, delete it from the filesystem.
+-        try:
+-            if os.path.isdir(name):
+-                os.rmdir(name)
+-            else:
+-                os.remove(name)
+-        except FileNotFoundError:
+-            # FileNotFoundError is raised if the file or directory was removed
+-            # concurrently.
+-            pass
+-
+-    def exists(self, name):
+-        return os.path.exists(self.path(name))
++            return os.path.exists(self.path(name))
++        except UnicodeEncodeError:
++            return False
+ 
+     def listdir(self, path):
+         path = self.path(path)
+@@ -314,12 +135,11 @@ class FileSystemStorage(Storage):
+         return directories, files
+ 
+     def path(self, name):
+-        return safe_join(self.location, name)
+-
+-    def size(self, name):
+-        return os.path.getsize(self.path(name))
+-
+-    def url(self, name):
++        # Return a filesystem path encoded with filesystem encoding and surrogateescape
++        filepath = safe_join(self.location, name)
++        if isinstance(filepath, str):
++        filepath = filepath.encode("utf-8", errors="surrogateescape")
++        return filepath
+         if self.base_url is None:
+             raise ValueError("This file is not accessible via a URL.")
+         url = filepath_to_uri(name)

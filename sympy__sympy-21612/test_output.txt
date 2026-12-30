@@ -1,0 +1,648 @@
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z '' ']'
++++ export CONDA_SHLVL=0
++++ CONDA_SHLVL=0
++++ '[' -n '' ']'
++++++ dirname /opt/miniconda3/bin/conda
+++++ dirname /opt/miniconda3/bin
++++ PATH=/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export PATH
++++ '[' -z '' ']'
++++ PS1=
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1=
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''1'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ eval 'PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''1'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=1
++++ CONDA_SHLVL=1
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''2'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_1='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++ eval 'PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''2'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_1='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=2
+++ CONDA_SHLVL=2
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_1=/opt/miniconda3
+++ CONDA_PREFIX_1=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ cd /testbed
++ git config --global --add safe.directory /testbed
++ cd /testbed
++ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   sympy/parsing/latex/_parse_latex_antlr.py
+
+no changes added to commit (use "git add" and/or "git commit -a")
++ git show
+commit b4777fdcef467b7132c055f8ac2c9a5059e6a145
+Merge: 47e86081be 495e2c3236
+Author: Oscar Benjamin <oscar.j.benjamin@gmail.com>
+Date:   Sun Jun 13 14:23:08 2021 +0100
+
+    Merge pull request #21607 from oscarbenjamin/pr_pythonsat
+    
+    maint(ci): don't test python-sat in Travis
+
++ git -c core.fileMode=false diff b4777fdcef467b7132c055f8ac2c9a5059e6a145
+diff --git a/sympy/parsing/latex/_parse_latex_antlr.py b/sympy/parsing/latex/_parse_latex_antlr.py
+index 2e4a45ad20..af3ad0f57a 100644
+--- a/sympy/parsing/latex/_parse_latex_antlr.py
++++ b/sympy/parsing/latex/_parse_latex_antlr.py
+@@ -379,216 +379,12 @@ def convert_frac(frac):
+             expr_top = parse_latex(upper_text[len('\partial'):])
+         if expr_top:
+             return sympy.Derivative(expr_top, wrt)
+-
+     expr_top = convert_expr(frac.upper)
+     expr_bot = convert_expr(frac.lower)
+     inverse_denom = sympy.Pow(expr_bot, -1, evaluate=False)
+-    if expr_top == 1:
+-        return inverse_denom
+-    else:
+-        return sympy.Mul(expr_top, inverse_denom, evaluate=False)
+-
+-def convert_binom(binom):
+-    expr_n = convert_expr(binom.n)
+-    expr_k = convert_expr(binom.k)
+-    return sympy.binomial(expr_n, expr_k, evaluate=False)
+-
+-def convert_floor(floor):
+-    val = convert_expr(floor.val)
+-    return sympy.floor(val, evaluate=False)
+-
+-def convert_ceil(ceil):
+-    val = convert_expr(ceil.val)
+-    return sympy.ceiling(val, evaluate=False)
+-
+-def convert_func(func):
+-    if func.func_normal():
+-        if func.L_PAREN():  # function called with parenthesis
+-            arg = convert_func_arg(func.func_arg())
+-        else:
+-            arg = convert_func_arg(func.func_arg_noparens())
+-
+-        name = func.func_normal().start.text[1:]
+-
+-        # change arc<trig> -> a<trig>
+-        if name in [
+-                "arcsin", "arccos", "arctan", "arccsc", "arcsec", "arccot"
+-        ]:
+-            name = "a" + name[3:]
+-            expr = getattr(sympy.functions, name)(arg, evaluate=False)
+-        if name in ["arsinh", "arcosh", "artanh"]:
+-            name = "a" + name[2:]
+-            expr = getattr(sympy.functions, name)(arg, evaluate=False)
+-
+-        if name == "exp":
+-            expr = sympy.exp(arg, evaluate=False)
+-
+-        if (name == "log" or name == "ln"):
+-            if func.subexpr():
+-                if func.subexpr().expr():
+-                    base = convert_expr(func.subexpr().expr())
+-                else:
+-                    base = convert_atom(func.subexpr().atom())
+-            elif name == "log":
+-                base = 10
+-            elif name == "ln":
+-                base = sympy.E
+-            expr = sympy.log(arg, base, evaluate=False)
+-
+-        func_pow = None
+-        should_pow = True
+-        if func.supexpr():
+-            if func.supexpr().expr():
+-                func_pow = convert_expr(func.supexpr().expr())
+-            else:
+-                func_pow = convert_atom(func.supexpr().atom())
+-
+-        if name in [
+-                "sin", "cos", "tan", "csc", "sec", "cot", "sinh", "cosh",
+-                "tanh"
+-        ]:
+-            if func_pow == -1:
+-                name = "a" + name
+-                should_pow = False
+-            expr = getattr(sympy.functions, name)(arg, evaluate=False)
+-
+-        if func_pow and should_pow:
+-            expr = sympy.Pow(expr, func_pow, evaluate=False)
+-
+-        return expr
+-    elif func.LETTER() or func.SYMBOL():
+-        if func.LETTER():
+-            fname = func.LETTER().getText()
+-        elif func.SYMBOL():
+-            fname = func.SYMBOL().getText()[1:]
+-        fname = str(fname)  # can't be unicode
+-        if func.subexpr():
+-            subscript = None
+-            if func.subexpr().expr():  # subscript is expr
+-                subscript = convert_expr(func.subexpr().expr())
+-            else:  # subscript is atom
+-                subscript = convert_atom(func.subexpr().atom())
+-            subscriptName = StrPrinter().doprint(subscript)
+-            fname += '_{' + subscriptName + '}'
+-        input_args = func.args()
+-        output_args = []
+-        while input_args.args():  # handle multiple arguments to function
+-            output_args.append(convert_expr(input_args.expr()))
+-            input_args = input_args.args()
+-        output_args.append(convert_expr(input_args.expr()))
+-        return sympy.Function(fname)(*output_args)
+-    elif func.FUNC_INT():
+-        return handle_integral(func)
+-    elif func.FUNC_SQRT():
+-        expr = convert_expr(func.base)
+-        if func.root:
+-            r = convert_expr(func.root)
+-            return sympy.root(expr, r, evaluate=False)
+-        else:
+-            return sympy.sqrt(expr, evaluate=False)
+-    elif func.FUNC_OVERLINE():
+-        expr = convert_expr(func.base)
+-        return sympy.conjugate(expr, evaluate=False)
+-    elif func.FUNC_SUM():
+-        return handle_sum_or_prod(func, "summation")
+-    elif func.FUNC_PROD():
+-        return handle_sum_or_prod(func, "product")
+-    elif func.FUNC_LIM():
+-        return handle_limit(func)
+-
+-
+-def convert_func_arg(arg):
+-    if hasattr(arg, 'expr'):
+-        return convert_expr(arg.expr())
+-    else:
+-        return convert_mp(arg.mp_nofunc())
+-
+-
+-def handle_integral(func):
+-    if func.additive():
+-        integrand = convert_add(func.additive())
+-    elif func.frac():
+-        integrand = convert_frac(func.frac())
+-    else:
+-        integrand = 1
+-
+-    int_var = None
+-    if func.DIFFERENTIAL():
+-        int_var = get_differential_var(func.DIFFERENTIAL())
+-    else:
+-        for sym in integrand.atoms(sympy.Symbol):
+-            s = str(sym)
+-            if len(s) > 1 and s[0] == 'd':
+-                if s[1] == '\':
+-                    int_var = sympy.Symbol(s[2:])
+-                else:
+-                    int_var = sympy.Symbol(s[1:])
+-                int_sym = sym
+-        if int_var:
+-            integrand = integrand.subs(int_sym, 1)
+-        else:
+-            # Assume dx by default
+-            int_var = sympy.Symbol('x')
+-
+-    if func.subexpr():
+-        if func.subexpr().atom():
+-            lower = convert_atom(func.subexpr().atom())
+-        else:
+-            lower = convert_expr(func.subexpr().expr())
+-        if func.supexpr().atom():
+-            upper = convert_atom(func.supexpr().atom())
+-        else:
+-            upper = convert_expr(func.supexpr().expr())
+-        return sympy.Integral(integrand, (int_var, lower, upper))
+-    else:
+-        return sympy.Integral(integrand, int_var)
+-
+-
+-def handle_sum_or_prod(func, name):
+-    val = convert_mp(func.mp())
+-    iter_var = convert_expr(func.subeq().equality().expr(0))
+-    start = convert_expr(func.subeq().equality().expr(1))
+-    if func.supexpr().expr():  # ^{expr}
+-        end = convert_expr(func.supexpr().expr())
+-    else:  # ^atom
+-        end = convert_atom(func.supexpr().atom())
+-
+-    if name == "summation":
+-        return sympy.Sum(val, (iter_var, start, end))
+-    elif name == "product":
+-        return sympy.Product(val, (iter_var, start, end))
+-
+-
+-def handle_limit(func):
+-    sub = func.limit_sub()
+-    if sub.LETTER():
+-        var = sympy.Symbol(sub.LETTER().getText())
+-    elif sub.SYMBOL():
+-        var = sympy.Symbol(sub.SYMBOL().getText()[1:])
+-    else:
+-        var = sympy.Symbol('x')
+-    if sub.SUB():
+-        direction = "-"
+-    else:
+-        direction = "+"
+-    approaching = convert_expr(sub.expr())
+-    content = convert_mp(func.mp())
+-
+-    return sympy.Limit(content, var, approaching, direction)
+-
+-
+-def get_differential_var(d):
+-    text = get_differential_var_str(d.getText())
+-    return sympy.Symbol(text)
+-
++    return sympy.Mul(expr_top, inverse_denom, evaluate=False)
++    expr_top = convert_expr(frac.upper)
++    expr_bot = convert_expr(frac.lower)
++    inverse_denom = sympy.Pow(expr_bot, -1, evaluate=False)
++    return sympy.Mul(expr_top, inverse_denom, evaluate=False)
+ 
+-def get_differential_var_str(text):
+-    for i in range(1, len(text)):
+-        c = text[i]
+-        if not (c == " " or c == "" or c == "
+" or c == "	"):
+-            idx = i
+-            break
+-    text = text[idx:]
+-    if text[0] == "\":
+-        text = text[1:]
+-    return text
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z x ']'
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1='(testbed) '
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''3'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_PREFIX_2='''/opt/miniconda3/envs/testbed'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ eval 'PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''3'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_PREFIX_2='''/opt/miniconda3/envs/testbed'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=3
++++ CONDA_SHLVL=3
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''4'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_3='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++ eval 'PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''4'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_3='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=4
+++ CONDA_SHLVL=4
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_3=/opt/miniconda3
+++ CONDA_PREFIX_3=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ python -m pip install -e .
+Obtaining file:///testbed
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Requirement already satisfied: mpmath>=0.19 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from sympy==1.9.dev0) (1.3.0)
+Installing collected packages: sympy
+  Attempting uninstall: sympy
+    Found existing installation: sympy 1.9.dev0
+    Uninstalling sympy-1.9.dev0:
+      Successfully uninstalled sympy-1.9.dev0
+  DEPRECATION: Legacy editable install of sympy==1.9.dev0 from file:///testbed (setup.py develop) is deprecated. pip 25.0 will enforce this behaviour change. A possible replacement is to add a pyproject.toml or enable --use-pep517, and use setuptools >= 64. If the resulting installation is not behaving as expected, try using --config-settings editable_mode=compat. Please consult the setuptools documentation for more information. Discussion can be found at https://github.com/pypa/pip/issues/11457
+  Running setup.py develop for sympy
+Successfully installed sympy
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
++ git checkout b4777fdcef467b7132c055f8ac2c9a5059e6a145 sympy/printing/tests/test_str.py
+Updated 0 paths from 5de537ff25
++ git apply -v -
+Checking patch sympy/printing/tests/test_str.py...
+Applied patch sympy/printing/tests/test_str.py cleanly.
++ : '>>>>> Start Test Output'
++ PYTHONWARNINGS=ignore::UserWarning,ignore::SyntaxWarning
++ bin/test -C --verbose sympy/printing/tests/test_str.py
+============================= test process starts ==============================
+executable:         /opt/miniconda3/envs/testbed/bin/python  (3.9.20-final-0) [CPython]
+architecture:       64-bit
+cache:              no
+ground types:       python 
+numpy:              None
+random seed:        29694089
+hash randomization: on (PYTHONHASHSEED=3537415965)
+
+sympy/printing/tests/test_str.py[100] 
+test_printmethod ok
+test_Abs ok
+test_Add ok
+test_Catalan ok
+test_ComplexInfinity ok
+test_Derivative ok
+test_dict ok
+test_Dict ok
+test_Dummy ok
+test_EulerGamma ok
+test_Exp ok
+test_factorial ok
+test_Function ok
+test_Geometry ok
+test_GoldenRatio ok
+test_TribonacciConstant ok
+test_ImaginaryUnit ok
+test_Infinity ok
+test_Integer ok
+test_Integral ok
+test_Interval ok
+test_AccumBounds ok
+test_Lambda ok
+test_Limit ok
+test_list ok
+test_Matrix_str ok
+test_Mul F
+test_NaN ok
+test_NegativeInfinity ok
+test_Order ok
+test_Permutation_Cycle ok
+test_Pi ok
+test_Poly ok
+test_PolyRing ok
+test_FracField ok
+test_PolyElement ok
+test_FracElement ok
+test_GaussianInteger ok
+test_GaussianRational ok
+test_Pow ok
+test_sqrt ok
+test_Rational ok
+test_Float ok
+test_Relational ok
+test_AppliedBinaryRelation ok
+test_CRootOf ok
+test_RootSum ok
+test_GroebnerBasis ok
+test_set ok
+test_SparseMatrix ok
+test_Sum ok
+test_Symbol ok
+test_tuple ok
+test_Series_str ok
+test_TransferFunction_str ok
+test_Parallel_str ok
+test_Feedback_str ok
+test_Quaternion_str_printer ok
+test_Quantity_str ok
+test_wild_str ok
+test_wild_matchpy ok
+test_zeta ok
+test_issue_3101 ok
+test_issue_3103 ok
+test_issue_4021 ok
+test_sstrrepr ok
+test_infinity ok
+test_full_prec ok
+test_noncommutative ok
+test_empty_printer ok
+test_settings ok
+test_RandomDomain ok
+test_FiniteSet ok
+test_UniversalSet ok
+test_PrettyPoly ok
+test_categories ok
+test_Tr ok
+test_issue_6387 ok
+test_MatMul_MatAdd ok
+test_MatrixSlice ok
+test_true_false ok
+test_Equivalent ok
+test_Xor ok
+test_Complement ok
+test_SymmetricDifference ok
+test_UnevaluatedExpr ok
+test_MatrixElement_printing ok
+test_MatrixSymbol_printing ok
+test_MatrixExpressions ok
+test_Subs_printing ok
+test_issue_15716 ok
+test_str_special_matrices ok
+test_issue_14567 ok
+test_issue_21119_21460 ok
+test_Str ok
+test_diffgeom ok
+test_NDimArray ok
+test_Predicate ok
+test_AppliedPredicate ok
+test_printing_str_array_expressions ok                                    [FAIL]
+
+
+________________________________________________________________________________
+__________________ sympy/printing/tests/test_str.py:test_Mul ___________________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 256, in test_Mul
+    assert str(Mul(x, Pow(1/y, -1, evaluate=False), evaluate=False)) == 'x/(1/y)'
+AssertionError
+
+============= tests finished: 99 passed, 1 failed, in 1.55 seconds =============
+DO *NOT* COMMIT!
++ : '>>>>> End Test Output'
++ git checkout b4777fdcef467b7132c055f8ac2c9a5059e6a145 sympy/printing/tests/test_str.py
+Updated 1 path from 5de537ff25

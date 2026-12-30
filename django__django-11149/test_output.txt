@@ -1,0 +1,633 @@
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z '' ']'
++++ export CONDA_SHLVL=0
++++ CONDA_SHLVL=0
++++ '[' -n '' ']'
++++++ dirname /opt/miniconda3/bin/conda
+++++ dirname /opt/miniconda3/bin
++++ PATH=/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export PATH
++++ '[' -z '' ']'
++++ PS1=
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1=
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''1'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ eval 'PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''1'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=1
++++ CONDA_SHLVL=1
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''2'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_1='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++ eval 'PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''2'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_1='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=2
+++ CONDA_SHLVL=2
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_1=/opt/miniconda3
+++ CONDA_PREFIX_1=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ cd /testbed
++ sed -i '/en_US.UTF-8/s/^# //g' /etc/locale.gen
++ locale-gen
+Generating locales (this might take a while)...
+  en_US.UTF-8... done
+Generation complete.
++ export LANG=en_US.UTF-8
++ LANG=en_US.UTF-8
++ export LANGUAGE=en_US:en
++ LANGUAGE=en_US:en
++ export LC_ALL=en_US.UTF-8
++ LC_ALL=en_US.UTF-8
+/app/eval.sh: line 9: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
++ git config --global --add safe.directory /testbed
++ cd /testbed
++ git status
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   django/contrib/admin/options.py
+	modified:   django/core/files/storage.py
+
+no changes added to commit (use "git add" and/or "git commit -a")
++ git show
+commit e245046bb6e8b32360aa48b8a41fb7050f0fc730
+Author: Tim Graham <timograham@gmail.com>
+Date:   Sat Mar 30 12:55:30 2019 -0400
+
+    Added stub 2.1.8 release notes.
+
+diff --git a/docs/releases/2.1.8.txt b/docs/releases/2.1.8.txt
+new file mode 100644
+index 0000000000..dc6d2f7b44
+--- /dev/null
++++ b/docs/releases/2.1.8.txt
+@@ -0,0 +1,12 @@
++==========================
++Django 2.1.8 release notes
++==========================
++
++*April 1, 2019*
++
++Django 2.1.8 fixes a bug in 2.1.7.
++
++Bugfixes
++========
++
++*
+diff --git a/docs/releases/index.txt b/docs/releases/index.txt
+index b2292b244c..e48b2e8980 100644
+--- a/docs/releases/index.txt
++++ b/docs/releases/index.txt
+@@ -39,6 +39,7 @@ versions of the documentation contain the release notes for any later releases.
+ .. toctree::
+    :maxdepth: 1
+ 
++   2.1.8
+    2.1.7
+    2.1.6
+    2.1.5
++ git -c core.fileMode=false diff e245046bb6e8b32360aa48b8a41fb7050f0fc730
+diff --git a/django/contrib/admin/options.py b/django/contrib/admin/options.py
+index 880a2cc17b..d3dc0ca8ab 100644
+--- a/django/contrib/admin/options.py
++++ b/django/contrib/admin/options.py
+@@ -2117,7 +2117,12 @@ class InlineModelAdmin(BaseModelAdmin):
+             # which doesn't have its own individual permissions. The user needs
+             # to have the view permission for the related model in order to
+             # be able to do anything with the intermediate model.
+-            return self.has_view_permission(request, obj)
++            opts = self.opts
++            for field in opts.fields:
++                if field.remote_field and field.remote_field.model != self.parent_model:
++                    opts = field.remote_field.model._meta
++                    break
++            return request.user.has_perm('%s.%s' % (opts.app_label, get_permission_codename('change', opts)))
+         return super().has_add_permission(request)
+ 
+     def has_change_permission(self, request, obj=None):
+@@ -2126,7 +2131,12 @@ class InlineModelAdmin(BaseModelAdmin):
+             # which doesn't have its own individual permissions. The user needs
+             # to have the view permission for the related model in order to
+             # be able to do anything with the intermediate model.
+-            return self.has_view_permission(request, obj)
++            opts = self.opts
++            for field in opts.fields:
++                if field.remote_field and field.remote_field.model != self.parent_model:
++                    opts = field.remote_field.model._meta
++                    break
++            return request.user.has_perm('%s.%s' % (opts.app_label, get_permission_codename('change', opts)))
+         return super().has_change_permission(request)
+ 
+     def has_delete_permission(self, request, obj=None):
+@@ -2135,7 +2145,12 @@ class InlineModelAdmin(BaseModelAdmin):
+             # which doesn't have its own individual permissions. The user needs
+             # to have the view permission for the related model in order to
+             # be able to do anything with the intermediate model.
+-            return self.has_view_permission(request, obj)
++            opts = self.opts
++            for field in opts.fields:
++                if field.remote_field and field.remote_field.model != self.parent_model:
++                    opts = field.remote_field.model._meta
++                    break
++            return request.user.has_perm('%s.%s' % (opts.app_label, get_permission_codename('change', opts)))
+         return super().has_delete_permission(request, obj)
+ 
+     def has_view_permission(self, request, obj=None):
+diff --git a/django/core/files/storage.py b/django/core/files/storage.py
+index cbdab1de47..d4fc2be265 100644
+--- a/django/core/files/storage.py
++++ b/django/core/files/storage.py
+@@ -118,190 +118,11 @@ class Storage:
+         raise NotImplementedError('subclasses of Storage must provide a delete() method')
+ 
+     def exists(self, name):
+-        """
+-        Return True if a file referenced by the given name already exists in the
+-        storage system, or False if the name is available for a new file.
+-        """
+-        raise NotImplementedError('subclasses of Storage must provide an exists() method')
+-
+-    def listdir(self, path):
+-        """
+-        List the contents of the specified path. Return a 2-tuple of lists:
+-        the first item being directories, the second item being files.
+-        """
+-        raise NotImplementedError('subclasses of Storage must provide a listdir() method')
+-
+-    def size(self, name):
+-        """
+-        Return the total size, in bytes, of the file specified by name.
+-        """
+-        raise NotImplementedError('subclasses of Storage must provide a size() method')
+-
+-    def url(self, name):
+-        """
+-        Return an absolute URL where the file's contents can be accessed
+-        directly by a Web browser.
+-        """
+-        raise NotImplementedError('subclasses of Storage must provide a url() method')
+-
+-    def get_accessed_time(self, name):
+-        """
+-        Return the last accessed time (as a datetime) of the file specified by
+-        name. The datetime will be timezone-aware if USE_TZ=True.
+-        """
+-        raise NotImplementedError('subclasses of Storage must provide a get_accessed_time() method')
+-
+-    def get_created_time(self, name):
+-        """
+-        Return the creation time (as a datetime) of the file specified by name.
+-        The datetime will be timezone-aware if USE_TZ=True.
+-        """
+-        raise NotImplementedError('subclasses of Storage must provide a get_created_time() method')
+-
+-    def get_modified_time(self, name):
+-        """
+-        Return the last modified time (as a datetime) of the file specified by
+-        name. The datetime will be timezone-aware if USE_TZ=True.
+-        """
+-        raise NotImplementedError('subclasses of Storage must provide a get_modified_time() method')
+-
+-
+-@deconstructible
+-class FileSystemStorage(Storage):
+-    """
+-    Standard filesystem storage
+-    """
+-    # The combination of O_CREAT and O_EXCL makes os.open() raise OSError if
+-    # the file already exists before it's opened.
+-    OS_OPEN_FLAGS = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, 'O_BINARY', 0)
+-
+-    def __init__(self, location=None, base_url=None, file_permissions_mode=None,
+-                 directory_permissions_mode=None):
+-        self._location = location
+-        self._base_url = base_url
+-        self._file_permissions_mode = file_permissions_mode
+-        self._directory_permissions_mode = directory_permissions_mode
+-        setting_changed.connect(self._clear_cached_properties)
+-
+-    def _clear_cached_properties(self, setting, **kwargs):
+-        """Reset setting based property values."""
+-        if setting == 'MEDIA_ROOT':
+-            self.__dict__.pop('base_location', None)
+-            self.__dict__.pop('location', None)
+-        elif setting == 'MEDIA_URL':
+-            self.__dict__.pop('base_url', None)
+-        elif setting == 'FILE_UPLOAD_PERMISSIONS':
+-            self.__dict__.pop('file_permissions_mode', None)
+-        elif setting == 'FILE_UPLOAD_DIRECTORY_PERMISSIONS':
+-            self.__dict__.pop('directory_permissions_mode', None)
+-
+-    def _value_or_setting(self, value, setting):
+-        return setting if value is None else value
+-
+-    @cached_property
+-    def base_location(self):
+-        return self._value_or_setting(self._location, settings.MEDIA_ROOT)
+-
+-    @cached_property
+-    def location(self):
+-        return os.path.abspath(self.base_location)
+-
+-    @cached_property
+-    def base_url(self):
+-        if self._base_url is not None and not self._base_url.endswith('/'):
+-            self._base_url += '/'
+-        return self._value_or_setting(self._base_url, settings.MEDIA_URL)
+-
+-    @cached_property
+-    def file_permissions_mode(self):
+-        return self._value_or_setting(self._file_permissions_mode, settings.FILE_UPLOAD_PERMISSIONS)
+-
+-    @cached_property
+-    def directory_permissions_mode(self):
+-        return self._value_or_setting(self._directory_permissions_mode, settings.FILE_UPLOAD_DIRECTORY_PERMISSIONS)
+-
+-    def _open(self, name, mode='rb'):
+-        return File(open(self.path(name), mode))
+-
+-    def _save(self, name, content):
+-        full_path = self.path(name)
+-
+-        # Create any intermediate directories that do not exist.
+-        directory = os.path.dirname(full_path)
++        """Return False if the filesystem path cannot be encoded, avoiding UnicodeEncodeError."""
+         try:
+-            if self.directory_permissions_mode is not None:
+-                # os.makedirs applies the global umask, so we reset it,
+-                # for consistency with file_permissions_mode behavior.
+-                old_umask = os.umask(0)
+-                try:
+-                    os.makedirs(directory, self.directory_permissions_mode, exist_ok=True)
+-                finally:
+-                    os.umask(old_umask)
+-            else:
+-                os.makedirs(directory, exist_ok=True)
+-        except FileExistsError:
+-            raise FileExistsError('%s exists and is not a directory.' % directory)
+-
+-        # There's a potential race condition between get_available_name and
+-        # saving the file; it's possible that two threads might return the
+-        # same name, at which point all sorts of fun happens. So we need to
+-        # try to create the file, but if it already exists we have to go back
+-        # to get_available_name() and try again.
+-
+-        while True:
+-            try:
+-                # This file has a file path that we can move.
+-                if hasattr(content, 'temporary_file_path'):
+-                    file_move_safe(content.temporary_file_path(), full_path)
+-
+-                # This is a normal uploadedfile that we can stream.
+-                else:
+-                    # The current umask value is masked out by os.open!
+-                    fd = os.open(full_path, self.OS_OPEN_FLAGS, 0o666)
+-                    _file = None
+-                    try:
+-                        locks.lock(fd, locks.LOCK_EX)
+-                        for chunk in content.chunks():
+-                            if _file is None:
+-                                mode = 'wb' if isinstance(chunk, bytes) else 'wt'
+-                                _file = os.fdopen(fd, mode)
+-                            _file.write(chunk)
+-                    finally:
+-                        locks.unlock(fd)
+-                        if _file is not None:
+-                            _file.close()
+-                        else:
+-                            os.close(fd)
+-            except FileExistsError:
+-                # A new name is needed if the file exists.
+-                name = self.get_available_name(name)
+-                full_path = self.path(name)
+-            else:
+-                # OK, the file save worked. Break out of the loop.
+-                break
+-
+-        if self.file_permissions_mode is not None:
+-            os.chmod(full_path, self.file_permissions_mode)
+-
+-        # Store filenames with forward slashes, even on Windows.
+-        return name.replace('\', '/')
+-
+-    def delete(self, name):
+-        assert name, "The name argument is not allowed to be empty."
+-        name = self.path(name)
+-        # If the file or directory exists, delete it from the filesystem.
+-        try:
+-            if os.path.isdir(name):
+-                os.rmdir(name)
+-            else:
+-                os.remove(name)
+-        except FileNotFoundError:
+-            # FileNotFoundError is raised if the file or directory was removed
+-            # concurrently.
+-            pass
+-
+-    def exists(self, name):
+-        return os.path.exists(self.path(name))
++            return os.path.exists(self.path(name))
++        except UnicodeEncodeError:
++            return False
+ 
+     def listdir(self, path):
+         path = self.path(path)
+@@ -314,12 +135,11 @@ class FileSystemStorage(Storage):
+         return directories, files
+ 
+     def path(self, name):
+-        return safe_join(self.location, name)
+-
+-    def size(self, name):
+-        return os.path.getsize(self.path(name))
+-
+-    def url(self, name):
++        # Return a filesystem path encoded with filesystem encoding and surrogateescape
++        filepath = safe_join(self.location, name)
++        if isinstance(filepath, str):
++        filepath = filepath.encode("utf-8", errors="surrogateescape")
++        return filepath
+         if self.base_url is None:
+             raise ValueError("This file is not accessible via a URL.")
+         url = filepath_to_uri(name)
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z x ']'
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1='(testbed) '
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''3'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_PREFIX_2='''/opt/miniconda3/envs/testbed'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ eval 'PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''3'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_PREFIX_2='''/opt/miniconda3/envs/testbed'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=3
++++ CONDA_SHLVL=3
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''4'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_3='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++ eval 'PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''4'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_3='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=4
+++ CONDA_SHLVL=4
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_3=/opt/miniconda3
+++ CONDA_PREFIX_3=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ python -m pip install -e .
+Obtaining file:///testbed
+Requirement already satisfied: pytz in /opt/miniconda3/envs/testbed/lib/python3.6/site-packages (from Django==3.0.dev20190330165530) (2024.2)
+Requirement already satisfied: sqlparse in /opt/miniconda3/envs/testbed/lib/python3.6/site-packages (from Django==3.0.dev20190330165530) (0.4.4)
+Installing collected packages: Django
+  Attempting uninstall: Django
+    Found existing installation: Django 3.0.dev20190330165530
+    Uninstalling Django-3.0.dev20190330165530:
+      Successfully uninstalled Django-3.0.dev20190330165530
+  Running setup.py develop for Django
+Successfully installed Django-3.0.dev20190330165530
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
++ git checkout e245046bb6e8b32360aa48b8a41fb7050f0fc730 tests/admin_inlines/models.py tests/admin_inlines/tests.py
+Updated 0 paths from 5e1b3bb770
++ git apply -v -
+Checking patch tests/admin_inlines/models.py...
+Checking patch tests/admin_inlines/tests.py...
+Applied patch tests/admin_inlines/models.py cleanly.
+Applied patch tests/admin_inlines/tests.py cleanly.
++ : '>>>>> Start Test Output'
++ ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 admin_inlines.models admin_inlines.tests
+Traceback (most recent call last):
+  File "./tests/runtests.py", line 17, in <module>
+    from django.test import TestCase, TransactionTestCase
+  File "/testbed/django/test/__init__.py", line 3, in <module>
+    from django.test.client import Client, RequestFactory
+  File "/testbed/django/test/client.py", line 14, in <module>
+    from django.core.handlers.base import BaseHandler
+  File "/testbed/django/core/handlers/base.py", line 8, in <module>
+    from django.urls import get_resolver, set_urlconf
+  File "/testbed/django/urls/__init__.py", line 1, in <module>
+    from .base import (
+  File "/testbed/django/urls/base.py", line 8, in <module>
+    from .exceptions import NoReverseMatch, Resolver404
+  File "/testbed/django/urls/exceptions.py", line 1, in <module>
+    from django.http import Http404
+  File "/testbed/django/http/__init__.py", line 5, in <module>
+    from django.http.response import (
+  File "/testbed/django/http/response.py", line 15, in <module>
+    from django.core.serializers.json import DjangoJSONEncoder
+  File "/testbed/django/core/serializers/__init__.py", line 23, in <module>
+    from django.core.serializers.base import SerializerDoesNotExist
+  File "/testbed/django/core/serializers/base.py", line 7, in <module>
+    from django.db import models
+  File "/testbed/django/db/models/__init__.py", line 16, in <module>
+    from django.db.models.fields.files import FileField, ImageField
+  File "/testbed/django/db/models/fields/files.py", line 8, in <module>
+    from django.core.files.storage import default_storage
+  File "/testbed/django/core/files/storage.py", line 141
+    filepath = filepath.encode("utf-8", errors="surrogateescape")
+           ^
+IndentationError: expected an indented block
++ : '>>>>> End Test Output'
++ git checkout e245046bb6e8b32360aa48b8a41fb7050f0fc730 tests/admin_inlines/models.py tests/admin_inlines/tests.py
+Updated 2 paths from 5e1b3bb770

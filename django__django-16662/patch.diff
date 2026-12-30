@@ -1,0 +1,48 @@
+diff --git a/django/db/migrations/writer.py b/django/db/migrations/writer.py
+index a59f0c8dcb..2c90c912bd 100644
+--- a/django/db/migrations/writer.py
++++ b/django/db/migrations/writer.py
+@@ -173,10 +173,17 @@ class MigrationWriter:
+         else:
+             imports.add("from django.db import migrations")
+ 
+-        # Sort imports by the package / module to be imported (the part after
+-        # "from" in "from ... import ..." or after "import" in "import ...").
+-        sorted_imports = sorted(imports, key=lambda i: i.split()[1])
+-        items["imports"] = "\n".join(sorted_imports) + "\n" if imports else ""
++        # Sort imports: place bare import statements before from-imports, each sorted by module name.
++        import_lines = sorted(
++            [i for i in imports if i.startswith("import ")],
++            key=lambda i: i.split()[1]
++        )
++        from_lines = sorted(
++            [i for i in imports if i.startswith("from ")],
++            key=lambda i: i.split()[1]
++        )
++        sorted_imports = import_lines + from_lines
++        items["imports"] = "\n".join(sorted_imports) + "\n" if sorted_imports else ""
+         if migration_imports:
+             items["imports"] += (
+                 "\n\n# Functions from the following migrations need manual "
+diff --git a/test_writer.py b/test_writer.py
+new file mode 100644
+index 0000000000..4c1302abf5
+--- /dev/null
++++ b/test_writer.py
+@@ -0,0 +1,16 @@
++from django.conf import settings
++settings.configure(USE_TZ=False)
++
++from django.db.migrations.writer import MigrationWriter
++from django.db.migrations.migration import Migration
++from django.db.migrations.operations import RunPython
++
++def inner_func(apps, schema_editor):
++    import datetime
++    import time
++    return
++
++migration = Migration('0001_test', 'testapp')
++migration.dependencies = []
++migration.operations = [RunPython(inner_func)]
++print(MigrationWriter(migration).as_string())

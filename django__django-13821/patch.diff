@@ -1,0 +1,28 @@
+diff --git a/django/db/backends/sqlite3/base.py b/django/db/backends/sqlite3/base.py
+index ab4ea70492..dcff5534e0 100644
+--- a/django/db/backends/sqlite3/base.py
++++ b/django/db/backends/sqlite3/base.py
+@@ -64,8 +64,8 @@ def list_aggregate(function):
+ 
+ 
+ def check_sqlite_version():
+-    if Database.sqlite_version_info < (3, 8, 3):
+-        raise ImproperlyConfigured('SQLite 3.8.3 or later is required (found %s).' % Database.sqlite_version)
++    if Database.sqlite_version_info < (3, 9, 0):
++        raise ImproperlyConfigured('SQLite 3.9.0 or later is required (found %s).' % Database.sqlite_version)
+ 
+ 
+ check_sqlite_version()
+diff --git a/django/db/backends/sqlite3/features.py b/django/db/backends/sqlite3/features.py
+index 3348256c74..59ac58bad7 100644
+--- a/django/db/backends/sqlite3/features.py
++++ b/django/db/backends/sqlite3/features.py
+@@ -44,6 +44,8 @@ class DatabaseFeatures(BaseDatabaseFeatures):
+     supports_order_by_nulls_modifier = Database.sqlite_version_info >= (3, 30, 0)
+     order_by_nulls_first = True
+     supports_json_field_contains = False
++    # Support indexes on expressions (SQLite 3.9.0+).
++    supports_expression_indexes = Database.sqlite_version_info >= (3, 9, 0)
+     test_collations = {
+         'ci': 'nocase',
+         'cs': 'binary',

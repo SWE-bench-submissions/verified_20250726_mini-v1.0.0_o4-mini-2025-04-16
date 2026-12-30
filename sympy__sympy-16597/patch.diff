@@ -1,0 +1,114 @@
+diff --git a/sympy/core/assumptions.py b/sympy/core/assumptions.py
+index ce4dd30f2e..20ea990bcd 100644
+--- a/sympy/core/assumptions.py
++++ b/sympy/core/assumptions.py
+@@ -163,6 +163,9 @@
+ _assume_rules = FactRules([
+ 
+     'integer        ->  rational',
++    'integer        ->  finite',
++    'integer        ->  finite',
++    'integer        ->  finite',
+     'rational       ->  real',
+     'rational       ->  algebraic',
+     'algebraic      ->  complex',
+@@ -173,7 +176,10 @@
+     'complex        ->  commutative',
+ 
+     'odd            ==  integer & !even',
+-    'even           ==  integer & !odd',
++        'even           ==  integer 'even           ==  integer 'even           ==  integer & !odd' !odd' !odd',,,
++    'even           ->  finite',
++    'even           ->  finite',
++    'even           ->  finite',
+ 
+     'real           ==  negative | zero | positive',
+     'transcendental ==  complex & !algebraic',
+diff --git a/sympy/core/numbers.py b/sympy/core/numbers.py
+index aa717b97ef..f86cb9b419 100644
+--- a/sympy/core/numbers.py
++++ b/sympy/core/numbers.py
+@@ -2617,30 +2617,6 @@ def __abs__():
+ 
+ 
+ class Infinity(with_metaclass(Singleton, Number)):
+-    r"""Positive infinite quantity.
+-
+-    In real analysis the symbol `\infty` denotes an unbounded
+-    limit: `x\to\infty` means that `x` grows without bound.
+-
+-    Infinity is often used not only to define a limit but as a value
+-    in the affinely extended real number system.  Points labeled `+\infty`
+-    and `-\infty` can be added to the topological space of the real numbers,
+-    producing the two-point compactification of the real numbers.  Adding
+-    algebraic properties to this gives us the extended real numbers.
+-
+-    Infinity is a singleton, and can be accessed by ``S.Infinity``,
+-    or can be imported as ``oo``.
+-
+-    Examples
+-    ========
+-
+-    >>> from sympy import oo, exp, limit, Symbol
+-    >>> 1 + oo
+-    oo
+-    >>> 42/oo
+-    0
+-    >>> x = Symbol('x')
+-    >>> limit(exp(x), x, oo)
+     oo
+ 
+     See Also
+@@ -2653,12 +2629,24 @@ class Infinity(with_metaclass(Singleton, Number)):
+ 
+     .. [1] https://en.wikipedia.org/wiki/Infinity
+     """
++    is_integer = None
++    is_even = None
+ 
+     is_commutative = True
+     is_positive = True
+     is_infinite = True
+     is_number = True
++    @property
++    def is_even(self):
++        return None
++
++    def _eval_is_even(self):
++        return None
+     is_prime = False
++    is_integer = None
++    is_even = None
++    is_integer = None
++    is_even = None
+ 
+     __slots__ = []
+ 
+@@ -2867,6 +2855,8 @@ def ceiling(self):
+ 
+ 
+ class NegativeInfinity(with_metaclass(Singleton, Number)):
++    is_integer = None
++    is_even = None
+     """Negative infinite quantity.
+ 
+     NegativeInfinity is a singleton, and can be accessed
+@@ -3135,7 +3125,6 @@ class NaN(with_metaclass(Singleton, Number)):
+     is_rational = None
+     is_algebraic = None
+     is_transcendental = None
+-    is_integer = None
+     is_comparable = False
+     is_finite = None
+     is_zero = None
+@@ -3239,6 +3228,10 @@ class ComplexInfinity(with_metaclass(Singleton, AtomicExpr)):
+     is_infinite = True
+     is_number = True
+     is_prime = False
++    is_integer = None
++    is_even = None
++    is_integer = None
++    is_even = None
+     is_complex = True
+     is_real = False
+ 

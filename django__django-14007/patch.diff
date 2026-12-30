@@ -1,0 +1,100 @@
+diff --git a/django/db/models/base.py b/django/db/models/base.py
+index 55b1691166..a7edb3fe7d 100644
+--- a/django/db/models/base.py
++++ b/django/db/models/base.py
+@@ -871,8 +871,14 @@ class Model(metaclass=ModelBase):
+             returning_fields = meta.db_returning_fields
+             results = self._do_insert(cls._base_manager, using, fields, returning_fields, raw)
+             if results:
++                from django.db import connections
++                conn = connections[using]
+                 for value, field in zip(results[0], returning_fields):
+-                    setattr(self, field.attname, value)
++                    if hasattr(field, "from_db_value"):
++                        converted = field.from_db_value(value, None, conn)
++                    else:
++                        converted = field.to_python(value)
++                    setattr(self, field.attname, converted)
+         return updated
+ 
+     def _do_update(self, base_qs, using, pk_val, values, update_fields, forced_update):
+diff --git a/django/db/models/query.py b/django/db/models/query.py
+index 387deca527..c2946499e7 100644
+--- a/django/db/models/query.py
++++ b/django/db/models/query.py
+@@ -505,7 +505,11 @@ class QuerySet:
+                 for obj_with_pk, results in zip(objs_with_pk, returned_columns):
+                     for result, field in zip(results, opts.db_returning_fields):
+                         if field != opts.pk:
+-                            setattr(obj_with_pk, field.attname, result)
++                            if hasattr(field, "from_db_value"):
++                                value = field.from_db_value(result, None, connection)
++                            else:
++                                value = field.to_python(result)
++                            setattr(obj_with_pk, field.attname, value)
+                 for obj_with_pk in objs_with_pk:
+                     obj_with_pk._state.adding = False
+                     obj_with_pk._state.db = self.db
+@@ -518,7 +522,11 @@ class QuerySet:
+                     assert len(returned_columns) == len(objs_without_pk)
+                 for obj_without_pk, results in zip(objs_without_pk, returned_columns):
+                     for result, field in zip(results, opts.db_returning_fields):
+-                        setattr(obj_without_pk, field.attname, result)
++                            if hasattr(field, "from_db_value"):
++                                value = field.from_db_value(result, None, connection)
++                            else:
++                                value = field.to_python(result)
++                            setattr(obj_without_pk, field.attname, value)
+                     obj_without_pk._state.adding = False
+                     obj_without_pk._state.db = self.db
+ 
+diff --git a/test_converter.py b/test_converter.py
+new file mode 100644
+index 0000000000..551bd01c37
+--- /dev/null
++++ b/test_converter.py
+@@ -0,0 +1,44 @@
++import django
++from django.conf import settings
++settings.configure(
++    INSTALLED_APPS=['__main__'],
++    DATABASES={'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': ':memory:'}},
++)
++django.setup()
++from django.db import models, connection
++
++class MyIntWrapper(int):
++    def __new__(cls, value):
++        return int.__new__(cls, value)
++    def __repr__(self):
++        return f"<MyIntWrapper: {int(self)}>"
++
++class MyAutoField(models.BigAutoField):
++    def from_db_value(self, value, expression, connection):
++        if value is None:
++            return None
++        return MyIntWrapper(value)
++    def get_prep_value(self, value):
++        if value is None:
++            return None
++        return int(value)
++
++class AutoModel(models.Model):
++    id = MyAutoField(primary_key=True)
++    class Meta:
++        app_label = '__main__'
++
++# Create table
++with connection.schema_editor() as schema_editor:
++    schema_editor.create_model(AutoModel)
++
++# Test create()
++am1 = AutoModel.objects.create()
++print(type(am1.id), am1.id)
++
++# Enable returning PKs for bulk_create on SQLite
++connection.features.can_return_rows_from_bulk_insert = True
++# Test bulk_create()
++am2 = AutoModel()
++AutoModel.objects.bulk_create([am2])
++print(type(am2.id), am2.id)

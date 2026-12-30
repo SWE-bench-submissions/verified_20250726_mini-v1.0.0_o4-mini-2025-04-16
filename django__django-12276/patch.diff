@@ -1,0 +1,24 @@
+diff --git a/django/forms/widgets.py b/django/forms/widgets.py
+index 338d54d72f..e3ca4a1878 100644
+--- a/django/forms/widgets.py
++++ b/django/forms/widgets.py
+@@ -375,6 +375,10 @@ class FileInput(Input):
+     input_type = 'file'
+     needs_multipart_form = True
+     template_name = 'django/forms/widgets/file.html'
++    def use_required_attribute(self, initial):
++        return super().use_required_attribute(initial) and not initial
++    def use_required_attribute(self, initial):
++        return super().use_required_attribute(initial) and not initial
+ 
+     def format_value(self, value):
+         """File input never renders a value."""
+@@ -451,8 +455,6 @@ class ClearableFileInput(FileInput):
+             return False
+         return upload
+ 
+-    def use_required_attribute(self, initial):
+-        return super().use_required_attribute(initial) and not initial
+ 
+     def value_omitted_from_data(self, data, files, name):
+         return (

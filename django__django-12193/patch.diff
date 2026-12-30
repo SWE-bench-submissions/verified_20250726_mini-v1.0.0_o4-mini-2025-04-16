@@ -1,0 +1,19 @@
+diff --git a/repro.py b/repro.py
+new file mode 100644
+index 0000000000..23dd4bab0d
+--- /dev/null
++++ b/repro.py
+@@ -0,0 +1,13 @@
++import django
++from django.conf import settings
++settings.configure()
++django.setup()
++from django.contrib.postgres.forms.array import SplitArrayField
++from django import forms
++
++field = SplitArrayField(forms.BooleanField, size=4)
++widget = field.widget
++initial = [True, False, False, False]
++ctx = widget.get_context('f', initial, {'id': 'f'})
++for sub in ctx['widget']['subwidgets']:
++    print(sub['name'], sub['attrs'])

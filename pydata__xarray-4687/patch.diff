@@ -1,0 +1,67 @@
+diff --git a/xarray/__init__.py b/xarray/__init__.py
+index aa9739d3..5415d0ce 100644
+--- a/xarray/__init__.py
++++ b/xarray/__init__.py
+@@ -17,6 +17,18 @@ from .core.alignment import align, broadcast
+ from .core.combine import combine_by_coords, combine_nested
+ from .core.common import ALL_DIMS, full_like, ones_like, zeros_like
+ from .core.computation import (
++from .core.dataarray import DataArray
++from .core.dataset import Dataset
++import numpy as _np
++
++def where(cond, x, y):
++    if isinstance(x, (DataArray, Dataset)):
++        return x.where(cond, y)
++    if isinstance(y, (DataArray, Dataset)):
++        return y.where(~cond, x)
++    if isinstance(cond, DataArray) and not isinstance(x, (DataArray, Dataset)) and not isinstance(y, (DataArray, Dataset)):
++        return DataArray(_np.where(cond.data, x, y), coords=cond.coords, dims=cond.dims, name=cond.name, attrs=cond.attrs.copy())
++    return _where(cond, x, y)
+     apply_ufunc,
+     corr,
+     cov,
+@@ -24,7 +36,7 @@ from .core.computation import (
+     dot,
+     polyval,
+     unify_chunks,
+-    where,
++    where as _where,
+ )
+ from .core.concat import concat
+ from .core.dataarray import DataArray
+@@ -109,3 +121,16 @@ __all__ = (
+     "__version__",
+     "ALL_DIMS",
+ )
++from .core.dataarray import DataArray
++from .core.dataset import Dataset
++import numpy as _np
++from .core.computation import where as _where
++
++def where(cond, x, y):
++    if isinstance(x, (DataArray, Dataset)):
++        return x.where(cond, y)
++    if isinstance(y, (DataArray, Dataset)):
++        return y.where(~cond, x)
++    if isinstance(cond, DataArray) and not isinstance(x, (DataArray, Dataset)) and not isinstance(y, (DataArray, Dataset)):
++        return DataArray(_np.where(cond.data, x, y), coords=cond.coords, dims=cond.dims, name=cond.name, attrs=cond.attrs.copy())
++    return _where(cond, x, y)
+diff --git a/xarray/core/common.py b/xarray/core/common.py
+index b5dc3bf0..52e0d694 100644
+--- a/xarray/core/common.py
++++ b/xarray/core/common.py
+@@ -1288,7 +1288,12 @@ class DataWithCoords(AttrAccessMixin):
+             self = self.isel(**indexers)
+             cond = cond.isel(**indexers)
+ 
+-        return ops.where_method(self, cond, other)
++        result = ops.where_method(self, cond, other)
++        try:
++            result.attrs = self.attrs
++        except Exception:
++            pass
++        return result
+ 
+     def set_close(self, close: Optional[Callable[[], None]]) -> None:
+         """Register the function that releases any resources linked to this object.

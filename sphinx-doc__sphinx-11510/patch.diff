@@ -1,0 +1,58 @@
+diff --git a/fix.patch b/fix.patch
+new file mode 100644
+index 000000000..54e549379
+--- /dev/null
++++ b/fix.patch
+@@ -0,0 +1,39 @@
++*** Begin Patch
++*** Update File: sphinx/directives/other.py
++@@
++-    def run(self) -> list[Node]:
++-        if self.arguments[0].startswith('<') and \\
++-           self.arguments[0].endswith('>'):
++-            # docutils "standard" includes, do not do path processing
++-            return super().run()
++-        rel_filename, filename = self.env.relfn2path(self.arguments[0])
++-        self.arguments[0] = filename
++-        self.env.note_included(filename)
++-        return super().run()
+++    def run(self) -> list[Node]:
+++        if self.arguments[0].startswith('<') and \\
+++           self.arguments[0].endswith('>'):
+++            # docutils "standard" includes, do not do path processing
+++            return super().run()
+++        # resolve file path
+++        _, filename = self.env.relfn2path(self.arguments[0])
+++        # read file content
+++        encoding = getattr(self.state.document.settings, 'input_encoding', 'utf-8') or 'utf-8'
+++        with open(filename, encoding=encoding) as f:
+++            text = f.read()
+++        # emit source-read for included file so extensions can modify it
+++        arg = [text]
+++        self.env.events.emit('source-read', self.env.docname, arg)
+++        modified = arg[0]
+++        # write modified content to a temporary file
+++        import tempfile, os
+++        suffix = os.path.splitext(filename)[1]
+++        tmp = tempfile.NamedTemporaryFile(delete=False, suffix=suffix, mode='w', encoding=encoding)
+++        tmp.write(modified)
+++        tmp.flush()
+++        tmp.close()
+++        # update argument to use the temporary file
+++        self.arguments[0] = tmp.name
+++        self.env.note_included(tmp.name)
+++        return super().run()
++*** End Patch
+diff --git a/tox.ini b/tox.ini
+index a3dc56211..c76147de3 100644
+--- a/tox.ini
++++ b/tox.ini
+@@ -24,7 +24,7 @@ setenv =
+     PYTHONWARNINGS = error
+     PYTEST_ADDOPTS = {env:PYTEST_ADDOPTS:} --color yes
+ commands=
+-    python -X dev -X warn_default_encoding -m pytest --durations 25 {posargs}
++    python -X dev -X warn_default_encoding -m pytest -rA --durations 25 {posargs}
+ 
+ [testenv:docs]
+ basepython = python3

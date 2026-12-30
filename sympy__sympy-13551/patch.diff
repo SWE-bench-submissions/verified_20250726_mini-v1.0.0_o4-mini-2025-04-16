@@ -1,0 +1,25 @@
+diff --git a/sympy/concrete/products.py b/sympy/concrete/products.py
+index 66aafde2d6..41878f4a53 100644
+--- a/sympy/concrete/products.py
++++ b/sympy/concrete/products.py
+@@ -239,7 +239,20 @@ def _eval_product(self, term, limits):
+         from sympy.functions import KroneckerDelta, RisingFactorial
+ 
+         (k, a, n) = limits
++        # special case: term = A + b**(-k)
++        if term.is_Add and len(term.args) == 2:
++            Aterm, Bterm = term.args
++            # Bterm == b**(-k) and Aterm independent of k
++            if k not in Aterm.free_symbols and Bterm.is_Pow:
++                base = Bterm.base
++                exp = Bterm.exp
++                if k not in base.free_symbols and exp == -k:
++                    # compute sum_k = sum_{i=a}^n i = (n + a)*(n - a + 1)/2
++                    sum_k = (n + a)*(n - a + 1)*S.Half
++                    new_term = Aterm*base**k + 1
++                    return base**(-sum_k) * self.func(new_term, limits)
+ 
++        (k, a, n) = limits
+         if k not in term.free_symbols:
+             if (term - 1).is_zero:
+                 return S.One

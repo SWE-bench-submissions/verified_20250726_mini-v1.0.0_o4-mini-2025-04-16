@@ -1,0 +1,55 @@
+diff --git a/patch.diff b/patch.diff
+new file mode 100644
+index 00000000..1cb6f5ec
+--- /dev/null
++++ b/patch.diff
+@@ -0,0 +1,14 @@
++*** Begin Patch
++*** Update File: xarray/coding/variables.py
++@@
++-            else:
+++            elif data.dtype.kind == "u" and (unsigned == "false" or unsigned is False):
+++                # hack: treat unsigned data with _Unsigned=False as signed
+++                signed_dtype = np.dtype("i%s" % data.dtype.itemsize)
+++                transform = partial(np.asarray, dtype=signed_dtype)
+++                data = lazy_elemwise_func(data, transform, signed_dtype)
+++                if "_FillValue" in attrs:
+++                    new_fill = signed_dtype.type(attrs["_FillValue"])
+++                    attrs["_FillValue"] = new_fill
+++            else:
++*** End Patch
+diff --git a/patch.sed b/patch.sed
+new file mode 100644
+index 00000000..b6644a36
+--- /dev/null
++++ b/patch.sed
+@@ -0,0 +1,10 @@
++/^            else:/i \
++            elif data.dtype.kind == "u" and (unsigned == "false" or unsigned is False):\
++                # hack: treat unsigned data with _Unsigned=False as signed\
++                signed_dtype = np.dtype("i%s" % data.dtype.itemsize)\
++                transform = partial(np.asarray, dtype=signed_dtype)\
++                data = lazy_elemwise_func(data, transform, signed_dtype)\
++                if "_FillValue" in attrs:\
++                    new_fill = signed_dtype.type(attrs["_FillValue"])\
++                    attrs["_FillValue"] = new_fill
++EOF && sed -i -f patch.sed xarray/coding/variables.py && rm patch.sed
+diff --git a/xarray/coding/variables.py b/xarray/coding/variables.py
+index b035ff82..3ea113cf 100644
+--- a/xarray/coding/variables.py
++++ b/xarray/coding/variables.py
+@@ -316,6 +316,14 @@ class UnsignedIntegerCoder(VariableCoder):
+                     if "_FillValue" in attrs:
+                         new_fill = unsigned_dtype.type(attrs["_FillValue"])
+                         attrs["_FillValue"] = new_fill
++            elif data.dtype.kind == "u" and (unsigned == "false" or unsigned is False):
++                # hack: treat unsigned data with _Unsigned=False as signed
++                signed_dtype = np.dtype("i%s" % data.dtype.itemsize)
++                transform = partial(np.asarray, dtype=signed_dtype)
++                data = lazy_elemwise_func(data, transform, signed_dtype)
++                if "_FillValue" in attrs:
++                    new_fill = signed_dtype.type(attrs["_FillValue"])
++                    attrs["_FillValue"] = new_fill
+             else:
+                 warnings.warn(
+                     "variable %r has _Unsigned attribute but is not "

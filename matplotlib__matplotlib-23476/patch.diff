@@ -1,0 +1,68 @@
+diff --git a/example_mac.py b/example_mac.py
+new file mode 100644
+index 0000000000..f202c8796d
+--- /dev/null
++++ b/example_mac.py
+@@ -0,0 +1,30 @@
++#!/usr/bin/env python3
++import sys; sys.path.insert(0, 'lib')
++import numpy as np
++import matplotlib
++import matplotlib.pyplot as plt
++import pickle
++import platform
++
++print(matplotlib.get_backend())
++print('Matplotlib ver:', matplotlib.__version__)
++print('Platform:', platform.platform())
++print('System:', platform.system())
++print('Release:', platform.release())
++print('Python ver:', platform.python_version())
++
++def dump_load_get_dpi(fig):
++    with open('sinus.pickle','wb') as file:
++        pickle.dump(fig, file)
++    with open('sinus.pickle', 'rb') as blob:
++        fig2 = pickle.load(blob)
++    return fig2, fig2.dpi
++
++def run():
++    fig = plt.figure(dpi=200)
++    for i in range(22):
++        print(f'{i}: {fig.dpi}')
++        fig, dpi = dump_load_get_dpi(fig)
++
++if __name__ == '__main__':
++    run()
+diff --git a/lib/matplotlib/backends/backend_macosx.py b/lib/matplotlib/backends/backend_macosx.py
+index 700d1d4c58..01b6a98a2b 100644
+--- a/lib/matplotlib/backends/backend_macosx.py
++++ b/lib/matplotlib/backends/backend_macosx.py
+@@ -39,6 +39,10 @@ class FigureCanvasMac(FigureCanvasAgg, _macosx.FigureCanvas, FigureCanvasBase):
+         super().__init__(figure=figure)
+         self._draw_pending = False
+         self._is_drawing = False
++        # correct DPI doubling on unpickle for macosx
++        if getattr(self.figure, '_macosx_restored', False):
++            self.figure.set_dpi(self.figure.dpi / self.device_pixel_ratio)
++            del self.figure._macosx_restored
+ 
+     def draw(self):
+         """Render the figure and update the macosx canvas."""
+diff --git a/lib/matplotlib/figure.py b/lib/matplotlib/figure.py
+index c55864243a..c881ddb016 100644
+--- a/lib/matplotlib/figure.py
++++ b/lib/matplotlib/figure.py
+@@ -3042,6 +3042,8 @@ class Figure(FigureBase):
+                 f"is unlikely to function correctly.")
+ 
+         self.__dict__ = state
++        # mark macosx restored figures to correct DPI on unpickle
++        self._macosx_restored = True
+ 
+         # re-initialise some of the unstored state information
+         FigureCanvasBase(self)  # Set self.canvas.
+diff --git a/sinus.pickle b/sinus.pickle
+new file mode 100644
+index 0000000000..007203bb13
+Binary files /dev/null and b/sinus.pickle differ

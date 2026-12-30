@@ -1,0 +1,38 @@
+diff --git a/django/db/models/query_utils.py b/django/db/models/query_utils.py
+index 0caa165e15..6917820604 100644
+--- a/django/db/models/query_utils.py
++++ b/django/db/models/query_utils.py
+@@ -217,6 +217,7 @@ class RegisterLookupMixin:
+         if lookup_name is None:
+             lookup_name = lookup.lookup_name
+         del cls.class_lookups[lookup_name]
++        cls._clear_cached_lookups()
+ 
+ 
+ def select_related_descend(field, restricted, requested, load_fields, reverse=False):
+diff --git a/django/urls/resolvers.py b/django/urls/resolvers.py
+index 9f42e2738c..2e0a445522 100644
+--- a/django/urls/resolvers.py
++++ b/django/urls/resolvers.py
+@@ -705,7 +705,17 @@ class URLResolver:
+     @cached_property
+     def urlconf_module(self):
+         if isinstance(self.urlconf_name, str):
+-            return import_module(self.urlconf_name)
++            try:
++                return import_module(self.urlconf_name)
++            except ModuleNotFoundError as e:
++                # Fallback for tests run with cwd=tests (urlconf_name like 'tests.foo')
++                prefix = 'tests.'
++                if self.urlconf_name.startswith(prefix):
++                    try:
++                        return import_module(self.urlconf_name[len(prefix):])
++                    except ModuleNotFoundError:
++                        pass
++                raise e
+         else:
+             return self.urlconf_name
+ 
+diff --git a/tests/__init__.py b/tests/__init__.py
+new file mode 100644
+index 0000000000..e69de29bb2

@@ -1,0 +1,14 @@
+diff --git a/lib/matplotlib/text.py b/lib/matplotlib/text.py
+index d4922fc517..ae24aadc58 100644
+--- a/lib/matplotlib/text.py
++++ b/lib/matplotlib/text.py
+@@ -1456,6 +1456,9 @@ class _AnnotationBase:
+                  xycoords='data',
+                  annotation_clip=None):
+ 
++        # Copy mutable sequences/arrays to prevent later modification
++        if hasattr(xy, "copy"):
++            xy = xy.copy()
+         self.xy = xy
+         self.xycoords = xycoords
+         self.set_annotation_clip(annotation_clip)

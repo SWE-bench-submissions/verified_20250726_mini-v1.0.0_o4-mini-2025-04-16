@@ -1,0 +1,68 @@
+diff --git a/a.py b/a.py
+new file mode 100644
+index 000000000..0df881939
+--- /dev/null
++++ b/a.py
+@@ -0,0 +1,7 @@
++"""Docstring."""
++
++import abc
++from abc import ABC
++
++X = ...  # type: abc.ABC
++Y = ...  # type: ABC
+diff --git a/fix.sed b/fix.sed
+new file mode 100644
+index 000000000..80a1c6dcc
+--- /dev/null
++++ b/fix.sed
+@@ -0,0 +1,16 @@
++/assert len(self\\._to_consume) == 1/,/not_consumed = self\\._to_consume\\.pop()/ {
++    /assert len(self\\._to_consume) == 1/b
++    /not_consumed = self\\._to_consume\\.pop()/b
++    d
++}
++/assert len(self\\._to_consume) == 1/a\\
++        # consume names used in type comments to avoid unused-import false positives\\
++        for assign in node.nodes_of_class(astroid.Assign):\\
++            type_comment = getattr(assign, "type_comment", None)\\
++            if type_comment:\\
++                for part in re.findall(r'\\b[a-zA-Z_]\\w*(?:\\.[a-zA-Z_]\\w*)*\\b', type_comment):\\
++                    name = part.split(".", 1)[0]\\
++                    consumer = self._to_consume[-1]\\
++                    if name in consumer.to_consume:\\
++                        consumer.mark_as_consumed(name, assign)\\
++        self._check_metaclasses(node)
+diff --git a/pylint/checkers/variables.py b/pylint/checkers/variables.py
+index 3ddafd599..a2f39b1d4 100644
+--- a/pylint/checkers/variables.py
++++ b/pylint/checkers/variables.py
+@@ -743,8 +743,18 @@ class VariablesChecker(BaseChecker):
+     def leave_module(self, node):
+         """leave module: check globals"""
+         assert len(self._to_consume) == 1
+-
+         self._check_metaclasses(node)
++        # consume names used in type comments to avoid unused-import false positives
++        for assign in node.nodes_of_class(astroid.Assign):
++            type_comment = getattr(assign, "type_comment", None)
++            if type_comment:
++                for part in re.findall(r'\b[a-zA-Z_]\w*(?:\.[a-zA-Z_]\w*)*\b', type_comment):
++                    name = part.split(".", 1)[0]
++                    consumer = self._to_consume[-1]
++                    if name in consumer.to_consume:
++                        consumer.mark_as_consumed(name, assign)
++        self._check_metaclasses(node)
++
+         not_consumed = self._to_consume.pop().to_consume
+         # attempt to check for __all__ if defined
+         if "__all__" in node.locals:
+@@ -848,8 +858,6 @@ class VariablesChecker(BaseChecker):
+ 
+     def leave_functiondef(self, node):
+         """leave function: check function's locals are consumed"""
+-        self._check_metaclasses(node)
+-
+         if node.type_comment_returns:
+             self._store_type_annotation_node(node.type_comment_returns)
+         if node.type_comment_args:

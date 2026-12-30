@@ -1,0 +1,28 @@
+diff --git a/src/_pytest/logging.py b/src/_pytest/logging.py
+index a4f4214b1..cbc0983d4 100644
+--- a/src/_pytest/logging.py
++++ b/src/_pytest/logging.py
+@@ -440,6 +440,7 @@ class LogCaptureFixture:
+ 
+     def clear(self) -> None:
+         """Reset the list of log records and the captured log text."""
++        self._item.stash[caplog_records_key].clear()
+         self.handler.reset()
+ 
+     def set_level(self, level: Union[int, str], logger: Optional[str] = None) -> None:
+diff --git a/test_caplog_clear.py b/test_caplog_clear.py
+new file mode 100644
+index 000000000..2f3602312
+--- /dev/null
++++ b/test_caplog_clear.py
+@@ -0,0 +1,10 @@
++import logging
++
++def test_caplog_clear(caplog):
++    def verify_consistency():
++        assert caplog.get_records("call") == caplog.records
++    verify_consistency()
++    logging.warning("test")
++    verify_consistency()
++    caplog.clear()
++    verify_consistency()

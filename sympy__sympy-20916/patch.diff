@@ -1,0 +1,13 @@
+diff --git a/sympy/printing/pretty/pretty_symbology.py b/sympy/printing/pretty/pretty_symbology.py
+index 3f7c4a2dc7..d3cf13c26b 100644
+--- a/sympy/printing/pretty/pretty_symbology.py
++++ b/sympy/printing/pretty/pretty_symbology.py
+@@ -165,7 +165,7 @@ def xstr(*args):
+ # SUBSCRIPT & SUPERSCRIPT
+ LSUB = lambda letter: U('LATIN SUBSCRIPT SMALL LETTER %s' % letter.upper())
+ GSUB = lambda letter: U('GREEK SUBSCRIPT SMALL LETTER %s' % letter.upper())
+-DSUB = lambda digit:  U('SUBSCRIPT %s' % digit_2txt[digit])
++DSUB = lambda digit: chr(0x2080 + int(digit))
+ SSUB = lambda symb:   U('SUBSCRIPT %s' % symb_2txt[symb])
+ 
+ LSUP = lambda letter: U('SUPERSCRIPT LATIN SMALL LETTER %s' % letter.upper())

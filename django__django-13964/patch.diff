@@ -1,0 +1,64 @@
+diff --git a/django/db/models/fields/related.py b/django/db/models/fields/related.py
+index 899ae8efe8..2ca65c9b1c 100644
+--- a/django/db/models/fields/related.py
++++ b/django/db/models/fields/related.py
+@@ -790,6 +790,19 @@ class ForeignKey(ForeignObject):
+         'invalid': _('%(model)s instance with %(field)s %(value)r does not exist.')
+     }
+     description = _("Foreign Key (type determined by related field)")
++    def pre_save(self, model_instance, add):
++        """
++        Before saving the model, ensure the FK attribute is updated from
++        the cached related instance if available (handles non-auto PKs).
++        """
++        cache_name = self.remote_field.get_cache_name()
++        related_obj = getattr(model_instance, cache_name, None)
++        if related_obj is not None:
++            # Use the related object's primary key for the FK field.
++            pk_val = getattr(related_obj, self.target_field.attname)
++            setattr(model_instance, self.attname, pk_val)
++        return getattr(model_instance, self.attname)
++
+ 
+     def __init__(self, to, on_delete, related_name=None, related_query_name=None,
+                  limit_choices_to=None, parent_link=False, to_field=None,
+@@ -1043,6 +1056,19 @@ class OneToOneField(ForeignKey):
+     rel_class = OneToOneRel
+ 
+     description = _("One-to-one relationship")
++    def pre_save(self, model_instance, add):
++        """
++        Before saving the model, ensure the FK attribute is updated from
++        the cached related instance if available (handles non-auto PKs).
++        """
++        cache_name = self.remote_field.get_cache_name()
++        related_obj = getattr(model_instance, cache_name, None)
++        if related_obj is not None:
++            # Use the related object's primary key for the FK field.
++            pk_val = getattr(related_obj, self.target_field.attname)
++            setattr(model_instance, self.attname, pk_val)
++        return getattr(model_instance, self.attname)
++
+ 
+     def __init__(self, to, on_delete, to_field=None, **kwargs):
+         kwargs['unique'] = True
+@@ -1140,6 +1166,19 @@ class ManyToManyField(RelatedField):
+     rel_class = ManyToManyRel
+ 
+     description = _("Many-to-many relationship")
++    def pre_save(self, model_instance, add):
++        """
++        Before saving the model, ensure the FK attribute is updated from
++        the cached related instance if available (handles non-auto PKs).
++        """
++        cache_name = self.remote_field.get_cache_name()
++        related_obj = getattr(model_instance, cache_name, None)
++        if related_obj is not None:
++            # Use the related object's primary key for the FK field.
++            pk_val = getattr(related_obj, self.target_field.attname)
++            setattr(model_instance, self.attname, pk_val)
++        return getattr(model_instance, self.attname)
++
+ 
+     def __init__(self, to, related_name=None, related_query_name=None,
+                  limit_choices_to=None, symmetrical=None, through=None,

@@ -1,0 +1,39 @@
+diff --git a/django/template/defaultfilters.py b/django/template/defaultfilters.py
+index 7a5b28d159..21712bb3c9 100644
+--- a/django/template/defaultfilters.py
++++ b/django/template/defaultfilters.py
+@@ -138,6 +138,7 @@ def floatformat(text, arg=-1):
+     """
+     force_grouping = False
+     use_l10n = True
++    use_l10n = True
+     if isinstance(arg, str):
+         last_char = arg[-1]
+         if arg[-2:] in {"gu", "ug"}:
+@@ -150,14 +151,19 @@ def floatformat(text, arg=-1):
+         elif last_char == "u":
+             use_l10n = False
+             arg = arg[:-1] or -1
+-    try:
+-        input_val = repr(text)
+-        d = Decimal(input_val)
+-    except InvalidOperation:
++    # Decimal conversion preserving precision
++    if isinstance(text, Decimal):
++        input_val = str(text)
++        d = text
++    else:
+         try:
+-            d = Decimal(str(float(text)))
+-        except (ValueError, InvalidOperation, TypeError):
+-            return ""
++            input_val = repr(text)
++            d = Decimal(input_val)
++        except InvalidOperation:
++            try:
++                d = Decimal(str(float(text)))
++            except (ValueError, InvalidOperation, TypeError):
++                return ""
+     try:
+         p = int(arg)
+     except ValueError:

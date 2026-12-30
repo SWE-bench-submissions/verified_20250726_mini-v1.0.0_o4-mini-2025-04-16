@@ -1,0 +1,18 @@
+diff --git a/seaborn/_core/scales.py b/seaborn/_core/scales.py
+index 55874bf2..99eabf3e 100644
+--- a/seaborn/_core/scales.py
++++ b/seaborn/_core/scales.py
+@@ -379,6 +379,13 @@ class ContinuousBase(Scale):
+             locs = axis.major.locator()
+             locs = locs[(vmin <= locs) & (locs <= vmax)]
+             labels = axis.major.formatter.format_ticks(locs)
++            formatter = axis.major.formatter
++            try:
++                offset = formatter.get_offset()
++            except AttributeError:
++                offset = getattr(formatter, "offset", "")
++            if offset:
++                labels = [lab + offset for lab in labels]
+             new._legend = list(locs), list(labels)
+ 
+         return new

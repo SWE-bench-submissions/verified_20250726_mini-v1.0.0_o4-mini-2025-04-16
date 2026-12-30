@@ -1,0 +1,31 @@
+diff --git a/django/db/models/aggregates.py b/django/db/models/aggregates.py
+index 8c4eae7906..1cf4284611 100644
+--- a/django/db/models/aggregates.py
++++ b/django/db/models/aggregates.py
+@@ -65,7 +65,9 @@ class Aggregate(Func):
+         if hasattr(default, 'resolve_expression'):
+             default = default.resolve_expression(query, allow_joins, reuse, summarize)
+         c.default = None  # Reset the default argument before wrapping.
+-        return Coalesce(c, default, output_field=c._output_field_or_none)
++        wrapped = Coalesce(c, default, output_field=c._output_field_or_none)
++        wrapped.is_summary = True
++        return wrapped
+ 
+     @property
+     def default_alias(self):
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index e3fdea6f3a..27c6481dcd 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -476,8 +476,9 @@ class Query(BaseExpression):
+                 if expression.is_summary:
+                     expression, col_cnt = inner_query.rewrite_cols(expression, col_cnt)
+                     outer_query.annotations[alias] = expression.relabeled_clone(relabels)
+-                    del inner_query.annotations[alias]
+-                    annotation_select_mask.remove(alias)
++1outer_query.append_annotation_mask([alias])
++1del inner_query.annotations[alias]
++1annotation_select_mask.remove(alias)
+                 # Make sure the annotation_select wont use cached results.
+                 inner_query.set_annotation_mask(inner_query.annotation_select_mask)
+             if inner_query.select == () and not inner_query.default_cols and not inner_query.annotation_select_mask:

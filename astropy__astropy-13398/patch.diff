@@ -1,0 +1,135 @@
+diff --git a/astropy/convolution/convolve.py b/astropy/convolution/convolve.py
+index 0d9b257551..946e7101c2 100644
+--- a/astropy/convolution/convolve.py
++++ b/astropy/convolution/convolve.py
+@@ -684,7 +684,7 @@ def convolve_fft(array, kernel, boundary='fill', fill_value=0.,
+     arrayshape = array.shape
+     kernshape = kernel.shape
+ 
+-    array_size_B = (np.product(arrayshape, dtype=np.int64) *
++    array_size_B = (np.prod(arrayshape, dtype=np.int64) *
+                     np.dtype(complex_dtype).itemsize) * u.byte
+     if array_size_B > 1 * u.GB and not allow_huge:
+         raise ValueError(f"Size Error: Arrays will be {human_file_size(array_size_B)}.  "
+@@ -777,7 +777,7 @@ def convolve_fft(array, kernel, boundary='fill', fill_value=0.,
+         newshape = _next_fast_lengths(newshape)
+ 
+     # perform a second check after padding
+-    array_size_C = (np.product(newshape, dtype=np.int64) *
++    array_size_C = (np.prod(newshape, dtype=np.int64) *
+                     np.dtype(complex_dtype).itemsize) * u.byte
+     if array_size_C > 1 * u.GB and not allow_huge:
+         raise ValueError(f"Size Error: Arrays will be {human_file_size(array_size_C)}.  "
+@@ -789,12 +789,12 @@ def convolve_fft(array, kernel, boundary='fill', fill_value=0.,
+     #         (kernel*array)fft +
+     #         optional(weight image + weight_fft + weight_ifft) +
+     #         optional(returned_fft))
+-    # total_memory_used_GB = (np.product(newshape)*np.dtype(complex_dtype).itemsize
++    # total_memory_used_GB = (np.prod(newshape)*np.dtype(complex_dtype).itemsize
+     #                        * (5 + 3*((interpolate_nan or ) and kernel_is_normalized))
+     #                        + (1 + (not return_fft)) *
+-    #                          np.product(arrayshape)*np.dtype(complex_dtype).itemsize
+-    #                        + np.product(arrayshape)*np.dtype(bool).itemsize
+-    #                        + np.product(kernshape)*np.dtype(bool).itemsize)
++    #                          np.prod(arrayshape)*np.dtype(complex_dtype).itemsize
++    #                        + np.prod(arrayshape)*np.dtype(bool).itemsize
++    #                        + np.prod(kernshape)*np.dtype(bool).itemsize)
+     #                        ) / 1024.**3
+ 
+     # separate each dimension by the padding size...  this is to determine the
+diff --git a/astropy/convolution/utils.py b/astropy/convolution/utils.py
+index c6f2332c45..33d0c16c7a 100644
+--- a/astropy/convolution/utils.py
++++ b/astropy/convolution/utils.py
+@@ -159,12 +159,14 @@ def discretize_model(model, x_range, y_range=None, mode='center', factor=10):
+     if ndim > 2:
+         raise ValueError('discretize_model only supports 1-d and 2-d models.')
+ 
+-    if not float(np.diff(x_range)).is_integer():
++    dx = np.diff(x_range)
++    if dx.size != 1 or not float(dx[0]).is_integer():
+         raise ValueError("The difference between the upper and lower limit of"
+                          " 'x_range' must be a whole number.")
+ 
+     if y_range:
+-        if not float(np.diff(y_range)).is_integer():
++        dy = np.diff(y_range)
++        if dy.size != 1 or not float(dy[0]).is_integer():
+             raise ValueError("The difference between the upper and lower limit of"
+                              " 'y_range' must be a whole number.")
+ 
+diff --git a/astropy/coordinates/builtin_frames/__init__.py b/astropy/coordinates/builtin_frames/__init__.py
+index 6fd688c285..17b524478e 100644
+--- a/astropy/coordinates/builtin_frames/__init__.py
++++ b/astropy/coordinates/builtin_frames/__init__.py
+@@ -48,6 +48,7 @@ from . import supergalactic_transforms
+ from . import icrs_cirs_transforms
+ from . import cirs_observed_transforms
+ from . import icrs_observed_transforms
++from . import itrs_observed_transforms
+ from . import intermediate_rotation_transforms
+ from . import ecliptic_transforms
+ 
+diff --git a/astropy/coordinates/builtin_frames/itrs_observed_transforms.py b/astropy/coordinates/builtin_frames/itrs_observed_transforms.py
+new file mode 100644
+index 0000000000..6c817a239b
+--- /dev/null
++++ b/astropy/coordinates/builtin_frames/itrs_observed_transforms.py
+@@ -0,0 +1,46 @@
++# Licensed under a 3-clause BSD style license - see LICENSE.rst
++"""
++Contains the transformation functions for direct ITRS <-> AltAz and HADec,
++staying entirely within the ITRS frame without geocentric aberration.
++"""
++import numpy as np
++
++from astropy import units as u
++from astropy.coordinates.matrix_utilities import rotation_matrix, matrix_transpose
++from astropy.coordinates.baseframe import frame_transform_graph
++from astropy.coordinates.transformations import FunctionTransformWithFiniteDifference
++
++from .altaz import AltAz
++from .hadec import HADec
++from .itrs import ITRS
++
++def _itrs_to_observed_mat(observed_frame):
++    lon, lat, _ = observed_frame.location.to_geodetic('WGS84')
++    elong = lon.to_value(u.radian)
++    elat = lat.to_value(u.radian)
++    if isinstance(observed_frame, AltAz):
++        m = np.eye(3)
++        m[0, 0] = -1.0
++        return (m
++                @ rotation_matrix((np.pi/2 - elat) * u.radian, 'y')
++                @ rotation_matrix(elong * u.radian, 'z'))
++    else:
++        m = np.eye(3)
++        m[1, 1] = -1.0
++        return m @ rotation_matrix(elong * u.radian, 'z')
++
++@frame_transform_graph.transform(FunctionTransformWithFiniteDifference, ITRS, AltAz)
++@frame_transform_graph.transform(FunctionTransformWithFiniteDifference, ITRS, HADec)
++def itrs_to_observed(itrs_coo, observed_frame):
++    # topocentric ITRS vector (treat ITRS as time-invariant)
++    topo = itrs_coo.cartesian - observed_frame.location.get_itrs().cartesian
++    rep = topo.transform(_itrs_to_observed_mat(observed_frame))
++    return observed_frame.realize_frame(rep)
++
++@frame_transform_graph.transform(FunctionTransformWithFiniteDifference, AltAz, ITRS)
++@frame_transform_graph.transform(FunctionTransformWithFiniteDifference, HADec, ITRS)
++def observed_to_itrs(observed_coo, itrs_frame):
++    mat = _itrs_to_observed_mat(observed_coo)
++    topo = observed_coo.cartesian.transform(matrix_transpose(mat))
++    rep = topo + observed_coo.location.get_itrs().cartesian
++    return itrs_frame.realize_frame(rep)
+diff --git a/pyproject.toml b/pyproject.toml
+index 7a3b85fc92..83f08ed124 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["setuptools",
++requires = ["setuptools==68.0.0",
+             "setuptools_scm>=6.2",
+             "wheel",
+             "cython==0.29.30",

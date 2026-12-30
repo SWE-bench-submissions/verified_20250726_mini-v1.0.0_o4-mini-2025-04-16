@@ -1,0 +1,46 @@
+diff --git a/repro.py b/repro.py
+new file mode 100644
+index 00000000..f7fe60ad
+--- /dev/null
++++ b/repro.py
+@@ -0,0 +1,10 @@
++import xarray as xr
++import numpy as np
++
++my_data = xr.DataArray(np.arange(1,10), dims="x")
++result1 = my_data.rolling(x=3, center=True).mean().values
++result2 = np.array([window.mean().values.item() if np.ndim(window.values) == 0 else np.nan
++                    for label, window in my_data.rolling(x=3, center=True)])
++print("result1:", result1)
++print("result2:", result2)
++EOF && python3 repro.py
+diff --git a/xarray/core/rolling.py b/xarray/core/rolling.py
+index aef290f6..d9429a7c 100644
+--- a/xarray/core/rolling.py
++++ b/xarray/core/rolling.py
+@@ -270,10 +270,21 @@ class DataArrayRolling(Rolling["DataArray"]):
+     def __iter__(self) -> Iterator[tuple[RollingKey, DataArray]]:
+         if self.ndim > 1:
+             raise ValueError("__iter__ is only supported for 1d-rolling")
+-        stops = np.arange(1, len(self.window_labels) + 1)
+-        starts = stops - int(self.window[0])
+-        starts[: int(self.window[0])] = 0
+-        for (label, start, stop) in zip(self.window_labels, starts, stops):
++        # compute window slice indices, honoring center if requested
++        n = len(self.window_labels)
++        w = int(self.window[0])
++        for idx, label in enumerate(self.window_labels):
++            if self.center[0]:
++                half = (w - 1) // 2
++                start_raw = idx - half
++                stop_raw = start_raw + w
++            else:
++                # non-centered: trailing window
++                start_raw = idx - (w - 1)
++                stop_raw = idx + 1
++            # clip indices to valid range
++            start = max(start_raw, 0)
++            stop = min(stop_raw, n)
+             window = self.obj.isel({self.dim[0]: slice(start, stop)})
+ 
+             counts = window.count(dim=self.dim[0])

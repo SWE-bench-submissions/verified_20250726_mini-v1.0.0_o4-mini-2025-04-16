@@ -1,0 +1,92 @@
+diff --git a/bug_test.py b/bug_test.py
+new file mode 100644
+index 0000000000..4a79640dc1
+--- /dev/null
++++ b/bug_test.py
+@@ -0,0 +1,55 @@
++import sys
++import django
++from django.conf import settings
++
++settings.configure(
++    INSTALLED_APPS=['__main__'],
++    DATABASES={'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': ':memory:'}},
++)
++django.setup()
++
++from django.db import models, connection
++from django import forms
++
++class ArticleManager(models.Manager):
++    def get_queryset(self):
++        return super().get_queryset().filter(archived=False)
++
++class Article(models.Model):
++    title = models.CharField(max_length=100)
++    archived = models.BooleanField(default=False)
++    objects = ArticleManager()
++
++class FavoriteArticle(models.Model):
++    article = models.ForeignKey(Article, on_delete=models.CASCADE)
++
++with connection.schema_editor() as schema:
++    schema.create_model(Article)
++    schema.create_model(FavoriteArticle)
++
++# Create one published and one archived article.
++Article.objects.create(title='published', archived=False)
++Article._base_manager.create(title='old', archived=True)
++
++class FavoriteArticleForm(forms.ModelForm):
++    class Meta:
++        model = FavoriteArticle
++        fields = '__all__'
++    def __init__(self, *args, **kwargs):
++        super().__init__(*args, **kwargs)
++        self.fields['article'].queryset = Article._base_manager.all()
++
++# Test archived article validation (should now succeed).
++form_archived = FavoriteArticleForm(data={'article': '2'})
++if not form_archived.is_valid():
++    print('Archived article validation failed:', form_archived.errors)
++    sys.exit(1)
++
++# Test published article validation.
++form_published = FavoriteArticleForm(data={'article': '1'})
++if not form_published.is_valid():
++    print('Published article validation failed:', form_published.errors)
++    sys.exit(1)
++
++print('OK')
++EOF && python3 bug_test.py
+diff --git a/django/db/models/fields/related.py b/django/db/models/fields/related.py
+index d517d7269b..0f0a5d982b 100644
+--- a/django/db/models/fields/related.py
++++ b/django/db/models/fields/related.py
+@@ -914,7 +914,7 @@ class ForeignKey(ForeignObject):
+             return
+ 
+         using = router.db_for_read(self.remote_field.model, instance=model_instance)
+-        qs = self.remote_field.model._default_manager.using(using).filter(
++        qs = self.remote_field.model._base_manager.using(using).filter(
+             **{self.remote_field.field_name: value}
+         )
+         qs = qs.complex_filter(self.get_limit_choices_to())
+@@ -984,7 +984,7 @@ class ForeignKey(ForeignObject):
+                              (self.name, self.remote_field.model))
+         return super().formfield(**{
+             'form_class': forms.ModelChoiceField,
+-            'queryset': self.remote_field.model._default_manager.using(using),
++            'queryset': self.remote_field.model._base_manager.using(using),
+             'to_field_name': self.remote_field.field_name,
+             **kwargs,
+             'blank': self.blank,
+@@ -1668,7 +1668,7 @@ class ManyToManyField(RelatedField):
+     def formfield(self, *, using=None, **kwargs):
+         defaults = {
+             'form_class': forms.ModelMultipleChoiceField,
+-            'queryset': self.remote_field.model._default_manager.using(using),
++            'queryset': self.remote_field.model._base_manager.using(using),
+             **kwargs,
+         }
+         # If initial is passed in, it's a list of related objects, but the

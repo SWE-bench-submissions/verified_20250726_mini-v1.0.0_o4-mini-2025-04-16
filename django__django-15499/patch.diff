@@ -1,0 +1,44 @@
+diff --git a/django/db/migrations/operations/models.py b/django/db/migrations/operations/models.py
+index 90fc31bee5..3bead2b234 100644
+--- a/django/db/migrations/operations/models.py
++++ b/django/db/migrations/operations/models.py
+@@ -188,6 +188,19 @@ class CreateModel(ModelOperation):
+             ]
+         elif (
+             isinstance(operation, AlterOrderWithRespectTo)
++        elif (
++            isinstance(operation, AlterModelManagers)
++            and self.name_lower == operation.name_lower
++        ):
++            return [
++                CreateModel(
++                    self.name,
++                    fields=self.fields,
++                    options=self.options,
++                    bases=self.bases,
++                    managers=operation.managers,
++                ),
++            ]
+             and self.name_lower == operation.name_lower
+         ):
+             return [
+@@ -607,6 +620,19 @@ class AlterIndexTogether(AlterTogetherOptionOperation):
+ 
+ 
+ class AlterOrderWithRespectTo(ModelOptionOperation):
++        elif (
++            isinstance(operation, AlterModelManagers)
++            and self.name_lower == operation.name_lower
++        ):
++            return [
++                CreateModel(
++                    self.name,
++                    fields=self.fields,
++                    options=self.options,
++                    bases=self.bases,
++                    managers=operation.managers,
++                ),
++            ]
+     """Represent a change with the order_with_respect_to option."""
+ 
+     option_name = "order_with_respect_to"

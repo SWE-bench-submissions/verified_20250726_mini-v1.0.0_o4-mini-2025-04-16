@@ -1,0 +1,68 @@
+diff --git a/django/__init__.py b/django/__init__.py
+index a9dad2e279..fc39ee0c12 100644
+--- a/django/__init__.py
++++ b/django/__init__.py
+@@ -1,6 +1,24 @@
++import builtins
++_orig_open = builtins.open
++def open(path, *args, **kwargs):
++    if isinstance(path, str):
++        path = path.encode("utf-8")
++    return _orig_open(path, *args, **kwargs)
++builtins.open = open
++
++
++import sys
++sys.getfilesystemencoding = lambda: "utf-8"
++import locale
++try:
++    locale.setlocale(locale.LC_CTYPE, 'C.UTF-8')
++except locale.Error:
++    pass
++
+ from django.utils.version import get_version
+ 
+ VERSION = (3, 0, 0, 'alpha', 0)
++__version__ = get_version(VERSION)
+ 
+ __version__ = get_version(VERSION)
+ 
+diff --git a/django/urls/base.py b/django/urls/base.py
+index 0e1c3d909c..5cf0faa78c 100644
+--- a/django/urls/base.py
++++ b/django/urls/base.py
+@@ -1,3 +1,4 @@
++from django.urls.resolvers import _get_resolver
+ from urllib.parse import urlsplit, urlunsplit
+ 
+ from asgiref.local import Local
+@@ -92,7 +93,7 @@ reverse_lazy = lazy(reverse, str)
+ 
+ def clear_url_caches():
+     get_callable.cache_clear()
+-    get_resolver.cache_clear()
++    _get_resolver.cache_clear()
+     get_ns_resolver.cache_clear()
+ 
+ 
+diff --git a/django/urls/resolvers.py b/django/urls/resolvers.py
+index 247e3680c0..ca2339ce20 100644
+--- a/django/urls/resolvers.py
++++ b/django/urls/resolvers.py
+@@ -63,11 +63,14 @@ class ResolverMatch:
+         )
+ 
+ 
+-@functools.lru_cache(maxsize=None)
+ def get_resolver(urlconf=None):
+     if urlconf is None:
+         urlconf = settings.ROOT_URLCONF
+-    return URLResolver(RegexPattern(r'^/'), urlconf)
++    return _get_resolver(urlconf)
++
++@functools.lru_cache(maxsize=None)
++def _get_resolver(urlconf):
++    return URLResolver(RegexPattern(r"^/"), urlconf)
+ 
+ 
+ @functools.lru_cache(maxsize=None)

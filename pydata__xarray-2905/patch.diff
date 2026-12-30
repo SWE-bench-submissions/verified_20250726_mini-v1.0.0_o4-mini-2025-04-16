@@ -1,0 +1,33 @@
+diff --git a/run_example.py b/run_example.py
+new file mode 100644
+index 00000000..a7983109
+--- /dev/null
++++ b/run_example.py
+@@ -0,0 +1,12 @@
++import xarray as xr
++
++good_indexed, bad_indexed = xr.DataArray([None]), xr.DataArray([None])
++
++class HasValues(object):
++    values = 5
++
++good_indexed.loc[{'dim_0': 0}] = set()
++bad_indexed.loc[{'dim_0': 0}] = HasValues()
++
++print(good_indexed.values, type(good_indexed.values[0]))
++print(bad_indexed.values, type(bad_indexed.values[0]))
+diff --git a/xarray/core/variable.py b/xarray/core/variable.py
+index 45553eb9..9025a3e7 100644
+--- a/xarray/core/variable.py
++++ b/xarray/core/variable.py
+@@ -218,7 +218,9 @@ def as_compatible_data(data, fastpath=False):
+         data = np.timedelta64(getattr(data, "value", data), "ns")
+ 
+     # we don't want nested self-described arrays
+-    data = getattr(data, "values", data)
++    # only unwrap pandas-like types
++    if isinstance(data, NON_NUMPY_SUPPORTED_ARRAY_TYPES):
++        data = data.values
+ 
+     if isinstance(data, np.ma.MaskedArray):
+         mask = np.ma.getmaskarray(data)

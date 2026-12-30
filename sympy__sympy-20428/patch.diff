@@ -1,0 +1,22 @@
+diff --git a/sympy/polys/polyclasses.py b/sympy/polys/polyclasses.py
+index 238a0f0b25..5d2da689ba 100644
+--- a/sympy/polys/polyclasses.py
++++ b/sympy/polys/polyclasses.py
+@@ -38,6 +38,7 @@ def _perify_factors(per, result, include):
+ 
+ from sympy.polys.densebasic import (
+     dmp_validate,
++    dmp_strip,
+     dup_normal, dmp_normal,
+     dup_convert, dmp_convert,
+     dmp_from_sympy,
+@@ -154,7 +155,9 @@ def __init__(self, rep, dom, lev=None, ring=None):
+                 rep = dmp_ground(dom.convert(rep), lev)
+         else:
+             rep, lev = dmp_validate(rep)
++            rep = dmp_strip(rep, lev)
+ 
++        rep = dmp_strip(rep, lev)
+         self.rep = rep
+         self.lev = lev
+         self.dom = dom

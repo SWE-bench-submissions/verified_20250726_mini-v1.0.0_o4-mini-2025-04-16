@@ -1,0 +1,59 @@
+diff --git a/django/conf/__init__.py b/django/conf/__init__.py
+index ec7efadf46..6d301c1b74 100644
+--- a/django/conf/__init__.py
++++ b/django/conf/__init__.py
+@@ -54,12 +54,8 @@ class LazySettings(LazyObject):
+         """
+         settings_module = os.environ.get(ENVIRONMENT_VARIABLE)
+         if not settings_module:
+-            desc = ("setting %s" % name) if name else "settings"
+-            raise ImproperlyConfigured(
+-                "Requested %s, but settings are not configured. "
+-                "You must either define the environment variable %s "
+-                "or call settings.configure() before accessing settings."
+-                % (desc, ENVIRONMENT_VARIABLE))
++            self.configure()
++            return
+ 
+         self._wrapped = Settings(settings_module)
+ 
+diff --git a/django/utils/functional.py b/django/utils/functional.py
+index 6d38f932f9..1868674a0e 100644
+--- a/django/utils/functional.py
++++ b/django/utils/functional.py
+@@ -302,6 +302,9 @@ class LazyObject:
+             self._setup()
+         return (unpickle_lazyobject, (self._wrapped,))
+ 
++    def __int__(self):
++        return int(self._wrapped)
++
+     def __copy__(self):
+         if self._wrapped is empty:
+             # If uninitialized, copy the wrapper. Use type(self), not
+@@ -323,6 +326,7 @@ class LazyObject:
+     __bytes__ = new_method_proxy(bytes)
+     __str__ = new_method_proxy(str)
+     __bool__ = new_method_proxy(bool)
++    __int__ = new_method_proxy(int)
+ 
+     # Introspection support
+     __dir__ = new_method_proxy(dir)
+@@ -383,17 +387,6 @@ class SimpleLazyObject(LazyObject):
+         else:
+             repr_attr = self._wrapped
+         return '<%s: %r>' % (type(self).__name__, repr_attr)
+-
+-    def __copy__(self):
+-        if self._wrapped is empty:
+-            # If uninitialized, copy the wrapper. Use SimpleLazyObject, not
+-            # self.__class__, because the latter is proxied.
+-            return SimpleLazyObject(self._setupfunc)
+-        else:
+-            # If initialized, return a copy of the wrapped object.
+-            return copy.copy(self._wrapped)
+-
+-    def __deepcopy__(self, memo):
+         if self._wrapped is empty:
+             # We have to use SimpleLazyObject, not self.__class__, because the
+             # latter is proxied.

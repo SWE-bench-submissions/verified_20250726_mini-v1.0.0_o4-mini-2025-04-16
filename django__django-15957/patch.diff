@@ -1,0 +1,196 @@
+diff --git a/django/db/models/fields/related_descriptors.py b/django/db/models/fields/related_descriptors.py
+index b192df4fbf..624297ce9b 100644
+--- a/django/db/models/fields/related_descriptors.py
++++ b/django/db/models/fields/related_descriptors.py
+@@ -122,7 +122,18 @@ class ForwardManyToOneDescriptor:
+         return self.field.remote_field.model._base_manager.db_manager(hints=hints).all()
+ 
+     def get_prefetch_queryset(self, instances, queryset=None):
+-        if queryset is None:
++        # Preserve slice limits
++            if queryset is not None:
++                low = queryset.query.low_mark
++                high = queryset.query.high_mark
++                qs_temp = queryset._chain()
++                if hasattr(qs_temp.query, 'clear_limits'):
++                    qs_temp.query.clear_limits()
++                else:
++                    qs_temp.query.low_mark = 0
++                    qs_temp.query.high_mark = None
++                queryset = qs_temp
++            else:
+             queryset = self.get_queryset()
+         queryset._add_hints(instance=instances[0])
+ 
+@@ -146,6 +157,9 @@ class ForwardManyToOneDescriptor:
+         else:
+             query = {"%s__in" % self.field.related_query_name(): instances}
+         queryset = queryset.filter(**query)
++            # Reapply slicing after filtering
++            if low or high is not None:
++                queryset = queryset[low:high]
+ 
+         # Since we're going to assign directly in the cache,
+         # we must manage the reverse relation cache manually.
+@@ -396,7 +410,18 @@ class ReverseOneToOneDescriptor:
+         return self.related.related_model._base_manager.db_manager(hints=hints).all()
+ 
+     def get_prefetch_queryset(self, instances, queryset=None):
+-        if queryset is None:
++        # Preserve slice limits
++            if queryset is not None:
++                low = queryset.query.low_mark
++                high = queryset.query.high_mark
++                qs_temp = queryset._chain()
++                if hasattr(qs_temp.query, 'clear_limits'):
++                    qs_temp.query.clear_limits()
++                else:
++                    qs_temp.query.low_mark = 0
++                    qs_temp.query.high_mark = None
++                queryset = qs_temp
++            else:
+             queryset = self.get_queryset()
+         queryset._add_hints(instance=instances[0])
+ 
+@@ -405,6 +430,9 @@ class ReverseOneToOneDescriptor:
+         instances_dict = {instance_attr(inst): inst for inst in instances}
+         query = {"%s__in" % self.related.field.name: instances}
+         queryset = queryset.filter(**query)
++            # Reapply slicing after filtering
++            if low or high is not None:
++                queryset = queryset[low:high]
+ 
+         # Since we're going to assign directly in the cache,
+         # we must manage the reverse relation cache manually.
+@@ -664,6 +692,9 @@ def create_reverse_many_to_one_manager(superclass, rel):
+                 queryset = queryset.using(self._db)
+             queryset._defer_next_filter = True
+             queryset = queryset.filter(**self.core_filters)
++            # Reapply slicing after filtering
++            if low or high is not None:
++                queryset = queryset[low:high]
+             for field in self.field.foreign_related_fields:
+                 val = getattr(self.instance, field.attname)
+                 if val is None or (val == "" and empty_strings_as_null):
+@@ -709,7 +740,18 @@ def create_reverse_many_to_one_manager(superclass, rel):
+                 return self._apply_rel_filters(queryset)
+ 
+         def get_prefetch_queryset(self, instances, queryset=None):
+-            if queryset is None:
++            # Preserve slice limits
++            if queryset is not None:
++                low = queryset.query.low_mark
++                high = queryset.query.high_mark
++                qs_temp = queryset._chain()
++                if hasattr(qs_temp.query, 'clear_limits'):
++                    qs_temp.query.clear_limits()
++                else:
++                    qs_temp.query.low_mark = 0
++                    qs_temp.query.high_mark = None
++                queryset = qs_temp
++            else:
+                 queryset = super().get_queryset()
+ 
+             queryset._add_hints(instance=instances[0])
+@@ -720,6 +762,9 @@ def create_reverse_many_to_one_manager(superclass, rel):
+             instances_dict = {instance_attr(inst): inst for inst in instances}
+             query = {"%s__in" % self.field.name: instances}
+             queryset = queryset.filter(**query)
++            # Reapply slicing after filtering
++            if low or high is not None:
++                queryset = queryset[low:high]
+ 
+             # Since we just bypassed this class' get_queryset(), we must manage
+             # the reverse relation manually.
+@@ -1045,7 +1090,18 @@ def create_forward_many_to_many_manager(superclass, rel, reverse):
+                 return self._apply_rel_filters(queryset)
+ 
+         def get_prefetch_queryset(self, instances, queryset=None):
+-            if queryset is None:
++            # Preserve slice limits
++            if queryset is not None:
++                low = queryset.query.low_mark
++                high = queryset.query.high_mark
++                qs_temp = queryset._chain()
++                if hasattr(qs_temp.query, 'clear_limits'):
++                    qs_temp.query.clear_limits()
++                else:
++                    qs_temp.query.low_mark = 0
++                    qs_temp.query.high_mark = None
++                queryset = qs_temp
++            else:
+                 queryset = super().get_queryset()
+ 
+             queryset._add_hints(instance=instances[0])
+diff --git a/django/db/models/query.py b/django/db/models/query.py
+index be0deb90b0..68e88c841a 100644
+--- a/django/db/models/query.py
++++ b/django/db/models/query.py
+@@ -2520,7 +2520,20 @@ def prefetch_one_level(instances, prefetcher, lookup, level):
+             else:
+                 manager = getattr(obj, to_attr)
+                 if leaf and lookup.queryset is not None:
+-                    qs = manager._apply_rel_filters(lookup.queryset)
++                    base_qs = lookup.queryset
++                    # Extract slice limits
++                    low = base_qs.query.low_mark
++                    high = base_qs.query.high_mark
++                    # Clone and clear limits
++                    unsliced = base_qs._chain()
++                    try:
++                        unsliced.query.clear_limits()
++                    except AttributeError:
++                        unsliced.query.low_mark = 0
++                        unsliced.query.high_mark = None
++                    filtered = manager._apply_rel_filters(unsliced)
++                    # Reapply slicing after filtering
++                    qs = filtered[low:high] if (low or high is not None) else filtered
+                 else:
+                     qs = manager.get_queryset()
+                 qs._result_cache = vals
+diff --git a/repro.py b/repro.py
+new file mode 100644
+index 0000000000..2c433e4fa8
+--- /dev/null
++++ b/repro.py
+@@ -0,0 +1,40 @@
++import django
++from django.conf import settings
++from django.db import models, connection
++from django.db.models import Prefetch
++
++# Configure Django
++settings.configure(
++    INSTALLED_APPS=['__main__'],
++    DATABASES={'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': ':memory:'}},
++)
++django.setup()
++
++# Define models
++class Category(models.Model):
++    name = models.CharField(max_length=100)
++    class Meta:
++        app_label = '__main__'
++
++class Post(models.Model):
++    category = models.ForeignKey(Category, related_name='post_set', on_delete=models.CASCADE)
++    title = models.CharField(max_length=100)
++    class Meta:
++        app_label = '__main__'
++
++# Create tables
++with connection.schema_editor() as editor:
++    editor.create_model(Category)
++    editor.create_model(Post)
++
++# Create data
++cats = [Category.objects.create(name=f'cat{i}') for i in range(3)]
++for cat in cats:
++    for j in range(5):
++        Post.objects.create(category=cat, title=f'post{j}')
++
++# Attempt sliced prefetch
++qs = Category.objects.prefetch_related(Prefetch('post_set', queryset=Post.objects.all()[:3], to_attr='example_posts'))
++for c in qs:
++    print(c.name, [p.title for p in c.example_posts])
++print("Success: No AssertionError")

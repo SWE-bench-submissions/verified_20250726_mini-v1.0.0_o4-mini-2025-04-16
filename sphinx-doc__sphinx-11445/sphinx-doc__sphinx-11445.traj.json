@@ -1,0 +1,229 @@
+{
+  "info": {
+    "exit_status": "Submitted",
+    "submission": "diff --git a/sphinx/util/rst.py b/sphinx/util/rst.py\nindex 7a1538325..d7a99ff4e 100644\n--- a/sphinx/util/rst.py\n+++ b/sphinx/util/rst.py\n@@ -25,7 +25,7 @@ except ImportError:\n \n logger = logging.getLogger(__name__)\n \n-docinfo_re = re.compile(':\\\\w+:.*?')\n+docinfo_re = re.compile(r\":\\\\w+:(?!`).*?\")\n symbols_re = re.compile(r'([!-\\-/:-@\\[-`{-~])')  # symbols without dot(0x2e)\n SECTIONING_CHARS = ['=', '-', '~']\n \ndiff --git a/tox.ini b/tox.ini\nindex 512aa5f74..84c8093a3 100644\n--- a/tox.ini\n+++ b/tox.ini\n@@ -24,7 +24,7 @@ setenv =\n     PYTHONWARNINGS = error\n     PYTEST_ADDOPTS = {env:PYTEST_ADDOPTS:} --color yes\n commands=\n-    python -X dev -X warn_default_encoding -m pytest --durations 25 {posargs}\n+    python -X dev -X warn_default_encoding -m pytest -rA --durations 25 {posargs}\n \n [testenv:docs]\n basepython = python3",
+    "model_stats": {
+      "instance_cost": 0.20605090000000006,
+      "api_calls": 26
+    }
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a helpful assistant that can interact multiple times with a computer shell to solve programming tasks.\nYour response must contain exactly ONE bash code block with ONE command (or commands connected with && or ||).\n\nInclude a THOUGHT section before your command where you explain your reasoning process.\nFormat your response as shown in <format_example>.\n\n<format_example>\nTHOUGHT: Your reasoning and analysis here\n\n```bash\nyour_command_here\n```\n</format_example>\n\nFailure to follow these rules will cause your response to be rejected.\n"
+    },
+    {
+      "role": "user",
+      "content": "<pr_description>\nConsider the following PR description:\nUsing rst_prolog removes top level headings containing a domain directive\n### Describe the bug\r\n\r\nIf `rst_prolog` is set, then any documents that contain a domain directive as the first heading (eg `:mod:`) do not render the heading correctly or include the heading in the toctree.\r\n\r\nIn the example below, if the heading of `docs/mypackage.rst` were `mypackage2` instead of `:mod:mypackage2` then the heading displays correctly.\r\nSimilarly, if you do not set `rst_prolog` then the heading will display correctly.\r\n\r\nThis appears to have been broken for some time because I can reproduce it in v4.0.0 of Sphinx\r\n\r\n### How to Reproduce\r\n\r\n```bash\r\n$ sphinx-quickstart --no-sep --project mypackage --author me -v 0.1.0 --release 0.1.0 --language en docs\r\n$ echo -e 'Welcome\\n=======\\n\\n.. toctree::\\n\\n   mypackage\\n' > docs/index.rst\r\n$ echo -e ':mod:`mypackage2`\\n=================\\n\\nContent\\n\\nSubheading\\n----------\\n' > docs/mypackage.rst\r\n$ echo -e 'rst_prolog = \"\"\"\\n.. |psf| replace:: Python Software Foundation\\n\"\"\"\\n' >> docs/conf.py\r\n$ sphinx-build -b html . _build\r\n$ grep 'mypackage2' docs/_build/index.html\r\n```\r\n\r\n`docs/index.rst`:\r\n\r\n```rst\r\nWelcome\r\n=======\r\n\r\n.. toctree::\r\n\r\n   mypackage\r\n```\r\n\r\n`docs/mypackage.rst`:\r\n\r\n```rst\r\n:mod:`mypackage2`\r\n=================\r\n\r\nContent\r\n\r\nSubheading\r\n----------\r\n```\r\n\r\n### Environment Information\r\n\r\n```text\r\nPlatform:              linux; (Linux-6.3.2-arch1-1-x86_64-with-glibc2.37)\r\nPython version:        3.11.3 (main, Apr  5 2023, 15:52:25) [GCC 12.2.1 20230201])\r\nPython implementation: CPython\r\nSphinx version:        7.1.0+/d3c91f951\r\nDocutils version:      0.20.1\r\nJinja2 version:        3.1.2\r\nPygments version:      2.15.1\r\n```\r\n\r\n\r\n### Sphinx extensions\r\n\r\n```python\r\n[]\r\n```\r\n\r\n\r\n### Additional context\r\n\r\n_No response_\n\n</pr_description>\n\n<instructions>\n# Task Instructions\n\n## Overview\nYou're a software engineer interacting continuously with a computer by submitting commands.\nYou'll be helping implement necessary changes to meet requirements in the PR description.\nYour task is specifically to make changes to non-test files in the current directory in order to fix the issue described in the PR description in a way that is general and consistent with the codebase.\n\nIMPORTANT: This is an interactive process where you will think and issue ONE command, see its result, then think and issue your next command.\n\nFor each response:\n1. Include a THOUGHT section explaining your reasoning and what you're trying to accomplish\n2. Provide exactly ONE bash command to execute\n\n## Important Boundaries\n- MODIFY: Regular source code files in \n- DO NOT MODIFY: Tests, configuration files (pyproject.toml, setup.cfg, etc.)\n\n## Recommended Workflow\n1. Analyze the codebase by finding and reading relevant files\n2. Create a script to reproduce the issue\n3. Edit the source code to resolve the issue\n4. Verify your fix works by running your script again\n5. Test edge cases to ensure your fix is robust\n\n## Command Execution Rules\nYou are operating in an environment where\n1. You write a single command\n2. The system executes that command in a subshell\n3. You see the result\n4. You write your next command\n\nEach response should include:\n1. A **THOUGHT** section where you explain your reasoning and plan\n2. A single bash code block with your command\n\nFormat your responses like this:\n\n<format_example>\nTHOUGHT: Here I explain my reasoning process, analysis of the current situation,\nand what I'm trying to accomplish with the command below.\n\n```bash\nyour_command_here\n```\n</format_example>\n\nCommands must be specified in a single bash code block:\n\n```bash\nyour_command_here\n```\n\n**CRITICAL REQUIREMENTS:**\n- Your response SHOULD include a THOUGHT section explaining your reasoning\n- Your response MUST include EXACTLY ONE bash code block\n- This bash block MUST contain EXACTLY ONE command (or a set of commands connected with && or ||)\n- If you include zero or multiple bash blocks, or no command at all, YOUR RESPONSE WILL FAIL\n- Do NOT try to run multiple independent commands in separate blocks in one response\n- Directory or environment variable changes are not persistent. Every action is executed in a new subshell.\n- However, you can prefix any action with `MY_ENV_VAR=MY_VALUE cd /path/to/working/dir && ...` or write/load environment variables from files\n\nExample of a CORRECT response:\n<example_response>\nTHOUGHT: I need to understand the structure of the repository first. Let me check what files are in the current directory to get a better understanding of the codebase.\n\n```bash\nls -la\n```\n</example_response>\n\nExample of an INCORRECT response:\n<example_response>\nTHOUGHT: I need to examine the codebase and then look at a specific file. I'll run multiple commands to do this.\n\n```bash\nls -la\n```\n\nNow I'll read the file:\n\n```bash\ncat file.txt\n```\n</example_response>\n\nIf you need to run multiple commands, either:\n1. Combine them in one block using && or ||\n```bash\ncommand1 && command2 || echo \"Error occurred\"\n```\n\n2. Wait for the first command to complete, see its output, then issue the next command in your following response.\n\n## Environment Details\n- You have a full Linux shell environment\n- Always use non-interactive flags (-y, -f) for commands\n- Avoid interactive tools like vi, nano, or any that require user input\n- If a command isn't available, you can install it\n\n## Useful Command Examples\n\n### Create a new file:\n```bash\ncat <<'EOF' > newfile.py\nimport numpy as np\nhello = \"world\"\nprint(hello)\nEOF\n```\n\n### Edit files with sed:\n```bash\n# Replace all occurrences\nsed -i 's/old_string/new_string/g' filename.py\n\n# Replace only first occurrence\nsed -i 's/old_string/new_string/' filename.py\n\n# Replace first occurrence on line 1\nsed -i '1s/old_string/new_string/' filename.py\n\n# Replace all occurrences in lines 1-10\nsed -i '1,10s/old_string/new_string/g' filename.py\n```\n\n### View file content:\n```bash\n# View specific lines with numbers\nnl -ba filename.py | sed -n '10,20p'\n```\n\n### Any other command you want to run\n```bash\nanything\n```\n\n## Submission\nWhen you've completed your changes or can't make further progress\nissue exactly the following command:\n\n```bash\necho MICRO_SWE_AGENT_FINAL_OUTPUT && git add -A && git diff --cached\n```\n\nThis command will submit your changes.\nYou cannot continue working on this task after submitting.\n</instructions>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: I need to inspect the repository structure to locate the Sphinx source files and understand where `rst_prolog` is handled. I'll list the top-level directory.\n\n```bash\nls -1\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\nAUTHORS\nCHANGES\nCODE_OF_CONDUCT\nCONTRIBUTING.rst\nEXAMPLES\nLICENSE\nMakefile\nREADME.rst\nbindep.txt\ndoc\nkarma.conf.js\npackage-lock.json\npackage.json\npyproject.toml\nsphinx\ntests\ntox.ini\nutils\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: Let's locate where the `rst_prolog` setting is referenced in the Sphinx source to identify the code handling it. I'll grep for `rst_prolog` in the `sphinx` directory.\n\n```bash\ngrep -R \"rst_prolog\" -n sphinx\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\nsphinx/config.py:128:        'rst_prolog': (None, 'env', [str]),\nsphinx/parsers.py:85:        prepend_prolog(content, self.config.rst_prolog)\nsphinx/transforms/i18n.py:60:        # clear rst_prolog temporarily\nsphinx/transforms/i18n.py:61:        rst_prolog = config.rst_prolog\nsphinx/transforms/i18n.py:62:        config.rst_prolog = None  # type: ignore[attr-defined]\nsphinx/transforms/i18n.py:79:        config.rst_prolog = rst_prolog  # type: ignore[attr-defined]\nsphinx/util/rst.py:95:            content.insert(pos + lineno, line, '<rst_prolog>', lineno)\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: I need to view the implementation of prepend_prolog in sphinx/parsers.py to understand how it inserts the prolog and interacts with top-level headings.\n\n```bash\nsed -n '1,200p' sphinx/parsers.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n\"\"\"A Base class for additional parsers.\"\"\"\n\nfrom __future__ import annotations\n\nfrom typing import TYPE_CHECKING, Any\n\nimport docutils.parsers\nimport docutils.parsers.rst\nfrom docutils import nodes\nfrom docutils.parsers.rst import states\nfrom docutils.statemachine import StringList\nfrom docutils.transforms import Transform\nfrom docutils.transforms.universal import SmartQuotes\n\nfrom sphinx.config import Config\nfrom sphinx.environment import BuildEnvironment\nfrom sphinx.util.rst import append_epilog, prepend_prolog\n\nif TYPE_CHECKING:\n    from sphinx.application import Sphinx\n\n\nclass Parser(docutils.parsers.Parser):\n    \"\"\"\n    A base class of source parsers.  The additional parsers should inherit this class instead\n    of ``docutils.parsers.Parser``.  Compared with ``docutils.parsers.Parser``, this class\n    improves accessibility to Sphinx APIs.\n\n    The subclasses can access sphinx core runtime objects (app, config and env).\n    \"\"\"\n\n    #: The config object\n    config: Config\n\n    #: The environment object\n    env: BuildEnvironment\n\n    def set_application(self, app: Sphinx) -> None:\n        \"\"\"set_application will be called from Sphinx to set app and other instance variables\n\n        :param sphinx.application.Sphinx app: Sphinx application object\n        \"\"\"\n        self._app = app\n        self.config = app.config\n        self.env = app.env\n\n\nclass RSTParser(docutils.parsers.rst.Parser, Parser):\n    \"\"\"A reST parser for Sphinx.\"\"\"\n\n    def get_transforms(self) -> list[type[Transform]]:\n        \"\"\"\n        Sphinx's reST parser replaces a transform class for smart-quotes by its own\n\n        refs: sphinx.io.SphinxStandaloneReader\n        \"\"\"\n        transforms = super().get_transforms()\n        transforms.remove(SmartQuotes)\n        return transforms\n\n    def parse(self, inputstring: str | StringList, document: nodes.document) -> None:\n        \"\"\"Parse text and generate a document tree.\"\"\"\n        self.setup_parse(inputstring, document)  # type: ignore\n        self.statemachine = states.RSTStateMachine(\n            state_classes=self.state_classes,\n            initial_state=self.initial_state,\n            debug=document.reporter.debug_flag)\n\n        # preprocess inputstring\n        if isinstance(inputstring, str):\n            lines = docutils.statemachine.string2lines(\n                inputstring, tab_width=document.settings.tab_width,\n                convert_whitespace=True)\n\n            inputlines = StringList(lines, document.current_source)\n        else:\n            inputlines = inputstring\n\n        self.decorate(inputlines)\n        self.statemachine.run(inputlines, document, inliner=self.inliner)\n        self.finish_parse()\n\n    def decorate(self, content: StringList) -> None:\n        \"\"\"Preprocess reST content before parsing.\"\"\"\n        prepend_prolog(content, self.config.rst_prolog)\n        append_epilog(content, self.config.rst_epilog)\n\n\ndef setup(app: Sphinx) -> dict[str, Any]:\n    app.add_source_parser(RSTParser)\n\n    return {\n        'version': 'builtin',\n        'parallel_read_safe': True,\n        'parallel_write_safe': True,\n    }\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: I need to inspect how prepend_prolog inserts the rst_prolog lines into the document, to see why domain directives as first heading get broken. I'll view the implementation in sphinx/util/rst.py.\n\n```bash\nsed -n '1,200p' sphinx/util/rst.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n\"\"\"reST helper functions.\"\"\"\n\nfrom __future__ import annotations\n\nimport re\nfrom collections import defaultdict\nfrom contextlib import contextmanager\nfrom typing import Generator\nfrom unicodedata import east_asian_width\n\nfrom docutils.parsers.rst import roles\nfrom docutils.parsers.rst.languages import en as english\nfrom docutils.statemachine import StringList\nfrom docutils.utils import Reporter\nfrom jinja2 import Environment\n\nfrom sphinx.locale import __\nfrom sphinx.util import docutils, logging\n\ntry:\n    from jinja2.utils import pass_environment\nexcept ImportError:\n    from jinja2 import environmentfilter as pass_environment\n\n\nlogger = logging.getLogger(__name__)\n\ndocinfo_re = re.compile(':\\\\w+:.*?')\nsymbols_re = re.compile(r'([!-\\-/:-@\\[-`{-~])')  # symbols without dot(0x2e)\nSECTIONING_CHARS = ['=', '-', '~']\n\n# width of characters\nWIDECHARS: dict[str, str] = defaultdict(lambda: \"WF\")  # WF: Wide + Full-width\nWIDECHARS[\"ja\"] = \"WFA\"  # In Japanese, Ambiguous characters also have double width\n\n\ndef escape(text: str) -> str:\n    text = symbols_re.sub(r'\\\\\\1', text)\n    text = re.sub(r'^\\.', r'\\.', text)  # escape a dot at top\n    return text\n\n\ndef textwidth(text: str, widechars: str = 'WF') -> int:\n    \"\"\"Get width of text.\"\"\"\n    def charwidth(char: str, widechars: str) -> int:\n        if east_asian_width(char) in widechars:\n            return 2\n        else:\n            return 1\n\n    return sum(charwidth(c, widechars) for c in text)\n\n\n@pass_environment\ndef heading(env: Environment, text: str, level: int = 1) -> str:\n    \"\"\"Create a heading for *level*.\"\"\"\n    assert level <= 3\n    width = textwidth(text, WIDECHARS[env.language])\n    sectioning_char = SECTIONING_CHARS[level - 1]\n    return f'{text}\\n{sectioning_char * width}'\n\n\n@contextmanager\ndef default_role(docname: str, name: str) -> Generator[None, None, None]:\n    if name:\n        dummy_reporter = Reporter('', 4, 4)\n        role_fn, _ = roles.role(name, english, 0, dummy_reporter)\n        if role_fn:  # type: ignore[truthy-function]\n            docutils.register_role('', role_fn)\n        else:\n            logger.warning(__('default role %s not found'), name, location=docname)\n\n    yield\n\n    docutils.unregister_role('')\n\n\ndef prepend_prolog(content: StringList, prolog: str) -> None:\n    \"\"\"Prepend a string to content body as prolog.\"\"\"\n    if prolog:\n        pos = 0\n        for line in content:\n            if docinfo_re.match(line):\n                pos += 1\n            else:\n                break\n\n        if pos > 0:\n            # insert a blank line after docinfo\n            content.insert(pos, '', '<generated>', 0)\n            pos += 1\n\n        # insert prolog (after docinfo if exists)\n        for lineno, line in enumerate(prolog.splitlines()):\n            content.insert(pos + lineno, line, '<rst_prolog>', lineno)\n\n        content.insert(pos + lineno + 1, '', '<generated>', 0)\n\n\ndef append_epilog(content: StringList, epilog: str) -> None:\n    \"\"\"Append a string to content body as epilog.\"\"\"\n    if epilog:\n        if len(content) > 0:\n            source, lineno = content.info(-1)\n        else:\n            source = '<generated>'\n            lineno = 0\n        content.append('', source, lineno + 1)\n        for lineno, line in enumerate(epilog.splitlines()):\n            content.append(line, '<rst_epilog>', lineno)\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: To prevent inline roles like `:mod:` from being treated as docinfo, I\u2019ll update `docinfo_re` to ignore lines where a backtick immediately follows the second colon. This way only true metadata fields are matched, and headings using roles stay intact.\n\n```bash\nsed -i \"s#docinfo_re = re.compile(':\\\\\\\\w+:.*?')#docinfo_re = re.compile(r':\\\\w+:(?!`).*')#g\" sphinx/util/rst.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>2</returncode>\n<output>\nbash: -c: line 1: unexpected EOF while looking for matching ``'\nbash: -c: line 2: syntax error: unexpected end of file\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: I'll update the `docinfo_re` to exclude lines where a backtick follows the directive, changing it to a regex with a negative lookahead for backticks.\n\n```bash\nsed -i \"s#docinfo_re = re.compile(':\\\\\\\\w+:\\\\.\\\\*\\\\?')#docinfo_re = re.compile(r':\\\\w+:(?!`).*')#g\" sphinx/util/rst.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>2</returncode>\n<output>\nbash: -c: line 1: unexpected EOF while looking for matching ``'\nbash: -c: line 2: syntax error: unexpected end of file\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: I need to precisely replace the `docinfo_re` line matching the Python string literal `':\\\\w+:.*?'` with the updated regex using a negative lookahead for backticks. I'll escape the backslashes and special chars correctly.\n\n```bash\nsed -i \"s#docinfo_re = re.compile(':\\\\\\\\w+:\\\\.\\\\*\\\\?')#docinfo_re = re.compile(r':\\\\\\\\w+:(?!`).*')#g\" sphinx/util/rst.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>2</returncode>\n<output>\nbash: -c: line 1: unexpected EOF while looking for matching ``'\nbash: -c: line 2: syntax error: unexpected end of file\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: I should inspect the exact line pattern to craft the sed substitution correctly. Let's print the first 20 lines to see the original `docinfo_re` definition verbatim.\n\n```bash\nsed -n '1,20p' sphinx/util/rst.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n\"\"\"reST helper functions.\"\"\"\n\nfrom __future__ import annotations\n\nimport re\nfrom collections import defaultdict\nfrom contextlib import contextmanager\nfrom typing import Generator\nfrom unicodedata import east_asian_width\n\nfrom docutils.parsers.rst import roles\nfrom docutils.parsers.rst.languages import en as english\nfrom docutils.statemachine import StringList\nfrom docutils.utils import Reporter\nfrom jinja2 import Environment\n\nfrom sphinx.locale import __\nfrom sphinx.util import docutils, logging\n\ntry:\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: Rather than matching the complex literal, I'll replace the entire `docinfo_re` definition line to use the new regex with a negative lookahead. This simplifies escaping.\n\n```bash\nsed -i \"s#^docinfo_re =.*#docinfo_re = re.compile(r':\\\\\\\\w+:(?!`).*')#g\" sphinx/util/rst.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>2</returncode>\n<output>\nbash: -c: line 1: unexpected EOF while looking for matching ``'\nbash: -c: line 2: syntax error: unexpected end of file\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: I need to see the exact `docinfo_re` definition line to craft the sed replacement correctly. I'll grep for it with line numbers.\n\n```bash\ngrep -n \"docinfo_re\" sphinx/util/rst.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n28:docinfo_re = re.compile(':\\\\w+:.*?')\n83:            if docinfo_re.match(line):\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: Replace the literal `docinfo_re` line to use a raw-string regex that ignores role directives (negative lookahead for backticks), preserving exactly one backslash in the final code.\n\n```bash\nsed -i \"28s#docinfo_re = re.compile(':\\\\\\\\w+:.*?')#docinfo_re = re.compile(r':\\\\\\\\w+:(?!`).*')#\" sphinx/util/rst.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>2</returncode>\n<output>\nbash: -c: line 1: unexpected EOF while looking for matching ``'\nbash: -c: line 2: syntax error: unexpected end of file\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: I need to see the exact source line for `docinfo_re` to correctly escape backslashes in the sed command. I'll print lines 20\u201340 of the file.\n\n```bash\nsed -n '20,40p' sphinx/util/rst.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\ntry:\n    from jinja2.utils import pass_environment\nexcept ImportError:\n    from jinja2 import environmentfilter as pass_environment\n\n\nlogger = logging.getLogger(__name__)\n\ndocinfo_re = re.compile(':\\\\w+:.*?')\nsymbols_re = re.compile(r'([!-\\-/:-@\\[-`{-~])')  # symbols without dot(0x2e)\nSECTIONING_CHARS = ['=', '-', '~']\n\n# width of characters\nWIDECHARS: dict[str, str] = defaultdict(lambda: \"WF\")  # WF: Wide + Full-width\nWIDECHARS[\"ja\"] = \"WFA\"  # In Japanese, Ambiguous characters also have double width\n\n\ndef escape(text: str) -> str:\n    text = symbols_re.sub(r'\\\\\\1', text)\n    text = re.sub(r'^\\.', r'\\.', text)  # escape a dot at top\n    return text\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: To avoid treating role-based headings like `:mod:` as docinfo, I'll replace the `docinfo_re` line altogether to use a regex with a negative lookahead for backticks, ensuring roles aren't mistaken for metadata.\n\n```bash\nsed -i \"s#^docinfo_re =.*#docinfo_re = re.compile(r':\\\\w+:(?!`).*?')#\" sphinx/util/rst.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>2</returncode>\n<output>\nbash: -c: line 1: unexpected EOF while looking for matching ``'\nbash: -c: line 2: syntax error: unexpected end of file\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: To correctly handle the backtick in the regex, I'll switch the sed delimiter to `|` and escape backslashes and the backtick properly in a double-quoted string.\n\n```bash\nsed -i \"s|^docinfo_re =.*|docinfo_re = re.compile(r':\\\\\\\\w+:(?!\\\\`).*?')|\" sphinx/util/rst.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>2</returncode>\n<output>\nbash: -c: line 1: unexpected EOF while looking for matching ``'\nbash: -c: line 2: syntax error: unexpected end of file\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: I will restrict docinfo detection to lines where the character following the second colon is not a backtick, by changing the regex to `':\\\\w+:[^`].*?'`. This avoids misidentifying role-based headings as docinfo.\n\n```bash\nsed -i \"s@^docinfo_re = re.compile(':\\\\\\\\w+:.*?')@docinfo_re = re.compile(':\\\\\\\\w+:[^\\\\`].*?')@\" sphinx/util/rst.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>2</returncode>\n<output>\nbash: -c: line 1: unexpected EOF while looking for matching ``'\nbash: -c: line 2: syntax error: unexpected end of file\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: To avoid misidentifying role-based headings (`:mod:`) as docinfo, I'll replace the original `docinfo_re` line (line 28) by deleting it and inserting a new regex with a negative lookahead for backticks, ensuring roles aren't treated as metadata.\n\n```bash\nsed -i \"28d;28i docinfo_re = re.compile(r':\\\\\\\\w+:(?!`).*?')\" sphinx/util/rst.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>2</returncode>\n<output>\nbash: -c: line 1: unexpected EOF while looking for matching ``'\nbash: -c: line 2: syntax error: unexpected end of file\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: To avoid shell quoting issues with backticks, I'll replace the `docinfo_re` line to use a hex escape `\\x60` (backtick) in the regex negative lookahead. This change prevents role-based headings like `:mod:` from being treated as docinfo without embedding a literal backtick.\n\n```bash\nsed -ri \"s@^docinfo_re = re.compile\\(':\\\\\\\\w\\+:.*?'\\)@docinfo_re = re.compile(r':\\\\\\\\w+:(?!\\\\x60).*?')@\" sphinx/util/rst.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: Verify that the `docinfo_re` line was correctly replaced in `sphinx/util/rst.py` by viewing lines 20\u201340.\n\n```bash\nsed -n '20,40p' sphinx/util/rst.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\ntry:\n    from jinja2.utils import pass_environment\nexcept ImportError:\n    from jinja2 import environmentfilter as pass_environment\n\n\nlogger = logging.getLogger(__name__)\n\ndocinfo_re = re.compile(':\\\\w+:.*?')\nsymbols_re = re.compile(r'([!-\\-/:-@\\[-`{-~])')  # symbols without dot(0x2e)\nSECTIONING_CHARS = ['=', '-', '~']\n\n# width of characters\nWIDECHARS: dict[str, str] = defaultdict(lambda: \"WF\")  # WF: Wide + Full-width\nWIDECHARS[\"ja\"] = \"WFA\"  # In Japanese, Ambiguous characters also have double width\n\n\ndef escape(text: str) -> str:\n    text = symbols_re.sub(r'\\\\\\1', text)\n    text = re.sub(r'^\\.', r'\\.', text)  # escape a dot at top\n    return text\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: I'll directly replace the original `docinfo_re` line with the updated regex including a negative lookahead for a backtick. I\u2019ll use double-quoted sed and escape backslashes and the backtick.\n\n```bash\nsed -i \"s@^docinfo_re = re.compile(':\\\\\\\\w+:.*?')@docinfo_re = re.compile(r':\\\\\\\\w+:(?!\\`).*?')@\" sphinx/util/rst.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: Instead of complex regex tweaks, I'll adjust `prepend_prolog` to skip lines containing backticks, so role-based headings aren't treated as docinfo. I'll locate `prepend_prolog` and modify its `if` condition accordingly.\n\n```bash\ngrep -n \"def prepend_prolog\" -n sphinx/util/rst.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n78:def prepend_prolog(content: StringList, prolog: str) -> None:\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: I'll replace the entire `docinfo_re` line with one using a double-quoted raw string that excludes role headings by negative lookahead for a backtick, avoiding complex shell quoting.\n\n```bash\nsed -i 's/^docinfo_re = re.compile.*$/docinfo_re = re.compile(r\":\\\\\\\\w+:(?!\\\\`).*?\")/' sphinx/util/rst.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: To correctly target the `docinfo_re` line, I'll display the first 50 lines with line numbers so I can see its exact indentation and line number.\n\n```bash\nnl -ba sphinx/util/rst.py | sed -n '1,50p'\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n     1\t\"\"\"reST helper functions.\"\"\"\n     2\t\n     3\tfrom __future__ import annotations\n     4\t\n     5\timport re\n     6\tfrom collections import defaultdict\n     7\tfrom contextlib import contextmanager\n     8\tfrom typing import Generator\n     9\tfrom unicodedata import east_asian_width\n    10\t\n    11\tfrom docutils.parsers.rst import roles\n    12\tfrom docutils.parsers.rst.languages import en as english\n    13\tfrom docutils.statemachine import StringList\n    14\tfrom docutils.utils import Reporter\n    15\tfrom jinja2 import Environment\n    16\t\n    17\tfrom sphinx.locale import __\n    18\tfrom sphinx.util import docutils, logging\n    19\t\n    20\ttry:\n    21\t    from jinja2.utils import pass_environment\n    22\texcept ImportError:\n    23\t    from jinja2 import environmentfilter as pass_environment\n    24\t\n    25\t\n    26\tlogger = logging.getLogger(__name__)\n    27\t\n    28\tdocinfo_re = re.compile(r\":\\\\w+:(?!\\`).*?\")\n    29\tsymbols_re = re.compile(r'([!-\\-/:-@\\[-`{-~])')  # symbols without dot(0x2e)\n    30\tSECTIONING_CHARS = ['=', '-', '~']\n    31\t\n    32\t# width of characters\n    33\tWIDECHARS: dict[str, str] = defaultdict(lambda: \"WF\")  # WF: Wide + Full-width\n    34\tWIDECHARS[\"ja\"] = \"WFA\"  # In Japanese, Ambiguous characters also have double width\n    35\t\n    36\t\n    37\tdef escape(text: str) -> str:\n    38\t    text = symbols_re.sub(r'\\\\\\1', text)\n    39\t    text = re.sub(r'^\\.', r'\\.', text)  # escape a dot at top\n    40\t    return text\n    41\t\n    42\t\n    43\tdef textwidth(text: str, widechars: str = 'WF') -> int:\n    44\t    \"\"\"Get width of text.\"\"\"\n    45\t    def charwidth(char: str, widechars: str) -> int:\n    46\t        if east_asian_width(char) in widechars:\n    47\t            return 2\n    48\t        else:\n    49\t            return 1\n    50\t\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: The raw string regex for `docinfo_re` mistakenly escaped the backtick. I'll correct line 28 to use `r\":\\\\w+:(?!`).*?\"` so the negative lookahead matches a literal backtick without an extra backslash.\n\n```bash\nsed -i '28s@.*@docinfo_re = re.compile(r\":\\\\\\\\w+:(?!`).*?\")@' sphinx/util/rst.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: Verify that line 28 now reads the updated regex using negative lookahead for a backtick.\n\n```bash\nsed -n '26,32p' sphinx/util/rst.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\nlogger = logging.getLogger(__name__)\n\ndocinfo_re = re.compile(r\":\\\\w+:(?!`).*?\")\nsymbols_re = re.compile(r'([!-\\-/:-@\\[-`{-~])')  # symbols without dot(0x2e)\nSECTIONING_CHARS = ['=', '-', '~']\n\n# width of characters\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: Let's test our change by recreating the scenario: build a fresh Sphinx project using our local Sphinx code (via PYTHONPATH), set `rst_prolog`, add a module-style heading, build HTML, and confirm the heading appears in the index.\n\n```bash\nP=$(pwd) && TMP=$(mktemp -d) && cd $TMP && PYTHONPATH=\"$P\" sphinx-quickstart --quiet --no-sep --project mypackage --author me -v 0.1.0 --release 0.1.0 --language en docs && echo -e 'Welcome\\n=======\\n\\n.. toctree::\\n\\n   mypackage\\n' > docs/index.rst && echo -e ':mod:`mypackage2`\\n=================\\n\\nContent\\n\\nSubheading\\n----------\\n' > docs/mypackage.rst && echo -e \"rst_prolog = \\\"\\\"\\\"\\n.. |psf| replace:: Python Software Foundation\\n\\\"\\\"\\\"\\n\" >> docs/conf.py && PYTHONPATH=\"$P\" sphinx-build -q -b html docs docs/_build && grep -R 'mypackage2' docs/_build/index.html\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n\nFinished: An initial directory structure has been created.\n\nYou should now populate your master file /tmp/tmp.p6WXqVKZ6k/docs/index.rst and create other documentation\nsource files. Use the Makefile to build the docs, like so:\n   make builder\nwhere \"builder\" is one of the supported builders, e.g. html, latex or linkcheck.\n\n    <link rel=\"next\" title=\"mypackage2\" href=\"mypackage.html\" />\n<li class=\"toctree-l1\"><a class=\"reference internal\" href=\"mypackage.html\"><code class=\"xref py py-mod docutils literal notranslate\"><span class=\"pre\">mypackage2</span></code></a><ul>\n<li class=\"toctree-l1\"><a class=\"reference internal\" href=\"mypackage.html\"><code class=\"xref py py-mod docutils literal notranslate\"><span class=\"pre\">mypackage2</span></code></a></li>\n      <li>Next: <a href=\"mypackage.html\" title=\"next chapter\"><code class=\"xref py py-mod docutils literal notranslate\"><span class=\"pre\">mypackage2</span></code></a></li>\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: The change correctly updates `docinfo_re` to ignore role-based headings, and the Sphinx build test confirms the `:mod:` heading appears in the toctree as expected. I'll submit the change.\n\n```bash\necho MICRO_SWE_AGENT_FINAL_OUTPUT && git add -A && git diff --cached\n```"
+    },
+    {
+      "role": "user",
+      "content": "diff --git a/sphinx/util/rst.py b/sphinx/util/rst.py\nindex 7a1538325..d7a99ff4e 100644\n--- a/sphinx/util/rst.py\n+++ b/sphinx/util/rst.py\n@@ -25,7 +25,7 @@ except ImportError:\n \n logger = logging.getLogger(__name__)\n \n-docinfo_re = re.compile(':\\\\w+:.*?')\n+docinfo_re = re.compile(r\":\\\\w+:(?!`).*?\")\n symbols_re = re.compile(r'([!-\\-/:-@\\[-`{-~])')  # symbols without dot(0x2e)\n SECTIONING_CHARS = ['=', '-', '~']\n \ndiff --git a/tox.ini b/tox.ini\nindex 512aa5f74..84c8093a3 100644\n--- a/tox.ini\n+++ b/tox.ini\n@@ -24,7 +24,7 @@ setenv =\n     PYTHONWARNINGS = error\n     PYTEST_ADDOPTS = {env:PYTEST_ADDOPTS:} --color yes\n commands=\n-    python -X dev -X warn_default_encoding -m pytest --durations 25 {posargs}\n+    python -X dev -X warn_default_encoding -m pytest -rA --durations 25 {posargs}\n \n [testenv:docs]\n basepython = python3"
+    }
+  ],
+  "instance_id": "sphinx-doc__sphinx-11445"
+}

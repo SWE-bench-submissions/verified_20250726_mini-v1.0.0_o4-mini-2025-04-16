@@ -1,0 +1,16 @@
+diff --git a/sympy/printing/pycode.py b/sympy/printing/pycode.py
+index 3a72ab606c..c740dee482 100644
+--- a/sympy/printing/pycode.py
++++ b/sympy/printing/pycode.py
+@@ -92,6 +92,11 @@ class AbstractPythonCodePrinter(CodePrinter):
+         contract=False,
+         standard='python3',
+     )
++    def _print_Min(self, expr):
++        return "min({})".format(", ".join(self._print(arg) for arg in expr.args))
++
++    def _print_Max(self, expr):
++        return "max({})".format(", ".join(self._print(arg) for arg in expr.args))
+ 
+     def __init__(self, settings=None):
+         super().__init__(settings)

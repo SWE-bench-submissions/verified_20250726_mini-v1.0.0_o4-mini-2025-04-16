@@ -1,0 +1,86 @@
+diff --git a/django/core/cache/backends/db.py b/django/core/cache/backends/db.py
+index 33c79c5a14..b92854dddd 100644
+--- a/django/core/cache/backends/db.py
++++ b/django/core/cache/backends/db.py
+@@ -65,7 +65,6 @@ class DatabaseCache(BaseDatabaseCache):
+         table = quote_name(self._table)
+ 
+         with connection.cursor() as cursor:
+-            cursor.execute(
+                 'SELECT %s, %s, %s FROM %s WHERE %s IN (%s)' % (
+                     quote_name('cache_key'),
+                     quote_name('value'),
+@@ -140,7 +139,6 @@ class DatabaseCache(BaseDatabaseCache):
+                 # so be careful about changes here - test suite will NOT pick
+                 # regressions.
+                 with transaction.atomic(using=db):
+-                    cursor.execute(
+                         'SELECT %s, %s FROM %s WHERE %s = %%s' % (
+                             quote_name('cache_key'),
+                             quote_name('expires'),
+@@ -160,7 +158,6 @@ class DatabaseCache(BaseDatabaseCache):
+ 
+                     exp = connection.ops.adapt_datetimefield_value(exp)
+                     if result and mode == 'touch':
+-                        cursor.execute(
+                             'UPDATE %s SET %s = %%s WHERE %s = %%s' % (
+                                 table,
+                                 quote_name('expires'),
+@@ -169,7 +166,6 @@ class DatabaseCache(BaseDatabaseCache):
+                             [exp, key]
+                         )
+                     elif result and (mode == 'set' or (mode == 'add' and current_expires < now)):
+-                        cursor.execute(
+                             'UPDATE %s SET %s = %%s, %s = %%s WHERE %s = %%s' % (
+                                 table,
+                                 quote_name('value'),
+@@ -179,7 +175,6 @@ class DatabaseCache(BaseDatabaseCache):
+                             [b64encoded, exp, key]
+                         )
+                     elif mode != 'touch':
+-                        cursor.execute(
+                             'INSERT INTO %s (%s, %s, %s) VALUES (%%s, %%s, %%s)' % (
+                                 table,
+                                 quote_name('cache_key'),
+@@ -217,7 +212,6 @@ class DatabaseCache(BaseDatabaseCache):
+         table = quote_name(self._table)
+ 
+         with connection.cursor() as cursor:
+-            cursor.execute(
+                 'DELETE FROM %s WHERE %s IN (%s)' % (
+                     table,
+                     quote_name('cache_key'),
+@@ -242,7 +236,6 @@ class DatabaseCache(BaseDatabaseCache):
+         now = now.replace(microsecond=0)
+ 
+         with connection.cursor() as cursor:
+-            cursor.execute(
+                 'SELECT %s FROM %s WHERE %s = %%s and expires > %%s' % (
+                     quote_name('cache_key'),
+                     quote_name(self._table),
+@@ -264,12 +257,22 @@ class DatabaseCache(BaseDatabaseCache):
+             num = cursor.fetchone()[0]
+             if num > self._max_entries:
+                 cull_num = num // self._cull_frequency
++
+                 cursor.execute(
++
+                     connection.ops.cache_key_culling_sql() % table,
++
+                     [cull_num])
+-                cursor.execute("DELETE FROM %s "
+-                               "WHERE cache_key < %%s" % table,
+-                               [cursor.fetchone()[0]])
++
++                row = cursor.fetchone()
++
++                if row:
++
++                    cursor.execute(
++
++                        "DELETE FROM %s WHERE cache_key < %%s" % table,
++
++                        [row[0]])
+ 
+     def clear(self):
+         db = router.db_for_write(self.cache_model_class)

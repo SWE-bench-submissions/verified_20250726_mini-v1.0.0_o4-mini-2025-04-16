@@ -1,0 +1,14 @@
+diff --git a/sklearn/feature_selection/_sequential.py b/sklearn/feature_selection/_sequential.py
+index e983c55de..0457d3e5e 100644
+--- a/sklearn/feature_selection/_sequential.py
++++ b/sklearn/feature_selection/_sequential.py
+@@ -205,6 +205,9 @@ class SequentialFeatureSelector(SelectorMixin, MetaEstimatorMixin, BaseEstimator
+             Returns the instance itself.
+         """
+         self._validate_params()
++        # Convert iterable cv to list to support multiple calls
++        if not hasattr(self.cv, "split") and hasattr(self.cv, "__iter__"):
++            self.cv = list(self.cv)
+ 
+         # FIXME: to be removed in 1.3
+         if self.n_features_to_select in ("warn", None):

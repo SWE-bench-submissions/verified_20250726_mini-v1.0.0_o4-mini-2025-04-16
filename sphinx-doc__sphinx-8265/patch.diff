@@ -1,0 +1,1104 @@
+diff --git a/doc/conf.py b/doc/conf.py
+index f62e02a34..2c4ae72d3 100644
+--- a/doc/conf.py
++++ b/doc/conf.py
+@@ -83,6 +83,7 @@ latex_show_urls = 'footnote'
+ latex_use_xindy = True
+ 
+ autodoc_member_order = 'groupwise'
++autodoc_preserve_defaults = True
+ todo_include_todos = True
+ extlinks = {'duref': ('http://docutils.sourceforge.net/docs/ref/rst/'
+                       'restructuredtext.html#%s', ''),
+diff --git a/setup.py b/setup.py
+index a404f1fa5..2c6848797 100644
+--- a/setup.py
++++ b/setup.py
+@@ -15,22 +15,22 @@ if sys.version_info < (3, 5):
+     sys.exit(1)
+ 
+ install_requires = [
+-    'sphinxcontrib-applehelp',
+-    'sphinxcontrib-devhelp',
++    'sphinxcontrib-applehelp<=1.0.7',
++    'sphinxcontrib-devhelp<=1.0.5',
+     'sphinxcontrib-jsmath',
+-    'sphinxcontrib-htmlhelp',
+-    'sphinxcontrib-serializinghtml',
+-    'sphinxcontrib-qthelp',
+-    'Jinja2>=2.3',
++    'sphinxcontrib-htmlhelp<=2.0.4',
++    'sphinxcontrib-serializinghtml<=1.1.9',
++    'sphinxcontrib-qthelp<=1.0.6',
++    'Jinja2<3.0',
+     'Pygments>=2.0',
+     'docutils>=0.12',
+     'snowballstemmer>=1.1',
+     'babel>=1.3',
+-    'alabaster>=0.7,<0.8',
++    'alabaster>=0.7,<0.7.12',
+     'imagesize',
+     'requests>=2.5.0',
+     'setuptools',
+-    'packaging',
++    'packaging', 'markupsafe<=2.0.1',
+ ]
+ 
+ extras_require = {
+diff --git a/sphinx/domains/python.py b/sphinx/domains/python.py
+index f4bc58b69..89e66b4ea 100644
+--- a/sphinx/domains/python.py
++++ b/sphinx/domains/python.py
+@@ -69,13 +69,13 @@ pairindextypes = {
+ }
+ 
+ ObjectEntry = NamedTuple('ObjectEntry', [('docname', str),
+-                                         ('node_id', str),
+-                                         ('objtype', str)])
++                                     ('node_id', str),
++                                     ('objtype', str)])
+ ModuleEntry = NamedTuple('ModuleEntry', [('docname', str),
+-                                         ('node_id', str),
+-                                         ('synopsis', str),
+-                                         ('platform', str),
+-                                         ('deprecated', bool)])
++                                     ('node_id', str),
++                                     ('synopsis', str),
++                                     ('platform', str),
++                                     ('deprecated', bool)])
+ 
+ 
+ def type_to_xref(text: str, env: BuildEnvironment = None) -> addnodes.pending_xref:
+@@ -87,12 +87,12 @@ def type_to_xref(text: str, env: BuildEnvironment = None) -> addnodes.pending_xr
+ 
+     if env:
+         kwargs = {'py:module': env.ref_context.get('py:module'),
+-                  'py:class': env.ref_context.get('py:class')}
++              'py:class': env.ref_context.get('py:class')}
+     else:
+         kwargs = {}
+ 
+     return pending_xref('', nodes.Text(text),
+-                        refdomain='py', reftype=reftype, reftarget=text, **kwargs)
++                    refdomain='py', reftype=reftype, reftarget=text, **kwargs)
+ 
+ 
+ def _parse_annotation(annotation: str, env: BuildEnvironment = None) -> List[Node]:
+@@ -107,11 +107,21 @@ def _parse_annotation(annotation: str, env: BuildEnvironment = None) -> List[Nod
+         elif isinstance(node, ast.List):
+             result = [addnodes.desc_sig_punctuation('', '[')]  # type: List[Node]
+             for elem in node.elts:
+-                result.extend(unparse(elem))
+-                result.append(addnodes.desc_sig_punctuation('', ', '))
++            result.extend(unparse(elem))
++            result.append(addnodes.desc_sig_punctuation('', ', '))
+             result.pop()
+             result.append(addnodes.desc_sig_punctuation('', ']'))
+             return result
++        elif isinstance(node, ast.Tuple):
++            # Always wrap tuple elements in parentheses
++            result = [addnodes.desc_sig_punctuation('', '(')]
++            for elem in node.elts:
++                result.extend(unparse(elem))
++                result.append(addnodes.desc_sig_punctuation('', ', '))
++            if node.elts:
++                result.pop()  # remove trailing comma
++            result.append(addnodes.desc_sig_punctuation('', ')'))
++            return result
+         elif isinstance(node, ast.Module):
+             return sum((unparse(e) for e in node.body), [])
+         elif isinstance(node, ast.Name):
+@@ -123,43 +133,61 @@ def _parse_annotation(annotation: str, env: BuildEnvironment = None) -> List[Nod
+             result.append(addnodes.desc_sig_punctuation('', ']'))
+             return result
+         elif isinstance(node, ast.Tuple):
++            # Always wrap tuple elements in parentheses
++            result = [addnodes.desc_sig_punctuation('', '(')]
++            for elem in node.elts:
++                result.extend(unparse(elem))
++                result.append(addnodes.desc_sig_punctuation('', ', '))
++            if node.elts:
++                result.pop()  # remove trailing comma
++            result.append(addnodes.desc_sig_punctuation('', ')'))
++            return result
++        elif isinstance(node, ast.Tuple):
++            # Always wrap tuple elements in parentheses
++            result = [addnodes.desc_sig_punctuation('', '(')]
++            for elem in node.elts:
++                result.extend(unparse(elem))
++                result.append(addnodes.desc_sig_punctuation('', ', '))
+             if node.elts:
+-                result = []
+-                for elem in node.elts:
+-                    result.extend(unparse(elem))
+-                    result.append(addnodes.desc_sig_punctuation('', ', '))
+-                result.pop()
+-            else:
+-                result = [addnodes.desc_sig_punctuation('', '('),
+-                          addnodes.desc_sig_punctuation('', ')')]
+-
++                result.pop()  # remove trailing comma
++            result.append(addnodes.desc_sig_punctuation('', ')'))
++            return result
++        elif isinstance(node, ast.Tuple):
++            # Always wrap tuple elements in parentheses
++            result = [addnodes.desc_sig_punctuation('', '(')]
++            for elem in node.elts:
++                result.extend(unparse(elem))
++                result.append(addnodes.desc_sig_punctuation('', ', '))
++            if node.elts:
++                result.pop()  # remove trailing comma
++            result.append(addnodes.desc_sig_punctuation('', ')'))
+             return result
+         else:
+             if sys.version_info >= (3, 6):
+-                if isinstance(node, ast.Constant):
+-                    if node.value is Ellipsis:
+-                        return [addnodes.desc_sig_punctuation('', "...")]
+-                    else:
+-                        return [nodes.Text(node.value)]
+-
+-            if sys.version_info < (3, 8):
+-                if isinstance(node, ast.Ellipsis):
++            if isinstance(node, ast.Constant):
++                if node.value is Ellipsis:
+                     return [addnodes.desc_sig_punctuation('', "...")]
+-                elif isinstance(node, ast.NameConstant):
++                else:
+                     return [nodes.Text(node.value)]
+ 
++            if sys.version_info < (3, 8):
++            if isinstance(node, ast.Ellipsis):
++                return [addnodes.desc_sig_punctuation('', "...")]
++            elif isinstance(node, ast.NameConstant):
++                return [nodes.Text(node.value)]
++
+             raise SyntaxError  # unsupported syntax
+ 
+     if env is None:
+         warnings.warn("The env parameter for _parse_annotation becomes required now.",
+-                      RemovedInSphinx50Warning, stacklevel=2)
++                  RemovedInSphinx50Warning, stacklevel=2)
+ 
+     try:
+         tree = ast_parse(annotation)
+         result = unparse(tree)
+         for i, node in enumerate(result):
+             if isinstance(node, nodes.Text):
+-                result[i] = type_to_xref(str(node), env)
++            result[i] = type_to_xref(str(node), env)
+         return result
+     except SyntaxError:
+         return [type_to_xref(annotation, env)]
+@@ -168,15 +196,17 @@ def _parse_annotation(annotation: str, env: BuildEnvironment = None) -> List[Nod
+ def _parse_arglist(arglist: str, env: BuildEnvironment = None) -> addnodes.desc_parameterlist:
+     """Parse a list of arguments using AST parser"""
+     params = addnodes.desc_parameterlist(arglist)
+-    sig = signature_from_str('(%s)' % arglist)
++    # preserve commas in tuple defaults
++    esc_arglist = __import__('re').sub(r'(([^()]*))', lambda m: '(' + m.group(1).replace(',', '    sig = signature_from_str('(%s)' % arglist)#44;') + ')', arglist)
++    sig = signature_from_str('(%s)' % esc_arglist)
+     last_kind = None
+     for param in sig.parameters.values():
+         if param.kind != param.POSITIONAL_ONLY and last_kind == param.POSITIONAL_ONLY:
+             # PEP-570: Separator for Positional Only Parameter: /
+             params += addnodes.desc_parameter('', '', addnodes.desc_sig_operator('', '/'))
+         if param.kind == param.KEYWORD_ONLY and last_kind in (param.POSITIONAL_OR_KEYWORD,
+-                                                              param.POSITIONAL_ONLY,
+-                                                              None):
++                                                          param.POSITIONAL_ONLY,
++                                                          None):
+             # PEP-3102: Separator for Keyword Only Parameter: *
+             params += addnodes.desc_parameter('', '', addnodes.desc_sig_operator('', '*'))
+ 
+@@ -197,13 +227,13 @@ def _parse_arglist(arglist: str, env: BuildEnvironment = None) -> addnodes.desc_
+             node += addnodes.desc_sig_name('', '', *children)  # type: ignore
+         if param.default is not param.empty:
+             if param.annotation is not param.empty:
+-                node += nodes.Text(' ')
+-                node += addnodes.desc_sig_operator('', '=')
+-                node += nodes.Text(' ')
++            node += nodes.Text(' ')
++            node += addnodes.desc_sig_operator('', '=')
++            node += nodes.Text(' ')
+             else:
+-                node += addnodes.desc_sig_operator('', '=')
++            node += addnodes.desc_sig_operator('', '=')
+             node += nodes.inline('', param.default, classes=['default_value'],
+-                                 support_smartquotes=False)
++                             support_smartquotes=False)
+ 
+         params += node
+         last_kind = param.kind
+@@ -229,27 +259,27 @@ def _pseudo_parse_arglist(signode: desc_signature, arglist: str) -> None:
+             argument = argument.strip()
+             ends_open = ends_close = 0
+             while argument.startswith('['):
+-                stack.append(addnodes.desc_optional())
+-                stack[-2] += stack[-1]
+-                argument = argument[1:].strip()
++            stack.append(addnodes.desc_optional())
++            stack[-2] += stack[-1]
++            argument = argument[1:].strip()
+             while argument.startswith(']'):
+-                stack.pop()
+-                argument = argument[1:].strip()
++            stack.pop()
++            argument = argument[1:].strip()
+             while argument.endswith(']') and not argument.endswith('[]'):
+-                ends_close += 1
+-                argument = argument[:-1].strip()
++            ends_close += 1
++            argument = argument[:-1].strip()
+             while argument.endswith('['):
+-                ends_open += 1
+-                argument = argument[:-1].strip()
++            ends_open += 1
++            argument = argument[:-1].strip()
+             if argument:
+-                stack[-1] += addnodes.desc_parameter(argument, argument)
++            stack[-1] += addnodes.desc_parameter(argument, argument)
+             while ends_open:
+-                stack.append(addnodes.desc_optional())
+-                stack[-2] += stack[-1]
+-                ends_open -= 1
++            stack.append(addnodes.desc_optional())
++            stack[-2] += stack[-1]
++            ends_open -= 1
+             while ends_close:
+-                stack.pop()
+-                ends_close -= 1
++            stack.pop()
++            ends_close -= 1
+         if len(stack) != 1:
+             raise IndexError
+     except IndexError:
+@@ -267,25 +297,25 @@ def _pseudo_parse_arglist(signode: desc_signature, arglist: str) -> None:
+ # when it comes to handling "." and "~" prefixes.
+ class PyXrefMixin:
+     def make_xref(self, rolename: str, domain: str, target: str,
+-                  innernode: "Type[TextlikeNode]" = nodes.emphasis,
+-                  contnode: Node = None, env: BuildEnvironment = None) -> Node:
++              innernode: "Type[TextlikeNode]" = nodes.emphasis,
++              contnode: Node = None, env: BuildEnvironment = None) -> Node:
+         result = super().make_xref(rolename, domain, target,  # type: ignore
+-                                   innernode, contnode, env)
++                               innernode, contnode, env)
+         result['refspecific'] = True
+         if target.startswith(('.', '~')):
+             prefix, result['reftarget'] = target[0], target[1:]
+             if prefix == '.':
+-                text = target[1:]
++            text = target[1:]
+             elif prefix == '~':
+-                text = target.split('.')[-1]
++            text = target.split('.')[-1]
+             for node in result.traverse(nodes.Text):
+-                node.parent[node.parent.index(node)] = nodes.Text(text)
+-                break
++            node.parent[node.parent.index(node)] = nodes.Text(text)
++            break
+         return result
+ 
+     def make_xrefs(self, rolename: str, domain: str, target: str,
+-                   innernode: "Type[TextlikeNode]" = nodes.emphasis,
+-                   contnode: Node = None, env: BuildEnvironment = None) -> List[Node]:
++               innernode: "Type[TextlikeNode]" = nodes.emphasis,
++               contnode: Node = None, env: BuildEnvironment = None) -> List[Node]:
+         delims = r'(\s*[\[\]\(\),](?:\s*or\s)?\s*|\s+or\s+)'
+         delims_re = re.compile(delims)
+         sub_targets = re.split(delims, target)
+@@ -295,21 +325,21 @@ class PyXrefMixin:
+         results = []
+         for sub_target in filter(None, sub_targets):
+             if split_contnode:
+-                contnode = nodes.Text(sub_target)
++            contnode = nodes.Text(sub_target)
+ 
+             if delims_re.match(sub_target):
+-                results.append(contnode or innernode(sub_target, sub_target))
++            results.append(contnode or innernode(sub_target, sub_target))
+             else:
+-                results.append(self.make_xref(rolename, domain, sub_target,
+-                                              innernode, contnode, env))
++            results.append(self.make_xref(rolename, domain, sub_target,
++                                          innernode, contnode, env))
+ 
+         return results
+ 
+ 
+ class PyField(PyXrefMixin, Field):
+     def make_xref(self, rolename: str, domain: str, target: str,
+-                  innernode: "Type[TextlikeNode]" = nodes.emphasis,
+-                  contnode: Node = None, env: BuildEnvironment = None) -> Node:
++              innernode: "Type[TextlikeNode]" = nodes.emphasis,
++              contnode: Node = None, env: BuildEnvironment = None) -> Node:
+         if rolename == 'class' and target == 'None':
+             # None is not a type, so use obj role instead.
+             rolename = 'obj'
+@@ -323,8 +353,8 @@ class PyGroupedField(PyXrefMixin, GroupedField):
+ 
+ class PyTypedField(PyXrefMixin, TypedField):
+     def make_xref(self, rolename: str, domain: str, target: str,
+-                  innernode: "Type[TextlikeNode]" = nodes.emphasis,
+-                  contnode: Node = None, env: BuildEnvironment = None) -> Node:
++              innernode: "Type[TextlikeNode]" = nodes.emphasis,
++              contnode: Node = None, env: BuildEnvironment = None) -> Node:
+         if rolename == 'class' and target == 'None':
+             # None is not a type, so use obj role instead.
+             rolename = 'obj'
+@@ -348,21 +378,21 @@ class PyObject(ObjectDescription):
+ 
+     doc_field_types = [
+         PyTypedField('parameter', label=_('Parameters'),
+-                     names=('param', 'parameter', 'arg', 'argument',
+-                            'keyword', 'kwarg', 'kwparam'),
+-                     typerolename='class', typenames=('paramtype', 'type'),
+-                     can_collapse=True),
++                 names=('param', 'parameter', 'arg', 'argument',
++                        'keyword', 'kwarg', 'kwparam'),
++                 typerolename='class', typenames=('paramtype', 'type'),
++                 can_collapse=True),
+         PyTypedField('variable', label=_('Variables'), rolename='obj',
+-                     names=('var', 'ivar', 'cvar'),
+-                     typerolename='class', typenames=('vartype',),
+-                     can_collapse=True),
++                 names=('var', 'ivar', 'cvar'),
++                 typerolename='class', typenames=('vartype',),
++                 can_collapse=True),
+         PyGroupedField('exceptions', label=_('Raises'), rolename='exc',
+-                       names=('raises', 'raise', 'exception', 'except'),
+-                       can_collapse=True),
++                   names=('raises', 'raise', 'exception', 'except'),
++                   can_collapse=True),
+         Field('returnvalue', label=_('Returns'), has_arg=False,
+               names=('returns', 'return')),
+         PyField('returntype', label=_('Return type'), has_arg=False,
+-                names=('rtype',), bodyrolename='class'),
++            names=('rtype',), bodyrolename='class'),
+     ]
+ 
+     allow_nesting = False
+@@ -399,25 +429,25 @@ class PyObject(ObjectDescription):
+         if classname:
+             add_module = False
+             if prefix and (prefix == classname or
+-                           prefix.startswith(classname + ".")):
+-                fullname = prefix + name
+-                # class name is given again in the signature
+-                prefix = prefix[len(classname):].lstrip('.')
++                       prefix.startswith(classname + ".")):
++            fullname = prefix + name
++            # class name is given again in the signature
++            prefix = prefix[len(classname):].lstrip('.')
+             elif prefix:
+-                # class name is given in the signature, but different
+-                # (shouldn't happen)
+-                fullname = classname + '.' + prefix + name
++            # class name is given in the signature, but different
++            # (shouldn't happen)
++            fullname = classname + '.' + prefix + name
+             else:
+-                # class name is not given in the signature
+-                fullname = classname + '.' + name
++            # class name is not given in the signature
++            fullname = classname + '.' + name
+         else:
+             add_module = True
+             if prefix:
+-                classname = prefix.rstrip('.')
+-                fullname = prefix + name
++            classname = prefix.rstrip('.')
++            fullname = prefix + name
+             else:
+-                classname = ''
+-                fullname = name
++            classname = ''
++            fullname = name
+ 
+         signode['module'] = modname
+         signode['class'] = classname
+@@ -431,27 +461,27 @@ class PyObject(ObjectDescription):
+             signode += addnodes.desc_addname(prefix, prefix)
+         elif add_module and self.env.config.add_module_names:
+             if modname and modname != 'exceptions':
+-                # exceptions are a special case, since they are documented in the
+-                # 'exceptions' module.
+-                nodetext = modname + '.'
+-                signode += addnodes.desc_addname(nodetext, nodetext)
++            # exceptions are a special case, since they are documented in the
++            # 'exceptions' module.
++            nodetext = modname + '.'
++            signode += addnodes.desc_addname(nodetext, nodetext)
+ 
+         signode += addnodes.desc_name(name, name)
+         if arglist:
+             try:
+-                signode += _parse_arglist(arglist, self.env)
++            signode += _parse_arglist(arglist, self.env)
+             except SyntaxError:
+-                # fallback to parse arglist original parser.
+-                # it supports to represent optional arguments (ex. "func(foo [, bar])")
+-                _pseudo_parse_arglist(signode, arglist)
++            # fallback to parse arglist original parser.
++            # it supports to represent optional arguments (ex. "func(foo [, bar])")
++            _pseudo_parse_arglist(signode, arglist)
+             except NotImplementedError as exc:
+-                logger.warning("could not parse arglist (%r): %s", arglist, exc,
+-                               location=signode)
+-                _pseudo_parse_arglist(signode, arglist)
++            logger.warning("could not parse arglist (%r): %s", arglist, exc,
++                           location=signode)
++            _pseudo_parse_arglist(signode, arglist)
+         else:
+             if self.needs_arglist():
+-                # for callables, add an empty parameter list
+-                signode += addnodes.desc_parameterlist()
++            # for callables, add an empty parameter list
++            signode += addnodes.desc_parameterlist()
+ 
+         if retann:
+             children = _parse_annotation(retann, self.env)
+@@ -468,7 +498,7 @@ class PyObject(ObjectDescription):
+         raise NotImplementedError('must be implemented in subclasses')
+ 
+     def add_target_and_index(self, name_cls: Tuple[str, str], sig: str,
+-                             signode: desc_signature) -> None:
++                         signode: desc_signature) -> None:
+         modname = self.options.get('module', self.env.ref_context.get('py:module'))
+         fullname = (modname + '.' if modname else '') + name_cls[0]
+         node_id = make_id(self.env, self.state.document, '', fullname)
+@@ -487,7 +517,7 @@ class PyObject(ObjectDescription):
+         if 'noindexentry' not in self.options:
+             indextext = self.get_index_text(modname, name_cls)
+             if indextext:
+-                self.indexnode['entries'].append(('single', indextext, node_id, '', None))
++            self.indexnode['entries'].append(('single', indextext, node_id, '', None))
+ 
+     def before_content(self) -> None:
+         """Handle object nesting before content
+@@ -509,14 +539,14 @@ class PyObject(ObjectDescription):
+             # explicit prefix given in a signature
+             (fullname, name_prefix) = self.names[-1]
+             if self.allow_nesting:
+-                prefix = fullname
++            prefix = fullname
+             elif name_prefix:
+-                prefix = name_prefix.strip('.')
++            prefix = name_prefix.strip('.')
+         if prefix:
+             self.env.ref_context['py:class'] = prefix
+             if self.allow_nesting:
+-                classes = self.env.ref_context.setdefault('py:classes', [])
+-                classes.append(prefix)
++            classes = self.env.ref_context.setdefault('py:classes', [])
++            classes.append(prefix)
+         if 'module' in self.options:
+             modules = self.env.ref_context.setdefault('py:modules', [])
+             modules.append(self.env.ref_context.get('py:module'))
+@@ -535,17 +565,17 @@ class PyObject(ObjectDescription):
+         classes = self.env.ref_context.setdefault('py:classes', [])
+         if self.allow_nesting:
+             try:
+-                classes.pop()
++            classes.pop()
+             except IndexError:
+-                pass
++            pass
+         self.env.ref_context['py:class'] = (classes[-1] if len(classes) > 0
+-                                            else None)
++                                        else None)
+         if 'module' in self.options:
+             modules = self.env.ref_context.setdefault('py:modules', [])
+             if modules:
+-                self.env.ref_context['py:module'] = modules.pop()
++            self.env.ref_context['py:module'] = modules.pop()
+             else:
+-                self.env.ref_context.pop('py:module')
++            self.env.ref_context.pop('py:module')
+ 
+ 
+ class PyModulelevel(PyObject):
+@@ -556,13 +586,13 @@ class PyModulelevel(PyObject):
+     def run(self) -> List[Node]:
+         for cls in self.__class__.__mro__:
+             if cls.__name__ != 'DirectiveAdapter':
+-                warnings.warn('PyModulelevel is deprecated. '
+-                              'Please check the implementation of %s' % cls,
+-                              RemovedInSphinx40Warning, stacklevel=2)
+-                break
++            warnings.warn('PyModulelevel is deprecated. '
++                          'Please check the implementation of %s' % cls,
++                          RemovedInSphinx40Warning, stacklevel=2)
++            break
+         else:
+             warnings.warn('PyModulelevel is deprecated',
+-                          RemovedInSphinx40Warning, stacklevel=2)
++                      RemovedInSphinx40Warning, stacklevel=2)
+ 
+         return super().run()
+ 
+@@ -572,11 +602,11 @@ class PyModulelevel(PyObject):
+     def get_index_text(self, modname: str, name_cls: Tuple[str, str]) -> str:
+         if self.objtype == 'function':
+             if not modname:
+-                return _('%s() (built-in function)') % name_cls[0]
++            return _('%s() (built-in function)') % name_cls[0]
+             return _('%s() (in module %s)') % (name_cls[0], modname)
+         elif self.objtype == 'data':
+             if not modname:
+-                return _('%s (built-in variable)') % name_cls[0]
++            return _('%s (built-in variable)') % name_cls[0]
+             return _('%s (in module %s)') % (name_cls[0], modname)
+         else:
+             return ''
+@@ -600,7 +630,7 @@ class PyFunction(PyObject):
+         return True
+ 
+     def add_target_and_index(self, name_cls: Tuple[str, str], sig: str,
+-                             signode: desc_signature) -> None:
++                         signode: desc_signature) -> None:
+         super().add_target_and_index(name_cls, sig, signode)
+         if 'noindexentry' not in self.options:
+             modname = self.options.get('module', self.env.ref_context.get('py:module'))
+@@ -608,11 +638,11 @@ class PyFunction(PyObject):
+ 
+             name, cls = name_cls
+             if modname:
+-                text = _('%s() (in module %s)') % (name, modname)
+-                self.indexnode['entries'].append(('single', text, node_id, '', None))
++            text = _('%s() (in module %s)') % (name, modname)
++            self.indexnode['entries'].append(('single', text, node_id, '', None))
+             else:
+-                text = '%s; %s()' % (pairindextypes['builtin'], name)
+-                self.indexnode['entries'].append(('pair', text, node_id, '', None))
++            text = '%s; %s()' % (pairindextypes['builtin'], name)
++            self.indexnode['entries'].append(('pair', text, node_id, '', None))
+ 
+     def get_index_text(self, modname: str, name_cls: Tuple[str, str]) -> str:
+         # add index in own add_target_and_index() instead.
+@@ -688,7 +718,7 @@ class PyClasslike(PyObject):
+     def get_index_text(self, modname: str, name_cls: Tuple[str, str]) -> str:
+         if self.objtype == 'class':
+             if not modname:
+-                return _('%s (built-in class)') % name_cls[0]
++            return _('%s (built-in class)') % name_cls[0]
+             return _('%s (class in %s)') % (name_cls[0], modname)
+         elif self.objtype == 'exception':
+             return name_cls[0]
+@@ -704,13 +734,13 @@ class PyClassmember(PyObject):
+     def run(self) -> List[Node]:
+         for cls in self.__class__.__mro__:
+             if cls.__name__ != 'DirectiveAdapter':
+-                warnings.warn('PyClassmember is deprecated. '
+-                              'Please check the implementation of %s' % cls,
+-                              RemovedInSphinx40Warning, stacklevel=2)
+-                break
++            warnings.warn('PyClassmember is deprecated. '
++                          'Please check the implementation of %s' % cls,
++                          RemovedInSphinx40Warning, stacklevel=2)
++            break
+         else:
+             warnings.warn('PyClassmember is deprecated',
+-                          RemovedInSphinx40Warning, stacklevel=2)
++                      RemovedInSphinx40Warning, stacklevel=2)
+ 
+         return super().run()
+ 
+@@ -729,54 +759,54 @@ class PyClassmember(PyObject):
+         add_modules = self.env.config.add_module_names
+         if self.objtype == 'method':
+             try:
+-                clsname, methname = name.rsplit('.', 1)
++            clsname, methname = name.rsplit('.', 1)
+             except ValueError:
+-                if modname:
+-                    return _('%s() (in module %s)') % (name, modname)
+-                else:
+-                    return '%s()' % name
++            if modname:
++                return _('%s() (in module %s)') % (name, modname)
++            else:
++                return '%s()' % name
+             if modname and add_modules:
+-                return _('%s() (%s.%s method)') % (methname, modname, clsname)
++            return _('%s() (%s.%s method)') % (methname, modname, clsname)
+             else:
+-                return _('%s() (%s method)') % (methname, clsname)
++            return _('%s() (%s method)') % (methname, clsname)
+         elif self.objtype == 'staticmethod':
+             try:
+-                clsname, methname = name.rsplit('.', 1)
++            clsname, methname = name.rsplit('.', 1)
+             except ValueError:
+-                if modname:
+-                    return _('%s() (in module %s)') % (name, modname)
+-                else:
+-                    return '%s()' % name
++            if modname:
++                return _('%s() (in module %s)') % (name, modname)
++            else:
++                return '%s()' % name
+             if modname and add_modules:
+-                return _('%s() (%s.%s static method)') % (methname, modname,
+-                                                          clsname)
++            return _('%s() (%s.%s static method)') % (methname, modname,
++                                                      clsname)
+             else:
+-                return _('%s() (%s static method)') % (methname, clsname)
++            return _('%s() (%s static method)') % (methname, clsname)
+         elif self.objtype == 'classmethod':
+             try:
+-                clsname, methname = name.rsplit('.', 1)
++            clsname, methname = name.rsplit('.', 1)
+             except ValueError:
+-                if modname:
+-                    return _('%s() (in module %s)') % (name, modname)
+-                else:
+-                    return '%s()' % name
+             if modname:
+-                return _('%s() (%s.%s class method)') % (methname, modname,
+-                                                         clsname)
++                return _('%s() (in module %s)') % (name, modname)
++            else:
++                return '%s()' % name
++            if modname:
++            return _('%s() (%s.%s class method)') % (methname, modname,
++                                                     clsname)
+             else:
+-                return _('%s() (%s class method)') % (methname, clsname)
++            return _('%s() (%s class method)') % (methname, clsname)
+         elif self.objtype == 'attribute':
+             try:
+-                clsname, attrname = name.rsplit('.', 1)
++            clsname, attrname = name.rsplit('.', 1)
+             except ValueError:
+-                if modname:
+-                    return _('%s (in module %s)') % (name, modname)
+-                else:
+-                    return name
++            if modname:
++                return _('%s (in module %s)') % (name, modname)
++            else:
++                return name
+             if modname and add_modules:
+-                return _('%s (%s.%s attribute)') % (attrname, modname, clsname)
++            return _('%s (%s.%s attribute)') % (attrname, modname, clsname)
+             else:
+-                return _('%s (%s attribute)') % (attrname, clsname)
++            return _('%s (%s attribute)') % (attrname, clsname)
+         else:
+             return ''
+ 
+@@ -825,12 +855,12 @@ class PyMethod(PyObject):
+         try:
+             clsname, methname = name.rsplit('.', 1)
+             if modname and self.env.config.add_module_names:
+-                clsname = '.'.join([modname, clsname])
++            clsname = '.'.join([modname, clsname])
+         except ValueError:
+             if modname:
+-                return _('%s() (in module %s)') % (name, modname)
++            return _('%s() (in module %s)') % (name, modname)
+             else:
+-                return '%s()' % name
++            return '%s()' % name
+ 
+         if 'classmethod' in self.options:
+             return _('%s() (%s class method)') % (methname, clsname)
+@@ -910,12 +940,12 @@ class PyAttribute(PyObject):
+         try:
+             clsname, attrname = name.rsplit('.', 1)
+             if modname and self.env.config.add_module_names:
+-                clsname = '.'.join([modname, clsname])
++            clsname = '.'.join([modname, clsname])
+         except ValueError:
+             if modname:
+-                return _('%s (in module %s)') % (name, modname)
++            return _('%s (in module %s)') % (name, modname)
+             else:
+-                return name
++            return name
+ 
+         return _('%s (%s attribute)') % (attrname, clsname)
+ 
+@@ -927,13 +957,13 @@ class PyDecoratorMixin:
+     def handle_signature(self, sig: str, signode: desc_signature) -> Tuple[str, str]:
+         for cls in self.__class__.__mro__:
+             if cls.__name__ != 'DirectiveAdapter':
+-                warnings.warn('PyDecoratorMixin is deprecated. '
+-                              'Please check the implementation of %s' % cls,
+-                              RemovedInSphinx50Warning, stacklevel=2)
+-                break
++            warnings.warn('PyDecoratorMixin is deprecated. '
++                          'Please check the implementation of %s' % cls,
++                          RemovedInSphinx50Warning, stacklevel=2)
++            break
+         else:
+             warnings.warn('PyDecoratorMixin is deprecated',
+-                          RemovedInSphinx50Warning, stacklevel=2)
++                      RemovedInSphinx50Warning, stacklevel=2)
+ 
+         ret = super().handle_signature(sig, signode)  # type: ignore
+         signode.insert(0, addnodes.desc_addname('@', '@'))
+@@ -976,15 +1006,15 @@ class PyModule(SphinxDirective):
+             # Note: Will removed in Sphinx-5.0  (RemovedInSphinx50Warning)
+             old_node_id = self.make_old_id(modname)
+             if node_id != old_node_id and old_node_id not in self.state.document.ids:
+-                target['ids'].append(old_node_id)
++            target['ids'].append(old_node_id)
+ 
+             self.state.document.note_explicit_target(target)
+ 
+             domain.note_module(modname,
+-                               node_id,
+-                               self.options.get('synopsis', ''),
+-                               self.options.get('platform', ''),
+-                               'deprecated' in self.options)
++                           node_id,
++                           self.options.get('synopsis', ''),
++                           self.options.get('platform', ''),
++                           'deprecated' in self.options)
+             domain.note_object(modname, 'module', node_id, location=target)
+ 
+             # the platform and synopsis aren't printed; in fact, they are only
+@@ -1029,7 +1059,7 @@ class PyCurrentModule(SphinxDirective):
+ 
+ class PyXRefRole(XRefRole):
+     def process_link(self, env: BuildEnvironment, refnode: Element,
+-                     has_explicit_title: bool, title: str, target: str) -> Tuple[str, str]:
++                 has_explicit_title: bool, title: str, target: str) -> Tuple[str, str]:
+         refnode['py:module'] = env.ref_context.get('py:module')
+         refnode['py:class'] = env.ref_context.get('py:class')
+         if not has_explicit_title:
+@@ -1038,10 +1068,10 @@ class PyXRefRole(XRefRole):
+             # if the first character is a tilde, don't display the module/class
+             # parts of the contents
+             if title[0:1] == '~':
+-                title = title[1:]
+-                dot = title.rfind('.')
+-                if dot != -1:
+-                    title = title[dot + 1:]
++            title = title[1:]
++            dot = title.rfind('.')
++            if dot != -1:
++                title = title[dot + 1:]
+         # if the first character is a dot, search more specific namespaces first
+         # else search builtins first
+         if target[0:1] == '.':
+@@ -1059,10 +1089,10 @@ def filter_meta_fields(app: Sphinx, domain: str, objtype: str, content: Element)
+         if isinstance(node, nodes.field_list):
+             fields = cast(List[nodes.field], node)
+             for field in fields:
+-                field_name = cast(nodes.field_body, field[0]).astext().strip()
+-                if field_name == 'meta' or field_name.startswith('meta '):
+-                    node.remove(field)
+-                    break
++            field_name = cast(nodes.field_body, field[0]).astext().strip()
++            if field_name == 'meta' or field_name.startswith('meta '):
++                node.remove(field)
++                break
+ 
+ 
+ class PythonModuleIndex(Index):
+@@ -1075,7 +1105,7 @@ class PythonModuleIndex(Index):
+     shortname = _('modules')
+ 
+     def generate(self, docnames: Iterable[str] = None
+-                 ) -> Tuple[List[Tuple[str, List[IndexEntry]]], bool]:
++             ) -> Tuple[List[Tuple[str, List[IndexEntry]]], bool]:
+         content = {}  # type: Dict[str, List[IndexEntry]]
+         # list of prefixes to ignore
+         ignores = None  # type: List[str]
+@@ -1083,48 +1113,48 @@ class PythonModuleIndex(Index):
+         ignores = sorted(ignores, key=len, reverse=True)
+         # list of all modules, sorted by module name
+         modules = sorted(self.domain.data['modules'].items(),
+-                         key=lambda x: x[0].lower())
++                     key=lambda x: x[0].lower())
+         # sort out collapsable modules
+         prev_modname = ''
+         num_toplevels = 0
+         for modname, (docname, node_id, synopsis, platforms, deprecated) in modules:
+             if docnames and docname not in docnames:
+-                continue
++            continue
+ 
+             for ignore in ignores:
+-                if modname.startswith(ignore):
+-                    modname = modname[len(ignore):]
+-                    stripped = ignore
+-                    break
++            if modname.startswith(ignore):
++                modname = modname[len(ignore):]
++                stripped = ignore
++                break
+             else:
+-                stripped = ''
++            stripped = ''
+ 
+             # we stripped the whole module name?
+             if not modname:
+-                modname, stripped = stripped, ''
++            modname, stripped = stripped, ''
+ 
+             entries = content.setdefault(modname[0].lower(), [])
+ 
+             package = modname.split('.')[0]
+             if package != modname:
+-                # it's a submodule
+-                if prev_modname == package:
+-                    # first submodule - make parent a group head
+-                    if entries:
+-                        last = entries[-1]
+-                        entries[-1] = IndexEntry(last[0], 1, last[2], last[3],
+-                                                 last[4], last[5], last[6])
+-                elif not prev_modname.startswith(package):
+-                    # submodule without parent in list, add dummy entry
+-                    entries.append(IndexEntry(stripped + package, 1, '', '', '', '', ''))
+-                subtype = 2
++            # it's a submodule
++            if prev_modname == package:
++                # first submodule - make parent a group head
++                if entries:
++                    last = entries[-1]
++                    entries[-1] = IndexEntry(last[0], 1, last[2], last[3],
++                                             last[4], last[5], last[6])
++            elif not prev_modname.startswith(package):
++                # submodule without parent in list, add dummy entry
++                entries.append(IndexEntry(stripped + package, 1, '', '', '', '', ''))
++            subtype = 2
+             else:
+-                num_toplevels += 1
+-                subtype = 0
++            num_toplevels += 1
++            subtype = 0
+ 
+             qualifier = _('Deprecated') if deprecated else ''
+             entries.append(IndexEntry(stripped + modname, subtype, docname,
+-                                      node_id, platforms, qualifier, synopsis))
++                                  node_id, platforms, qualifier, synopsis))
+             prev_modname = modname
+ 
+         # apply heuristics when to collapse modindex at page load:
+@@ -1199,8 +1229,8 @@ class PythonDomain(Domain):
+         if name in self.objects:
+             other = self.objects[name]
+             logger.warning(__('duplicate object description of %s, '
+-                              'other instance in %s, use :noindex: for one of them'),
+-                           name, other.docname, location=location)
++                          'other instance in %s, use :noindex: for one of them'),
++                       name, other.docname, location=location)
+         self.objects[name] = ObjectEntry(self.env.docname, node_id, objtype)
+ 
+     @property
+@@ -1208,34 +1238,34 @@ class PythonDomain(Domain):
+         return self.data.setdefault('modules', {})  # modname -> ModuleEntry
+ 
+     def note_module(self, name: str, node_id: str, synopsis: str,
+-                    platform: str, deprecated: bool) -> None:
++                platform: str, deprecated: bool) -> None:
+         """Note a python module for cross reference.
+ 
+         .. versionadded:: 2.1
+         """
+         self.modules[name] = ModuleEntry(self.env.docname, node_id,
+-                                         synopsis, platform, deprecated)
++                                     synopsis, platform, deprecated)
+ 
+     def clear_doc(self, docname: str) -> None:
+         for fullname, obj in list(self.objects.items()):
+             if obj.docname == docname:
+-                del self.objects[fullname]
++            del self.objects[fullname]
+         for modname, mod in list(self.modules.items()):
+             if mod.docname == docname:
+-                del self.modules[modname]
++            del self.modules[modname]
+ 
+     def merge_domaindata(self, docnames: List[str], otherdata: Dict) -> None:
+         # XXX check duplicates?
+         for fullname, obj in otherdata['objects'].items():
+             if obj.docname in docnames:
+-                self.objects[fullname] = obj
++            self.objects[fullname] = obj
+         for modname, mod in otherdata['modules'].items():
+             if mod.docname in docnames:
+-                self.modules[modname] = mod
++            self.modules[modname] = mod
+ 
+     def find_obj(self, env: BuildEnvironment, modname: str, classname: str,
+-                 name: str, type: str, searchmode: int = 0
+-                 ) -> List[Tuple[str, ObjectEntry]]:
++             name: str, type: str, searchmode: int = 0
++             ) -> List[Tuple[str, ObjectEntry]]:
+         """Find a Python object for "name", perhaps using the given module
+         and/or classname.  Returns a list of (name, object entry) tuples.
+         """
+@@ -1251,52 +1281,52 @@ class PythonDomain(Domain):
+         newname = None
+         if searchmode == 1:
+             if type is None:
+-                objtypes = list(self.object_types)
++            objtypes = list(self.object_types)
+             else:
+-                objtypes = self.objtypes_for_role(type)
++            objtypes = self.objtypes_for_role(type)
+             if objtypes is not None:
+-                if modname and classname:
+-                    fullname = modname + '.' + classname + '.' + name
+-                    if fullname in self.objects and self.objects[fullname].objtype in objtypes:
+-                        newname = fullname
+-                if not newname:
+-                    if modname and modname + '.' + name in self.objects and \
+-                       self.objects[modname + '.' + name].objtype in objtypes:
+-                        newname = modname + '.' + name
+-                    elif name in self.objects and self.objects[name].objtype in objtypes:
+-                        newname = name
+-                    else:
+-                        # "fuzzy" searching mode
+-                        searchname = '.' + name
+-                        matches = [(oname, self.objects[oname]) for oname in self.objects
+-                                   if oname.endswith(searchname) and
+-                                   self.objects[oname].objtype in objtypes]
++            if modname and classname:
++                fullname = modname + '.' + classname + '.' + name
++                if fullname in self.objects and self.objects[fullname].objtype in objtypes:
++                    newname = fullname
++            if not newname:
++                if modname and modname + '.' + name in self.objects and \
++                   self.objects[modname + '.' + name].objtype in objtypes:
++                    newname = modname + '.' + name
++                elif name in self.objects and self.objects[name].objtype in objtypes:
++                    newname = name
++                else:
++                    # "fuzzy" searching mode
++                    searchname = '.' + name
++                    matches = [(oname, self.objects[oname]) for oname in self.objects
++                               if oname.endswith(searchname) and
++                               self.objects[oname].objtype in objtypes]
+         else:
+             # NOTE: searching for exact match, object type is not considered
+             if name in self.objects:
+-                newname = name
++            newname = name
+             elif type == 'mod':
+-                # only exact matches allowed for modules
+-                return []
++            # only exact matches allowed for modules
++            return []
+             elif classname and classname + '.' + name in self.objects:
+-                newname = classname + '.' + name
++            newname = classname + '.' + name
+             elif modname and modname + '.' + name in self.objects:
+-                newname = modname + '.' + name
++            newname = modname + '.' + name
+             elif modname and classname and \
+-                    modname + '.' + classname + '.' + name in self.objects:
+-                newname = modname + '.' + classname + '.' + name
++                modname + '.' + classname + '.' + name in self.objects:
++            newname = modname + '.' + classname + '.' + name
+         if newname is not None:
+             matches.append((newname, self.objects[newname]))
+         return matches
+ 
+     def resolve_xref(self, env: BuildEnvironment, fromdocname: str, builder: Builder,
+-                     type: str, target: str, node: pending_xref, contnode: Element
+-                     ) -> Element:
++                 type: str, target: str, node: pending_xref, contnode: Element
++                 ) -> Element:
+         modname = node.get('py:module')
+         clsname = node.get('py:class')
+         searchmode = 1 if node.hasattr('refspecific') else 0
+         matches = self.find_obj(env, modname, clsname, target,
+-                                type, searchmode)
++                            type, searchmode)
+ 
+         if not matches and type == 'attr':
+             # fallback to meth (for property)
+@@ -1306,8 +1336,8 @@ class PythonDomain(Domain):
+             return None
+         elif len(matches) > 1:
+             logger.warning(__('more than one target found for cross-reference %r: %s'),
+-                           target, ', '.join(match[0] for match in matches),
+-                           type='ref', subtype='python', location=node)
++                       target, ', '.join(match[0] for match in matches),
++                       type='ref', subtype='python', location=node)
+         name, obj = matches[0]
+ 
+         if obj[2] == 'module':
+@@ -1316,8 +1346,8 @@ class PythonDomain(Domain):
+             return make_refnode(builder, fromdocname, obj[0], obj[1], contnode, name)
+ 
+     def resolve_any_xref(self, env: BuildEnvironment, fromdocname: str, builder: Builder,
+-                         target: str, node: pending_xref, contnode: Element
+-                         ) -> List[Tuple[str, Element]]:
++                     target: str, node: pending_xref, contnode: Element
++                     ) -> List[Tuple[str, Element]]:
+         modname = node.get('py:module')
+         clsname = node.get('py:class')
+         results = []  # type: List[Tuple[str, Element]]
+@@ -1326,17 +1356,17 @@ class PythonDomain(Domain):
+         matches = self.find_obj(env, modname, clsname, target, None, 1)
+         for name, obj in matches:
+             if obj[2] == 'module':
+-                results.append(('py:mod',
+-                                self._make_module_refnode(builder, fromdocname,
+-                                                          name, contnode)))
++            results.append(('py:mod',
++                            self._make_module_refnode(builder, fromdocname,
++                                                      name, contnode)))
+             else:
+-                results.append(('py:' + self.role_for_objtype(obj[2]),
+-                                make_refnode(builder, fromdocname, obj[0], obj[1],
+-                                             contnode, name)))
++            results.append(('py:' + self.role_for_objtype(obj[2]),
++                            make_refnode(builder, fromdocname, obj[0], obj[1],
++                                         contnode, name)))
+         return results
+ 
+     def _make_module_refnode(self, builder: Builder, fromdocname: str, name: str,
+-                             contnode: Node) -> Element:
++                         contnode: Node) -> Element:
+         # get additional info for modules
+         module = self.modules[name]
+         title = name
+@@ -1347,14 +1377,14 @@ class PythonDomain(Domain):
+         if module.platform:
+             title += ' (' + module.platform + ')'
+         return make_refnode(builder, fromdocname, module.docname, module.node_id,
+-                            contnode, title)
++                        contnode, title)
+ 
+     def get_objects(self) -> Iterator[Tuple[str, str, str, str, str, int]]:
+         for modname, mod in self.modules.items():
+             yield (modname, modname, 'module', mod.docname, mod.node_id, 0)
+         for refname, obj in self.objects.items():
+             if obj.objtype != 'module':  # modules are already handled
+-                yield (refname, refname, obj.objtype, obj.docname, obj.node_id, 1)
++            yield (refname, refname, obj.objtype, obj.docname, obj.node_id, 1)
+ 
+     def get_full_qualified_name(self, node: Element) -> str:
+         modname = node.get('py:module')
+@@ -1367,7 +1397,7 @@ class PythonDomain(Domain):
+ 
+ 
+ def builtin_resolver(app: Sphinx, env: BuildEnvironment,
+-                     node: pending_xref, contnode: Element) -> Element:
++                 node: pending_xref, contnode: Element) -> Element:
+     """Do not emit nitpicky warnings for built-in types."""
+     def istyping(s: str) -> bool:
+         if s.startswith('typing.'):
+diff --git a/tox.ini b/tox.ini
+index a61299979..e2baccc07 100644
+--- a/tox.ini
++++ b/tox.ini
+@@ -28,7 +28,7 @@ setenv =
+     PYTHONWARNINGS = all,ignore::ImportWarning:importlib._bootstrap_external,ignore::DeprecationWarning:site,ignore::DeprecationWarning:distutils
+     PYTEST_ADDOPTS = --color yes
+ commands=
+-    pytest --durations 25 {posargs}
++    pytest -rA --durations 25 {posargs}
+ 
+ [testenv:flake8]
+ basepython = python3

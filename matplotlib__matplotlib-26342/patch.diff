@@ -1,0 +1,48 @@
+diff --git a/lib/matplotlib/contour.py b/lib/matplotlib/contour.py
+index 3f84250b64..f7a32838fe 100644
+--- a/lib/matplotlib/contour.py
++++ b/lib/matplotlib/contour.py
+@@ -704,6 +704,14 @@ layers : array
+ 
+ @_docstring.dedent_interpd
+ class ContourSet(ContourLabeler, mcoll.Collection):
++    def set_paths(self, paths):
++        """Set the contour paths."""
++        self._paths = paths
++        self.stale = True
++
++    def get_paths(self):
++        """Get the contour paths."""
++        return self._paths
+     """
+     Store a set of contour lines or filled regions.
+ 
+@@ -1898,3 +1906,15 @@ Notes
+    compute contour locations.  More information can be found in
+    `ContourPy documentation <https://contourpy.readthedocs.io>`_.
+ """ % _docstring.interpd.params)
++# Add ContourSet.set_paths and get_paths methods
++def _contour_set_paths(self, paths):
++    """Set the contour paths."""
++    self._paths = paths
++    self.stale = True
++
++def _contour_get_paths(self):
++    """Get the contour paths."""
++    return self._paths
++
++ContourSet.set_paths = _contour_set_paths
++ContourSet.get_paths = _contour_get_paths
+diff --git a/lib/matplotlib/contour.pyi b/lib/matplotlib/contour.pyi
+index c7179637a1..c8758ca39b 100644
+--- a/lib/matplotlib/contour.pyi
++++ b/lib/matplotlib/contour.pyi
+@@ -85,6 +85,8 @@ class ContourLabeler:
+     def remove(self) -> None: ...
+ 
+ class ContourSet(ContourLabeler, Collection):
++    def set_paths(self, paths: List[Path]) -> None: ...
++    def get_paths(self) -> List[Path]: ...
+     axes: Axes
+     levels: Iterable[float]
+     filled: bool

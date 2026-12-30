@@ -1,0 +1,88 @@
+diff --git a/sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py b/sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py
+index ad6a5a8ca..b1b6637c2 100644
+--- a/sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py
++++ b/sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py
+@@ -204,8 +204,14 @@ class BaseHistGradientBoosting(BaseEstimator, ABC):
+             # Initialize structures and attributes related to early stopping
+             self.scorer_ = None  # set if scoring != loss
+             raw_predictions_val = None  # set if scoring == loss and use val
+-            self.train_score_ = []
+-            self.validation_score_ = []
++        # Map integer-encoded labels back to original classes for scoring 
++        if hasattr(self, "classes_"): 
++            y_small_train = self.classes_[y_small_train.astype(int)]
++        self.train_score_ = []
++            # Map integer-encoded labels back to original classes for scoring 
++            if hasattr(self, "classes_"): 
++                y_val = self.classes_[y_val.astype(int)]
++        self.validation_score_ = []
+ 
+             if self.do_early_stopping_:
+                 # populate train_score and validation_score with the
+@@ -267,8 +273,8 @@ class BaseHistGradientBoosting(BaseEstimator, ABC):
+                 )
+ 
+             # Convert array attributes to lists
+-            self.train_score_ = self.train_score_.tolist()
+-            self.validation_score_ = self.validation_score_.tolist()
++        self.train_score_ = self.train_score_.tolist()
++        self.validation_score_ = self.validation_score_.tolist()
+ 
+             # Compute raw predictions
+             raw_predictions = self._raw_predict(X_binned_train)
+@@ -431,7 +437,7 @@ class BaseHistGradientBoosting(BaseEstimator, ABC):
+         )
+ 
+         if self._use_validation_data:
+-            self.validation_score_.append(
++        self.validation_score_.append(
+                 self.scorer_(self, X_binned_val, y_val)
+             )
+             return self._should_stop(self.validation_score_)
+@@ -448,16 +454,28 @@ class BaseHistGradientBoosting(BaseEstimator, ABC):
+         Scores are computed on validation data or on training data.
+         """
+ 
++        # Map integer-encoded labels back to original classes for scoring 
++        if hasattr(self, "classes_"): 
++            y_small_train = self.classes_[y_small_train.astype(int)]
+         self.train_score_.append(
+             -self.loss_(y_train, raw_predictions)
+         )
+ 
+         if self._use_validation_data:
+-            self.validation_score_.append(
++            # Map integer-encoded labels back to original classes for scoring 
++            if hasattr(self, "classes_"): 
++                y_val = self.classes_[y_val.astype(int)]
++        self.validation_score_.append(
+                 -self.loss_(y_val, raw_predictions_val)
+             )
++            # Map integer-encoded labels back to original classes for scoring 
++            if hasattr(self, "classes_"): 
++                y_val = self.classes_[y_val.astype(int)]
+             return self._should_stop(self.validation_score_)
+         else:
++        # Map integer-encoded labels back to original classes for scoring 
++        if hasattr(self, "classes_"): 
++            y_small_train = self.classes_[y_small_train.astype(int)]
+             return self._should_stop(self.train_score_)
+ 
+     def _should_stop(self, scores):
+@@ -536,9 +554,15 @@ class BaseHistGradientBoosting(BaseEstimator, ABC):
+                 factor = 1
+                 name = 'score'
+             log_msg += "train {}: {:.5f}, ".format(name, factor *
+-                                                   self.train_score_[-1])
++        # Map integer-encoded labels back to original classes for scoring 
++        if hasattr(self, "classes_"): 
++            y_small_train = self.classes_[y_small_train.astype(int)]
++        self.train_score_[-1])
+             if self._use_validation_data:
+                 log_msg += "val {}: {:.5f}, ".format(
++            # Map integer-encoded labels back to original classes for scoring 
++            if hasattr(self, "classes_"): 
++                y_val = self.classes_[y_val.astype(int)]
+                     name, factor * self.validation_score_[-1])
+ 
+         iteration_time = time() - iteration_start_time

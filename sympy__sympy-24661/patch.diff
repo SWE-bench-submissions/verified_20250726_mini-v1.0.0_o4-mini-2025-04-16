@@ -1,0 +1,25 @@
+diff --git a/sympy/parsing/sympy_parser.py b/sympy/parsing/sympy_parser.py
+index 52711d1324..0cd77c2c7b 100644
+--- a/sympy/parsing/sympy_parser.py
++++ b/sympy/parsing/sympy_parser.py
+@@ -1100,6 +1100,20 @@ def evaluateFalse(s: str):
+ 
+ 
+ class EvaluateFalseTransformer(ast.NodeTransformer):
++    def visit_Compare(self, node):
++        left = self.visit(node.left)
++        comps = [self.visit(c) for c in node.comparators]
++        op_map = {ast.Lt: "Lt", ast.LtE: "Le", ast.Gt: "Gt", ast.GtE: "Ge", ast.Eq: "Eq", ast.NotEq: "Ne"}
++        if len(node.ops) == 1:
++            cls = op_map[type(node.ops[0])]
++            return ast.Call(func=ast.Name(id=cls, ctx=ast.Load()), args=[left, comps[0]], keywords=[ast.keyword(arg="evaluate", value=ast.NameConstant(value=False, ctx=ast.Load()))], starargs=None, kwargs=None)
++        calls = []
++        prev = left
++        for op, comp in zip(node.ops, comps):
++            cls = op_map[type(op)]
++            calls.append(ast.Call(func=ast.Name(id=cls, ctx=ast.Load()), args=[prev, comp], keywords=[ast.keyword(arg="evaluate", value=ast.NameConstant(value=False, ctx=ast.Load()))], starargs=None, kwargs=None))
++            prev = comp
++        return ast.Call(func=ast.Name(id="And", ctx=ast.Load()), args=calls, keywords=[ast.keyword(arg="evaluate", value=ast.NameConstant(value=False, ctx=ast.Load()))], starargs=None, kwargs=None)
+     operators = {
+         ast.Add: 'Add',
+         ast.Mult: 'Mul',

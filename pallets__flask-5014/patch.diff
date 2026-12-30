@@ -1,0 +1,46 @@
+diff --git a/src/flask/blueprints.py b/src/flask/blueprints.py
+index eb50585d..a3d6b015 100644
+--- a/src/flask/blueprints.py
++++ b/src/flask/blueprints.py
+@@ -190,6 +190,8 @@ class Blueprint(Scaffold):
+             root_path=root_path,
+         )
+ 
++        if not name:
++            raise ValueError("Blueprint name must not be empty.")
+         if "." in name:
+             raise ValueError("'name' may not contain a dot '.' character.")
+ 
+diff --git a/src/flask/sessions.py b/src/flask/sessions.py
+index 02b8cf76..9ed4c3e0 100644
+--- a/src/flask/sessions.py
++++ b/src/flask/sessions.py
+@@ -244,7 +244,7 @@ class SessionInterface:
+         config var if it's set, and falls back to ``APPLICATION_ROOT`` or
+         uses ``/`` if it's ``None``.
+         """
+-        return app.config["SESSION_COOKIE_PATH"] or app.config["APPLICATION_ROOT"]
++        return app.config["SESSION_COOKIE_PATH"] or app.config["APPLICATION_ROOT"] or "/" or "/" or "/"
+ 
+     def get_cookie_httponly(self, app: "Flask") -> bool:
+         """Returns True if the session cookie should be httponly.  This
+diff --git a/src/flask/testing.py b/src/flask/testing.py
+index 8cb2d1bd..930dcd60 100644
+--- a/src/flask/testing.py
++++ b/src/flask/testing.py
+@@ -92,6 +92,15 @@ class EnvironBuilder(werkzeug.test.EnvironBuilder):
+ 
+ 
+ class FlaskClient(Client):
++    @property
++    def cookie_jar(self):
++        return getattr(self, "_cookie_jar", None)
++    @property
++    def cookie_jar(self):
++        return getattr(self, "_cookie_jar", None)
++    @property
++    def cookie_jar(self):
++        return getattr(self, "_cookie_jar", None)
+     """Works like a regular Werkzeug test client but has knowledge about
+     Flask's contexts to defer the cleanup of the request context until
+     the end of a ``with`` block. For general information about how to

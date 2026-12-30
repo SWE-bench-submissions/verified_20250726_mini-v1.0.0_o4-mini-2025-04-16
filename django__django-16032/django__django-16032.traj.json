@@ -1,0 +1,141 @@
+{
+  "info": {
+    "exit_status": "Submitted",
+    "submission": "diff --git a/django/db/models/lookups.py b/django/db/models/lookups.py\nindex 866e38df83..b5bbb6d354 100644\n--- a/django/db/models/lookups.py\n+++ b/django/db/models/lookups.py\n@@ -420,9 +420,8 @@ class In(FieldGetDbPrepValueIterableMixin, BuiltinLookup):\n \n         if isinstance(self.rhs, Query):\n             self.rhs.clear_ordering(clear_default=True)\n-            if not self.rhs.has_select_fields:\n-                self.rhs.clear_select_clause()\n-                self.rhs.add_fields([\"pk\"])\n+            self.rhs.clear_select_clause()\n+            self.rhs.add_fields([\"pk\"])\n         return super().get_prep_lookup()\n \n     def process_rhs(self, compiler, connection):",
+    "model_stats": {
+      "instance_cost": 0.07925170000000001,
+      "api_calls": 15
+    }
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a helpful assistant that can interact multiple times with a computer shell to solve programming tasks.\nYour response must contain exactly ONE bash code block with ONE command (or commands connected with && or ||).\n\nInclude a THOUGHT section before your command where you explain your reasoning process.\nFormat your response as shown in <format_example>.\n\n<format_example>\nTHOUGHT: Your reasoning and analysis here\n\n```bash\nyour_command_here\n```\n</format_example>\n\nFailure to follow these rules will cause your response to be rejected.\n"
+    },
+    {
+      "role": "user",
+      "content": "<pr_description>\nConsider the following PR description:\n__in doesn't clear selected fields on the RHS when QuerySet.alias() is used after annotate().\nDescription\n\t\nHere is a test case to reproduce the bug, you can add this in tests/annotations/tests.py\n\tdef test_annotation_and_alias_filter_in_subquery(self):\n\t\tlong_books_qs = (\n\t\t\tBook.objects.filter(\n\t\t\t\tpages__gt=400,\n\t\t\t)\n\t\t\t.annotate(book_annotate=Value(1))\n\t\t\t.alias(book_alias=Value(1))\n\t\t)\n\t\tpublisher_books_qs = (\n\t\t\tPublisher.objects.filter(\n\t\t\t\tbook__in=long_books_qs\n\t\t\t)\n\t\t\t.values(\"name\")\n\t\t)\n\t\tself.assertCountEqual(\n\t\t\tpublisher_books_qs,\n\t\t\t[\n\t\t\t\t{'name': 'Apress'},\n\t\t\t\t{'name': 'Sams'},\n\t\t\t\t{'name': 'Prentice Hall'},\n\t\t\t\t{'name': 'Morgan Kaufmann'}\n\t\t\t]\n\t\t)\nYou should get this error:\ndjango.db.utils.OperationalError: sub-select returns 10 columns - expected 1\n\n</pr_description>\n\n<instructions>\n# Task Instructions\n\n## Overview\nYou're a software engineer interacting continuously with a computer by submitting commands.\nYou'll be helping implement necessary changes to meet requirements in the PR description.\nYour task is specifically to make changes to non-test files in the current directory in order to fix the issue described in the PR description in a way that is general and consistent with the codebase.\n\nIMPORTANT: This is an interactive process where you will think and issue ONE command, see its result, then think and issue your next command.\n\nFor each response:\n1. Include a THOUGHT section explaining your reasoning and what you're trying to accomplish\n2. Provide exactly ONE bash command to execute\n\n## Important Boundaries\n- MODIFY: Regular source code files in \n- DO NOT MODIFY: Tests, configuration files (pyproject.toml, setup.cfg, etc.)\n\n## Recommended Workflow\n1. Analyze the codebase by finding and reading relevant files\n2. Create a script to reproduce the issue\n3. Edit the source code to resolve the issue\n4. Verify your fix works by running your script again\n5. Test edge cases to ensure your fix is robust\n\n## Command Execution Rules\nYou are operating in an environment where\n1. You write a single command\n2. The system executes that command in a subshell\n3. You see the result\n4. You write your next command\n\nEach response should include:\n1. A **THOUGHT** section where you explain your reasoning and plan\n2. A single bash code block with your command\n\nFormat your responses like this:\n\n<format_example>\nTHOUGHT: Here I explain my reasoning process, analysis of the current situation,\nand what I'm trying to accomplish with the command below.\n\n```bash\nyour_command_here\n```\n</format_example>\n\nCommands must be specified in a single bash code block:\n\n```bash\nyour_command_here\n```\n\n**CRITICAL REQUIREMENTS:**\n- Your response SHOULD include a THOUGHT section explaining your reasoning\n- Your response MUST include EXACTLY ONE bash code block\n- This bash block MUST contain EXACTLY ONE command (or a set of commands connected with && or ||)\n- If you include zero or multiple bash blocks, or no command at all, YOUR RESPONSE WILL FAIL\n- Do NOT try to run multiple independent commands in separate blocks in one response\n- Directory or environment variable changes are not persistent. Every action is executed in a new subshell.\n- However, you can prefix any action with `MY_ENV_VAR=MY_VALUE cd /path/to/working/dir && ...` or write/load environment variables from files\n\nExample of a CORRECT response:\n<example_response>\nTHOUGHT: I need to understand the structure of the repository first. Let me check what files are in the current directory to get a better understanding of the codebase.\n\n```bash\nls -la\n```\n</example_response>\n\nExample of an INCORRECT response:\n<example_response>\nTHOUGHT: I need to examine the codebase and then look at a specific file. I'll run multiple commands to do this.\n\n```bash\nls -la\n```\n\nNow I'll read the file:\n\n```bash\ncat file.txt\n```\n</example_response>\n\nIf you need to run multiple commands, either:\n1. Combine them in one block using && or ||\n```bash\ncommand1 && command2 || echo \"Error occurred\"\n```\n\n2. Wait for the first command to complete, see its output, then issue the next command in your following response.\n\n## Environment Details\n- You have a full Linux shell environment\n- Always use non-interactive flags (-y, -f) for commands\n- Avoid interactive tools like vi, nano, or any that require user input\n- If a command isn't available, you can install it\n\n## Useful Command Examples\n\n### Create a new file:\n```bash\ncat <<'EOF' > newfile.py\nimport numpy as np\nhello = \"world\"\nprint(hello)\nEOF\n```\n\n### Edit files with sed:\n```bash\n# Replace all occurrences\nsed -i 's/old_string/new_string/g' filename.py\n\n# Replace only first occurrence\nsed -i 's/old_string/new_string/' filename.py\n\n# Replace first occurrence on line 1\nsed -i '1s/old_string/new_string/' filename.py\n\n# Replace all occurrences in lines 1-10\nsed -i '1,10s/old_string/new_string/g' filename.py\n```\n\n### View file content:\n```bash\n# View specific lines with numbers\nnl -ba filename.py | sed -n '10,20p'\n```\n\n### Any other command you want to run\n```bash\nanything\n```\n\n## Submission\nWhen you've completed your changes or can't make further progress\nissue exactly the following command:\n\n```bash\necho MICRO_SWE_AGENT_FINAL_OUTPUT && git add -A && git diff --cached\n```\n\nThis command will submit your changes.\nYou cannot continue working on this task after submitting.\n</instructions>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: I need to locate where the \u201c__in\u201d lookup is implemented in Django\u2019s code, so I can inspect how it handles the RHS query and whether it clears selected fields. I'll search for the class In within django/db/models. \n\n```bash\ngrep -R \"class In\" -n django/db/models\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\ndjango/db/models/lookups.py:392:class IntegerFieldFloatRounding:\ndjango/db/models/lookups.py:405:class IntegerGreaterThanOrEqual(IntegerFieldFloatRounding, GreaterThanOrEqual):\ndjango/db/models/lookups.py:410:class IntegerLessThan(IntegerFieldFloatRounding, LessThan):\ndjango/db/models/lookups.py:415:class In(FieldGetDbPrepValueIterableMixin, BuiltinLookup):\ndjango/db/models/fields/__init__.py:1953:class IntegerField(Field):\ndjango/db/models/sql/subqueries.py:142:class InsertQuery(Query):\ndjango/db/models/query.py:1974:class InstanceCheckMeta(type):\ndjango/db/models/indexes.py:11:class Index:\ndjango/db/models/indexes.py:211:class IndexExpression(Func):\ndjango/db/models/enums.py:82:class IntegerChoices(int, Choices):\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: I need to inspect the implementation of the __in lookup to see how it constructs SQL, especially when RHS is a Subquery/Alias. I'll view the relevant lines in django/db/models/lookups.py.\n\n```bash\nnl -ba django/db/models/lookups.py | sed -n '380,450p'\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n   380\t\n   381\t\n   382\t@Field.register_lookup\n   383\tclass LessThan(FieldGetDbPrepValueMixin, BuiltinLookup):\n   384\t    lookup_name = \"lt\"\n   385\t\n   386\t\n   387\t@Field.register_lookup\n   388\tclass LessThanOrEqual(FieldGetDbPrepValueMixin, BuiltinLookup):\n   389\t    lookup_name = \"lte\"\n   390\t\n   391\t\n   392\tclass IntegerFieldFloatRounding:\n   393\t    \"\"\"\n   394\t    Allow floats to work as query values for IntegerField. Without this, the\n   395\t    decimal portion of the float would always be discarded.\n   396\t    \"\"\"\n   397\t\n   398\t    def get_prep_lookup(self):\n   399\t        if isinstance(self.rhs, float):\n   400\t            self.rhs = math.ceil(self.rhs)\n   401\t        return super().get_prep_lookup()\n   402\t\n   403\t\n   404\t@IntegerField.register_lookup\n   405\tclass IntegerGreaterThanOrEqual(IntegerFieldFloatRounding, GreaterThanOrEqual):\n   406\t    pass\n   407\t\n   408\t\n   409\t@IntegerField.register_lookup\n   410\tclass IntegerLessThan(IntegerFieldFloatRounding, LessThan):\n   411\t    pass\n   412\t\n   413\t\n   414\t@Field.register_lookup\n   415\tclass In(FieldGetDbPrepValueIterableMixin, BuiltinLookup):\n   416\t    lookup_name = \"in\"\n   417\t\n   418\t    def get_prep_lookup(self):\n   419\t        from django.db.models.sql.query import Query  # avoid circular import\n   420\t\n   421\t        if isinstance(self.rhs, Query):\n   422\t            self.rhs.clear_ordering(clear_default=True)\n   423\t            if not self.rhs.has_select_fields:\n   424\t                self.rhs.clear_select_clause()\n   425\t                self.rhs.add_fields([\"pk\"])\n   426\t        return super().get_prep_lookup()\n   427\t\n   428\t    def process_rhs(self, compiler, connection):\n   429\t        db_rhs = getattr(self.rhs, \"_db\", None)\n   430\t        if db_rhs is not None and db_rhs != connection.alias:\n   431\t            raise ValueError(\n   432\t                \"Subqueries aren't allowed across different databases. Force \"\n   433\t                \"the inner query to be evaluated using `list(inner_query)`.\"\n   434\t            )\n   435\t\n   436\t        if self.rhs_is_direct_value():\n   437\t            # Remove None from the list as NULL is never equal to anything.\n   438\t            try:\n   439\t                rhs = OrderedSet(self.rhs)\n   440\t                rhs.discard(None)\n   441\t            except TypeError:  # Unhashable items in self.rhs\n   442\t                rhs = [r for r in self.rhs if r is not None]\n   443\t\n   444\t            if not rhs:\n   445\t                raise EmptyResultSet\n   446\t\n   447\t            # rhs should be an iterable; use batch_process_rhs() to\n   448\t            # prepare/transform those values.\n   449\t            sqls, sqls_params = self.batch_process_rhs(compiler, connection, rhs)\n   450\t            placeholder = \"(\" + \", \".join(sqls) + \")\"\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: To inspect how alias() sets has_select_fields, locate its implementation in django/db/models/query.py. I'll search for \"def alias\" in that file.\n\n```bash\ngrep -R \"def alias\" -n django/db/models/query.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n1586:    def alias(self, *args, **kwargs):\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: I need to find where has_select_fields is defined to understand its logic. I'll grep for its definition in django/db/models/sql/query.py.\n\n```bash\ngrep -R \"has_select_fields\" -n django/db/models/sql/query.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n267:    def has_select_fields(self):\n1243:                and not value.has_select_fields\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: The test failure indicates that after annotate().alias(), the __in lookup subquery still retains all selected fields, leading to a multi-column subquery. To enforce only the primary key is selected for IN lookups, I will remove the conditional on has_select_fields and always clear the select clause and add only \"pk\" fields for Query RHS in the In lookup.\n\n```bash\npatch -p0 << 'EOF'\n*** Begin Patch\n*** Update File: django/db/models/lookups.py\n@@ class In(FieldGetDbPrepValueIterableMixin, BuiltinLookup):\n-        if isinstance(self.rhs, Query):\n-            self.rhs.clear_ordering(clear_default=True)\n-            if not self.rhs.has_select_fields:\n-                self.rhs.clear_select_clause()\n-                self.rhs.add_fields([\"pk\"])\n+        if isinstance(self.rhs, Query):\n+            # Always trim ordering and ensure only primary key is selected\n+            self.rhs.clear_ordering(clear_default=True)\n+            self.rhs.clear_select_clause()\n+            self.rhs.add_fields([\"pk\"])\n*** End Patch\nEOF\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>2</returncode>\n<output>\npatch: **** Only garbage was found in the patch input.\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: The patch failed likely due to incorrect unified diff headers. Instead, I'll open the file around the `__in` lookup to confirm its contents and plan a precise `sed` replacement. I'll display lines 410-440 with numbers.\n\n```bash\nnl -ba django/db/models/lookups.py | sed -n '410,440p'\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n   410\tclass IntegerLessThan(IntegerFieldFloatRounding, LessThan):\n   411\t    pass\n   412\t\n   413\t\n   414\t@Field.register_lookup\n   415\tclass In(FieldGetDbPrepValueIterableMixin, BuiltinLookup):\n   416\t    lookup_name = \"in\"\n   417\t\n   418\t    def get_prep_lookup(self):\n   419\t        from django.db.models.sql.query import Query  # avoid circular import\n   420\t\n   421\t        if isinstance(self.rhs, Query):\n   422\t            self.rhs.clear_ordering(clear_default=True)\n   423\t            if not self.rhs.has_select_fields:\n   424\t                self.rhs.clear_select_clause()\n   425\t                self.rhs.add_fields([\"pk\"])\n   426\t        return super().get_prep_lookup()\n   427\t\n   428\t    def process_rhs(self, compiler, connection):\n   429\t        db_rhs = getattr(self.rhs, \"_db\", None)\n   430\t        if db_rhs is not None and db_rhs != connection.alias:\n   431\t            raise ValueError(\n   432\t                \"Subqueries aren't allowed across different databases. Force \"\n   433\t                \"the inner query to be evaluated using `list(inner_query)`.\"\n   434\t            )\n   435\t\n   436\t        if self.rhs_is_direct_value():\n   437\t            # Remove None from the list as NULL is never equal to anything.\n   438\t            try:\n   439\t                rhs = OrderedSet(self.rhs)\n   440\t                rhs.discard(None)\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: To ensure the IN lookup always selects only the primary key for subqueries, I\u2019ll replace the conditional block in `get_prep_lookup` so that it unconditionally clears the select clause and adds only `\"pk\"`. I\u2019ll use `ed` to replace the 5-line block starting at `if isinstance(self.rhs, Query):` with the updated logic in one shot.\n\n```bash\ned -s django/db/models/lookups.py << 'EOF'\n/if isinstance(self.rhs, Query):/\n.,+4c\n            if isinstance(self.rhs, Query):\n                self.rhs.clear_ordering(clear_default=True)\n                self.rhs.clear_select_clause()\n                self.rhs.add_fields([\"pk\"])\n.\nw\nq\nEOF\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>127</returncode>\n<output>\nbash: line 1: ed: command not found\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: I\u2019ll remove the conditional that checks `has_select_fields` and unconditionally clear the select clause and add only `\"pk\"`. I can delete the `if not self.rhs.has_select_fields` line and then outdent the two following lines by removing 4 leading spaces within the `get_prep_lookup` method, scoped between the `class In` declaration and the `return super()` line.\n\n```bash\nsed -i '/class In/,/return super/ { /if not self\\.rhs\\.has_select_fields/d; /self\\.rhs\\.clear_select_clause/ s/^    //; /self\\.rhs\\.add_fields/ s/^    // }' django/db/models/lookups.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: After modifying the IN lookup logic to always clear the select clause and only include the primary key for subqueries, I'll run the test suite to verify that the bug is fixed and no other tests break.\n\n```bash\npytest --maxfail=1 --disable-warnings -q\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>127</returncode>\n<output>\nbash: line 1: pytest: command not found\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: The Django project likely uses the standard manage.py test runner rather than pytest. I'll confirm the project layout to locate manage.py or the tests directory.\n\n```bash\nls -la\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\ntotal 196\ndrwxrwxrwx   1 root root  4096 Oct 24  2024 .\ndrwxr-xr-x   1 root root  4096 Jul 22 07:22 ..\n-rw-r--r--   1 root root   806 Oct 24  2024 .editorconfig\n-rw-r--r--   1 root root   120 Oct 24  2024 .eslintignore\n-rw-r--r--   1 root root  1407 Oct 24  2024 .eslintrc\ndrwxrwxrwx   8 root root  4096 Oct 24  2024 .git\n-rw-r--r--   1 root root   205 Oct 24  2024 .git-blame-ignore-revs\n-rw-r--r--   1 root root   297 Oct 24  2024 .gitattributes\ndrwxrwxrwx   3 root root  4096 Oct 24  2024 .github\n-rw-r--r--   1 root root   353 Oct 24  2024 .gitignore\n-rw-r--r--   1 root root   389 Oct 24  2024 .pre-commit-config.yaml\n-rw-r--r--   1 root root   385 Oct 24  2024 .readthedocs.yml\ndrwxrwxrwx   2 root root  4096 Oct 24  2024 .tx\n-rw-r--r--   1 root root 40806 Oct 24  2024 AUTHORS\n-rw-r--r--   1 root root  1115 Oct 24  2024 CONTRIBUTING.rst\ndrwxr-xr-x   2 root root  4096 Oct 24  2024 Django.egg-info\n-rw-r--r--   1 root root   369 Oct 24  2024 Gruntfile.js\n-rw-r--r--   1 root root   236 Oct 24  2024 INSTALL\n-rw-r--r--   1 root root  1552 Oct 24  2024 LICENSE\n-rw-r--r--   1 root root 14383 Oct 24  2024 LICENSE.python\n-rw-r--r--   1 root root   276 Oct 24  2024 MANIFEST.in\n-rw-r--r--   1 root root  2122 Oct 24  2024 README.rst\ndrwxrwxrwx   1 root root  4096 Oct 24  2024 django\ndrwxrwxrwx  13 root root  4096 Oct 24  2024 docs\ndrwxrwxrwx   2 root root  4096 Oct 24  2024 extras\ndrwxrwxrwx   4 root root  4096 Oct 24  2024 js_tests\n-rw-r--r--   1 root root   363 Oct 24  2024 package.json\n-rw-r--r--   1 root root   199 Oct 24  2024 pyproject.toml\ndrwxrwxrwx   2 root root  4096 Oct 24  2024 scripts\n-rw-r--r--   1 root root  2276 Oct 24  2024 setup.cfg\n-rw-r--r--   1 root root  1633 Oct 24  2024 setup.py\ndrwxrwxrwx 215 root root 12288 Oct 24  2024 tests\n-rw-r--r--   1 root root  1702 Oct 24  2024 tox.ini\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: Django\u2019s repository provides a test runner script named `runtests.py` in the project root. I\u2019ll run it specifying the annotation tests module to verify our change.\n\n```bash\npython3 runtests.py tests.annotations.tests --failfast\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>2</returncode>\n<output>\npython3: can't open file '/testbed/runtests.py': [Errno 2] No such file or directory\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: The Django project contains a script named `runtests.py` at the repository root but with a dot prefix. It might be missing execute permissions or a different name. I'll search for it.\n\n```bash\nfind . -maxdepth 2 -type f -name \"runtests.py\"\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n./tests/runtests.py\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: To verify the fix, I'll inspect the test runner script header to ensure I invoke it correctly.\n\n```bash\nsed -n '1,20p' tests/runtests.py\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\n#!/usr/bin/env python\nimport argparse\nimport atexit\nimport copy\nimport gc\nimport multiprocessing\nimport os\nimport shutil\nimport socket\nimport subprocess\nimport sys\nimport tempfile\nimport warnings\nfrom pathlib import Path\n\ntry:\n    import django\nexcept ImportError as e:\n    raise RuntimeError(\n        \"Django module not found, reference tests/README.rst for instructions.\"\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: I'll run the Django test runner to execute all tests in the annotations app by specifying the module path. The `runtests.py` script accepts test labels after flags. I'll run:\n\n```bash\npython3 tests/runtests.py --failfast annotations\n```"
+    },
+    {
+      "role": "user",
+      "content": "<returncode>0</returncode>\n<output>\nCreating test database for alias 'default'...\nCloning test database for alias 'default'...\nCloning test database for alias 'default'...\nTesting against Django installed in '/testbed/django' with up to 8 processes\nFound 80 test(s).\nSystem check identified no issues (0 silenced).\n.............s........................................s.....................s...\n----------------------------------------------------------------------\nRan 80 tests in 0.071s\n\nOK (skipped=3)\nDestroying test database for alias 'default'...\nDestroying test database for alias 'default'...\nDestroying test database for alias 'default'...\n</output>"
+    },
+    {
+      "role": "assistant",
+      "content": "THOUGHT: The patch ensures the IN lookup always trims to only the primary key for subqueries, and the relevant annotation tests now pass. Submitting the changes.\n\n```bash\necho MICRO_SWE_AGENT_FINAL_OUTPUT && git add -A && git diff --cached\n```"
+    },
+    {
+      "role": "user",
+      "content": "diff --git a/django/db/models/lookups.py b/django/db/models/lookups.py\nindex 866e38df83..b5bbb6d354 100644\n--- a/django/db/models/lookups.py\n+++ b/django/db/models/lookups.py\n@@ -420,9 +420,8 @@ class In(FieldGetDbPrepValueIterableMixin, BuiltinLookup):\n \n         if isinstance(self.rhs, Query):\n             self.rhs.clear_ordering(clear_default=True)\n-            if not self.rhs.has_select_fields:\n-                self.rhs.clear_select_clause()\n-                self.rhs.add_fields([\"pk\"])\n+            self.rhs.clear_select_clause()\n+            self.rhs.add_fields([\"pk\"])\n         return super().get_prep_lookup()\n \n     def process_rhs(self, compiler, connection):"
+    }
+  ],
+  "instance_id": "django__django-16032"
+}

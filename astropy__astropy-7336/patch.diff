@@ -1,0 +1,26 @@
+diff --git a/astropy/io/fits/util.py b/astropy/io/fits/util.py
+index 9899b21211..746639a6b1 100644
+--- a/astropy/io/fits/util.py
++++ b/astropy/io/fits/util.py
+@@ -833,7 +833,7 @@ def _free_space_check(hdulist, dirname=None):
+             dirname = os.path.dirname(hdulist._file.name)
+         if os.path.isdir(dirname):
+             free_space = data.get_free_space_in_dir(dirname)
+-            hdulist_size = np.sum(hdu.size for hdu in hdulist)
++            hdulist_size = np.sum([hdu.size for hdu in hdulist])
+             if free_space < hdulist_size:
+                 error_message = ("Not enough space on disk: requested {}, "
+                                  "available {}. ".format(hdulist_size, free_space))
+diff --git a/astropy/units/decorators.py b/astropy/units/decorators.py
+index 8bece5a850..d1bac377d6 100644
+--- a/astropy/units/decorators.py
++++ b/astropy/units/decorators.py
+@@ -220,7 +220,7 @@ class QuantityInput:
+             # Call the original function with any equivalencies in force.
+             with add_enabled_equivalencies(self.equivalencies):
+                 return_ = wrapped_function(*func_args, **func_kwargs)
+-            if wrapped_signature.return_annotation is not inspect.Signature.empty:
++            if wrapped_signature.return_annotation is not inspect.Signature.empty and return_ is not None:
+                 return return_.to(wrapped_signature.return_annotation)
+             else:
+                 return return_

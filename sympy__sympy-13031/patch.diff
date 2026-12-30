@@ -1,0 +1,30 @@
+diff --git a/sympy/matrices/common.py b/sympy/matrices/common.py
+index 7ef51bc847..9dc0ba2f1d 100644
+--- a/sympy/matrices/common.py
++++ b/sympy/matrices/common.py
+@@ -374,9 +374,11 @@ def hstack(cls, *args):
+         [1, 0, 2, 0],
+         [0, 1, 0, 2]])
+         """
++        if args and all(a.rows == 0 for a in args):
++            total_cols = sum(a.cols for a in args)
++            return cls._new(0, total_cols, [])
+         if len(args) == 0:
+             return cls._new()
+-
+         kls = type(args[0])
+         return reduce(kls.row_join, args)
+ 
+@@ -598,9 +600,10 @@ def vstack(cls, *args):
+         [0, 2]])
+         """
+         if len(args) == 0:
++            if args and args[0].rows == 0:
++                total_cols = sum(a.cols for a in args)
++                return cls._new(0, total_cols, [])
+             return cls._new()
+-
+-        kls = type(args[0])
+         return reduce(kls.col_join, args)
+ 
+ 

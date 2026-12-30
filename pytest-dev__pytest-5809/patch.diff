@@ -1,0 +1,26 @@
+diff --git a/src/_pytest/config/argparsing.py b/src/_pytest/config/argparsing.py
+index 37fb772db..17ea719ba 100644
+--- a/src/_pytest/config/argparsing.py
++++ b/src/_pytest/config/argparsing.py
+@@ -128,7 +128,7 @@ class Parser(object):
+         The value of ini-variables can be retrieved via a call to
+         :py:func:`config.getini(name) <_pytest.config.Config.getini>`.
+         """
+-        assert type in (None, "pathlist", "args", "linelist", "bool")
++        assert type in (None, "pathlist", "args", "linelist", "bool", "string")
+         self._inidict[name] = (help, type, default)
+         self._ininames.append(name)
+ 
+diff --git a/src/_pytest/pastebin.py b/src/_pytest/pastebin.py
+index 41576a615..79b0d9d40 100644
+--- a/src/_pytest/pastebin.py
++++ b/src/_pytest/pastebin.py
+@@ -79,7 +79,7 @@ def create_new_paste(contents):
+ 
+     params = {
+         "code": contents,
+-        "lexer": "python3" if sys.version_info[0] >= 3 else "python",
++        "lexer": "text",
+         "expiry": "1week",
+     }
+     url = "https://bpaste.net"

@@ -1,0 +1,42 @@
+diff --git a/django/db/migrations/recorder.py b/django/db/migrations/recorder.py
+index 1a37c6b7d0..9a8cec5e26 100644
+--- a/django/db/migrations/recorder.py
++++ b/django/db/migrations/recorder.py
+@@ -1,5 +1,6 @@
+ from django.apps.registry import Apps
+ from django.db import DatabaseError, models
++from django.db import router
+ from django.utils.functional import classproperty
+ from django.utils.timezone import now
+ 
+@@ -57,6 +58,8 @@ class MigrationRecorder:
+         return self.Migration._meta.db_table in tables
+ 
+     def ensure_schema(self):
++        if not router.allow_migrate(self.connection.alias, 'migrations'):
++            return
+         """Ensure the table exists and has the correct schema."""
+         # If the table's there, that's fine - we've never changed its schema
+         # in the codebase.
+@@ -82,15 +85,21 @@ class MigrationRecorder:
+             return {}
+ 
+     def record_applied(self, app, name):
++        if not router.allow_migrate(self.connection.alias, 'migrations'):
++            return
+         """Record that a migration was applied."""
+         self.ensure_schema()
+         self.migration_qs.create(app=app, name=name)
+ 
+     def record_unapplied(self, app, name):
++        if not router.allow_migrate(self.connection.alias, 'migrations'):
++            return
+         """Record that a migration was unapplied."""
+         self.ensure_schema()
+         self.migration_qs.filter(app=app, name=name).delete()
+ 
+     def flush(self):
++        if not router.allow_migrate(self.connection.alias, 'migrations'):
++            return
+         """Delete all migration records. Useful for testing migrations."""
+         self.migration_qs.all().delete()

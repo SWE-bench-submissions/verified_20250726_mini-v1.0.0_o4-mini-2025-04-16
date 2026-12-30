@@ -1,0 +1,59 @@
+diff --git a/django/forms/models.py b/django/forms/models.py
+index 7effb202e3..2e903b4cb6 100644
+--- a/django/forms/models.py
++++ b/django/forms/models.py
+@@ -574,6 +574,8 @@ class BaseModelFormSet(BaseFormSet):
+ 
+     def __init__(self, data=None, files=None, auto_id='id_%s', prefix=None,
+                  queryset=None, *, initial=None, **kwargs):
++        # Disallow creation of new objects if can_create=False
++        self.can_create = kwargs.pop('can_create', True)
+         self.queryset = queryset
+         self.initial_extra = initial
+         super().__init__(**{'data': data, 'files': files, 'auto_id': auto_id, 'prefix': prefix, **kwargs})
+@@ -812,6 +814,9 @@ class BaseModelFormSet(BaseFormSet):
+         return saved_instances
+ 
+     def save_new_objects(self, commit=True):
++        # Skip creating new objects when creation is disallowed
++        if not getattr(self, 'can_create', True):
++            return []
+         self.new_objects = []
+         for form in self.extra_forms:
+             if not form.has_changed():
+@@ -875,7 +880,7 @@ def modelformset_factory(model, form=ModelForm, formfield_callback=None,
+                          widgets=None, validate_max=False, localized_fields=None,
+                          labels=None, help_texts=None, error_messages=None,
+                          min_num=None, validate_min=False, field_classes=None,
+-                         absolute_max=None, can_delete_extra=True, renderer=None):
++                         absolute_max=None, can_delete_extra=True, can_create=True, renderer=None):
+     """Return a FormSet class for the given Django model class."""
+     meta = getattr(form, 'Meta', None)
+     if (getattr(meta, 'fields', fields) is None and
+@@ -892,7 +897,7 @@ def modelformset_factory(model, form=ModelForm, formfield_callback=None,
+                              error_messages=error_messages, field_classes=field_classes)
+     FormSet = formset_factory(form, formset, extra=extra, min_num=min_num, max_num=max_num,
+                               can_order=can_order, can_delete=can_delete,
+-                              validate_min=validate_min, validate_max=validate_max,
++                              validate_min=validate_min, validate_max=validate_max, can_create=can_create,
+                               absolute_max=absolute_max, can_delete_extra=can_delete_extra,
+                               renderer=renderer)
+     FormSet.model = model
+@@ -1076,7 +1081,7 @@ def inlineformset_factory(parent_model, model, form=ModelForm,
+                           widgets=None, validate_max=False, localized_fields=None,
+                           labels=None, help_texts=None, error_messages=None,
+                           min_num=None, validate_min=False, field_classes=None,
+-                          absolute_max=None, can_delete_extra=True, renderer=None):
++                          absolute_max=None, can_delete_extra=True, can_create=True, renderer=None):
+     """
+     Return an ``InlineFormSet`` for the given kwargs.
+ 
+@@ -1233,6 +1238,8 @@ class ModelChoiceField(ChoiceField):
+             self.empty_label = None
+         else:
+             self.empty_label = empty_label
++        # Disallow creation of new objects if can_create=False
++        self.can_create = kwargs.pop('can_create', True)
+         self.queryset = queryset
+         self.limit_choices_to = limit_choices_to   # limit the queryset later.
+         self.to_field_name = to_field_name

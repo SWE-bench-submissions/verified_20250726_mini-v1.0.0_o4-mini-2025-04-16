@@ -1,0 +1,30 @@
+diff --git a/django/db/migrations/serializer.py b/django/db/migrations/serializer.py
+index 7d226955d5..00e7bea1b7 100644
+--- a/django/db/migrations/serializer.py
++++ b/django/db/migrations/serializer.py
+@@ -267,9 +267,9 @@ class TypeSerializer(BaseSerializer):
+         if hasattr(self.value, "__module__"):
+             module = self.value.__module__
+             if module == builtins.__name__:
+-                return self.value.__name__, set()
++                return self.value.__qualname__, set()
+             else:
+-                return "%s.%s" % (module, self.value.__name__), {"import %s" % module}
++                return "%s.%s" % (module, self.value.__qualname__), {"import %s" % module}
+ 
+ 
+ class UUIDSerializer(BaseSerializer):
+diff --git a/test_nested.py b/test_nested.py
+new file mode 100644
+index 0000000000..3abce71d0e
+--- /dev/null
++++ b/test_nested.py
+@@ -0,0 +1,8 @@
++import sys
++sys.path.insert(0, '.')
++from django.db.migrations.serializer import serializer_factory
++class Outer:
++    class Inner:
++        pass
++serializer = serializer_factory(Outer.Inner)
++print(serializer.serialize())

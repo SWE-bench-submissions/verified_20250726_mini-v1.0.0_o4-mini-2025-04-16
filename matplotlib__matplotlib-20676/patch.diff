@@ -1,0 +1,26 @@
+diff --git a/lib/matplotlib/widgets.py b/lib/matplotlib/widgets.py
+index a199e45d40..7a0846c823 100644
+--- a/lib/matplotlib/widgets.py
++++ b/lib/matplotlib/widgets.py
+@@ -254,10 +254,8 @@ class SliderBase(AxesWidget):
+         self.valfmt = valfmt
+ 
+         if orientation == "vertical":
+-            ax.set_ylim((valmin, valmax))
+             axis = ax.yaxis
+         else:
+-            ax.set_xlim((valmin, valmax))
+             axis = ax.xaxis
+ 
+         self._fmt = axis.get_major_formatter()
+@@ -2107,7 +2105,10 @@ class SpanSelector(_SelectorWidget):
+ 
+         if self._interactive:
+             self._edge_order = ['min', 'max']
++            orig_xautos, orig_yautos = self.ax._autoscaleXon, self.ax._autoscaleYon
++            self.ax._autoscaleXon, self.ax._autoscaleYon = False, False
+             self._setup_edge_handle(props)
++            self.ax._autoscaleXon, self.ax._autoscaleYon = orig_xautos, orig_yautos
+ 
+         self._active_handle = None
+ 

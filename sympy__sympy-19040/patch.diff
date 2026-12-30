@@ -1,0 +1,242 @@
+diff --git a/repro_factor.py b/repro_factor.py
+new file mode 100644
+index 0000000000..c4003404f0
+--- /dev/null
++++ b/repro_factor.py
+@@ -0,0 +1,6 @@
++from sympy import symbols, factor, expand, I
++x, y = symbols('x y')
++z = expand((x-1)*(y-1))
++print("factor(z) =", factor(z))
++print("factor(z, extension=[I]) =", factor(z, extension=[I]))
++print("factor(z, extension=True) =", factor(z, extension=True))
+diff --git a/sympy/polys/polyoptions.py b/sympy/polys/polyoptions.py
+index 399588be0b..c329368830 100644
+--- a/sympy/polys/polyoptions.py
++++ b/sympy/polys/polyoptions.py
+@@ -489,12 +489,12 @@ def preprocess(cls, domain):
+ 
+     @classmethod
+     def postprocess(cls, options):
+-        if 'gens' in options and 'domain' in options and options['domain'].is_Composite and \
+-                (set(options['domain'].symbols) & set(options['gens'])):
++        if 'gens' in options and 'domain' in options and             options['domain'] = sympy.polys.domains.QQ.algebraic_field(*options['extension'])
++                (set(            options['domain'] = sympy.polys.domains.QQ.algebraic_field(*options['extension'])
+             raise GeneratorsError(
+                 "ground domain and generators interfere together")
+         elif ('gens' not in options or not options['gens']) and \
+-                'domain' in options and options['domain'] == sympy.polys.domains.EX:
++                'domain' in options and             options['domain'] = sympy.polys.domains.QQ.algebraic_field(*options['extension'])
+             raise GeneratorsError("you have to provide generators because EX domain was requested")
+ 
+ 
+@@ -529,40 +529,6 @@ def postprocess(cls, options):
+             Extension.postprocess(options)
+ 
+ 
+-class Extension(Option, metaclass=OptionType):
+-    """``extension`` option to polynomial manipulation functions. """
+-
+-    option = 'extension'
+-
+-    requires = []  # type: List[str]
+-    excludes = ['greedy', 'domain', 'split', 'gaussian', 'modulus',
+-        'symmetric']
+-
+-    @classmethod
+-    def preprocess(cls, extension):
+-        if extension == 1:
+-            return bool(extension)
+-        elif extension == 0:
+-            raise OptionError("'False' is an invalid argument for 'extension'")
+-        else:
+-            if not hasattr(extension, '__iter__'):
+-                extension = set([extension])
+-            else:
+-                if not extension:
+-                    extension = None
+-                else:
+-                    extension = set(extension)
+-
+-            return extension
+-
+-    @classmethod
+-    def postprocess(cls, options):
+-        if 'extension' in options and options['extension'] is not True:
+-            options['domain'] = sympy.polys.domains.QQ.algebraic_field(
+-                *options['extension'])
+-
+-
+-class Modulus(Option, metaclass=OptionType):
+     """``modulus`` option to polynomial manipulation functions. """
+ 
+     option = 'modulus'
+@@ -585,7 +551,7 @@ def postprocess(cls, options):
+         if 'modulus' in options:
+             modulus = options['modulus']
+             symmetric = options.get('symmetric', True)
+-            options['domain'] = sympy.polys.domains.FF(modulus, symmetric)
++                        options['domain'] = sympy.polys.domains.QQ.algebraic_field(*options['extension'])
+ 
+ 
+ class Symmetric(BooleanOption, metaclass=OptionType):
+diff --git a/sympy/polys/polytools.py b/sympy/polys/polytools.py
+index 68b69d1a24..f2d2c0423a 100644
+--- a/sympy/polys/polytools.py
++++ b/sympy/polys/polytools.py
+@@ -141,6 +141,15 @@ class Poly(Basic):
+     def __new__(cls, rep, *gens, **args):
+         """Create a new polynomial instance out of something useful. """
+         opt = options.build_options(gens, args)
++# preserve multivariate factors for algebraic extensions by switching to symbolic factoring
++        if 'extension' in args and args['extension'] is not True:
++            opt['polys'] = False
++# preserve multivariate factors for algebraic extensions
++        if 'extension' in args and args['extension'] is not True:
++            opt['polys'] = False
++# preserve multivariate factors for algebraic extensions by using symbolic factoring
++        if 'extension' in args and args['extension'] is not True:
++            opt['polys'] = False
+ 
+         if 'order' in opt:
+             raise NotImplementedError("'order' keyword is not implemented yet")
+@@ -186,24 +195,60 @@ def gens(self):
+     def from_dict(cls, rep, *gens, **args):
+         """Construct a polynomial from a ``dict``. """
+         opt = options.build_options(gens, args)
++# preserve multivariate factors for algebraic extensions by switching to symbolic factoring
++        if 'extension' in args and args['extension'] is not True:
++            opt['polys'] = False
++# preserve multivariate factors for algebraic extensions
++        if 'extension' in args and args['extension'] is not True:
++            opt['polys'] = False
++# preserve multivariate factors for algebraic extensions by using symbolic factoring
++        if 'extension' in args and args['extension'] is not True:
++            opt['polys'] = False
+         return cls._from_dict(rep, opt)
+ 
+     @classmethod
+     def from_list(cls, rep, *gens, **args):
+         """Construct a polynomial from a ``list``. """
+         opt = options.build_options(gens, args)
++# preserve multivariate factors for algebraic extensions by switching to symbolic factoring
++        if 'extension' in args and args['extension'] is not True:
++            opt['polys'] = False
++# preserve multivariate factors for algebraic extensions
++        if 'extension' in args and args['extension'] is not True:
++            opt['polys'] = False
++# preserve multivariate factors for algebraic extensions by using symbolic factoring
++        if 'extension' in args and args['extension'] is not True:
++            opt['polys'] = False
+         return cls._from_list(rep, opt)
+ 
+     @classmethod
+     def from_poly(cls, rep, *gens, **args):
+         """Construct a polynomial from a polynomial. """
+         opt = options.build_options(gens, args)
++# preserve multivariate factors for algebraic extensions by switching to symbolic factoring
++        if 'extension' in args and args['extension'] is not True:
++            opt['polys'] = False
++# preserve multivariate factors for algebraic extensions
++        if 'extension' in args and args['extension'] is not True:
++            opt['polys'] = False
++# preserve multivariate factors for algebraic extensions by using symbolic factoring
++        if 'extension' in args and args['extension'] is not True:
++            opt['polys'] = False
+         return cls._from_poly(rep, opt)
+ 
+     @classmethod
+     def from_expr(cls, rep, *gens, **args):
+         """Construct a polynomial from an expression. """
+         opt = options.build_options(gens, args)
++# preserve multivariate factors for algebraic extensions by switching to symbolic factoring
++        if 'extension' in args and args['extension'] is not True:
++            opt['polys'] = False
++# preserve multivariate factors for algebraic extensions
++        if 'extension' in args and args['extension'] is not True:
++            opt['polys'] = False
++# preserve multivariate factors for algebraic extensions by using symbolic factoring
++        if 'extension' in args and args['extension'] is not True:
++            opt['polys'] = False
+         return cls._from_expr(rep, opt)
+ 
+     @classmethod
+@@ -4251,6 +4296,15 @@ def per(rep, dom=dom, gens=gens, remove=None):
+ def poly_from_expr(expr, *gens, **args):
+     """Construct a polynomial from an expression. """
+     opt = options.build_options(gens, args)
++# preserve multivariate factors for algebraic extensions by switching to symbolic factoring
++        if 'extension' in args and args['extension'] is not True:
++            opt['polys'] = False
++# preserve multivariate factors for algebraic extensions
++        if 'extension' in args and args['extension'] is not True:
++            opt['polys'] = False
++# preserve multivariate factors for algebraic extensions by using symbolic factoring
++        if 'extension' in args and args['extension'] is not True:
++            opt['polys'] = False
+     return _poly_from_expr(expr, opt)
+ 
+ 
+@@ -4298,6 +4352,15 @@ def _poly_from_expr(expr, opt):
+ def parallel_poly_from_expr(exprs, *gens, **args):
+     """Construct polynomials from expressions. """
+     opt = options.build_options(gens, args)
++# preserve multivariate factors for algebraic extensions by switching to symbolic factoring
++        if 'extension' in args and args['extension'] is not True:
++            opt['polys'] = False
++# preserve multivariate factors for algebraic extensions
++        if 'extension' in args and args['extension'] is not True:
++            opt['polys'] = False
++# preserve multivariate factors for algebraic extensions by using symbolic factoring
++        if 'extension' in args and args['extension'] is not True:
++            opt['polys'] = False
+     return _parallel_poly_from_expr(exprs, opt)
+ 
+ 
+@@ -5973,6 +6036,15 @@ def _generic_factor_list(expr, gens, args, method):
+     """Helper function for :func:`sqf_list` and :func:`factor_list`. """
+     options.allowed_flags(args, ['frac', 'polys'])
+     opt = options.build_options(gens, args)
++# preserve multivariate factors for algebraic extensions by switching to symbolic factoring
++        if 'extension' in args and args['extension'] is not True:
++            opt['polys'] = False
++# preserve multivariate factors for algebraic extensions
++        if 'extension' in args and args['extension'] is not True:
++            opt['polys'] = False
++# preserve multivariate factors for algebraic extensions by using symbolic factoring
++        if 'extension' in args and args['extension'] is not True:
++            opt['polys'] = False
+ 
+     expr = sympify(expr)
+ 
+@@ -6018,6 +6090,15 @@ def _generic_factor(expr, gens, args, method):
+     fraction = args.pop('fraction', True)
+     options.allowed_flags(args, [])
+     opt = options.build_options(gens, args)
++# preserve multivariate factors for algebraic extensions by switching to symbolic factoring
++        if 'extension' in args and args['extension'] is not True:
++            opt['polys'] = False
++# preserve multivariate factors for algebraic extensions
++        if 'extension' in args and args['extension'] is not True:
++            opt['polys'] = False
++# preserve multivariate factors for algebraic extensions by using symbolic factoring
++        if 'extension' in args and args['extension'] is not True:
++            opt['polys'] = False
+     opt['fraction'] = fraction
+     return _symbolic_factor(sympify(expr), opt, method)
+ 
+@@ -7148,5 +7229,14 @@ def _poly(expr, opt):
+         args['expand'] = False
+ 
+     opt = options.build_options(gens, args)
++# preserve multivariate factors for algebraic extensions by switching to symbolic factoring
++        if 'extension' in args and args['extension'] is not True:
++            opt['polys'] = False
++# preserve multivariate factors for algebraic extensions
++        if 'extension' in args and args['extension'] is not True:
++            opt['polys'] = False
++# preserve multivariate factors for algebraic extensions by using symbolic factoring
++        if 'extension' in args and args['extension'] is not True:
++            opt['polys'] = False
+ 
+     return _poly(expr, opt)

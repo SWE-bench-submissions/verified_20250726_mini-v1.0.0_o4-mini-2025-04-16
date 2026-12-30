@@ -1,0 +1,17 @@
+diff --git a/django/db/models/enums.py b/django/db/models/enums.py
+index bbe362a6ab..7f87dc0c33 100644
+--- a/django/db/models/enums.py
++++ b/django/db/models/enums.py
+@@ -60,8 +60,11 @@ class ChoicesMeta(enum.EnumMeta):
+ 
+ class Choices(enum.Enum, metaclass=ChoicesMeta):
+     """Class for creating enumerated choices."""
+-    pass
++    def __str__(self):
++        return str(self.value)
+ 
++    def __format__(self, format_spec):
++        return format(self.value, format_spec)
+ 
+ class IntegerChoices(int, Choices):
+     """Class for creating enumerated integer choices."""

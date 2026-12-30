@@ -1,0 +1,53 @@
+diff --git a/add_get_group_by_cols.patch b/add_get_group_by_cols.patch
+new file mode 100644
+index 0000000000..b8fa1ffb2a
+--- /dev/null
++++ b/add_get_group_by_cols.patch
+@@ -0,0 +1,12 @@
++--- a/django/db/models/expressions.py
+++++ b/django/db/models/expressions.py
++@@ class ExpressionWrapper(Expression):
++     def as_sql(self, compiler, connection):
++         return self.expression.as_sql(compiler, connection)
+++
+++    def get_group_by_cols(self, alias=None):
+++        """
+++        Delegate grouping logic to the wrapped expression, so constant
+++        expressions aren't incorrectly added to GROUP BY.
+++        """
+++        return self.expression.get_group_by_cols(alias)
+diff --git a/django/db/models/expressions.py b/django/db/models/expressions.py
+index c1a76584f0..baec67316e 100644
+--- a/django/db/models/expressions.py
++++ b/django/db/models/expressions.py
+@@ -865,6 +865,12 @@ class ExpressionWrapper(Expression):
+ 
+     def as_sql(self, compiler, connection):
+         return self.expression.as_sql(compiler, connection)
++    def get_group_by_cols(self, alias=None):
++        """
++        Delegate grouping logic to the wrapped expression, so constant
++        expressions aren't incorrectly added to GROUP BY.
++        """
++        return self.expression.get_group_by_cols(alias)
+ 
+     def __repr__(self):
+         return "{}({})".format(self.__class__.__name__, self.expression)
+diff --git a/expr_wrapper.patch b/expr_wrapper.patch
+new file mode 100644
+index 0000000000..3eafb79635
+--- /dev/null
++++ b/expr_wrapper.patch
+@@ -0,0 +1,12 @@
++*** Begin Patch
++*** Update File: django/db/models/expressions.py
++@@ class ExpressionWrapper(Expression):
++     def as_sql(self, compiler, connection):
++         return self.expression.as_sql(compiler, connection)
+++    def get_group_by_cols(self, alias=None):
+++        """
+++        Delegate grouping logic to the wrapped expression, so constant
+++        expressions aren't incorrectly added to GROUP BY.
+++        """
+++        return self.expression.get_group_by_cols(alias)
++*** End Patch

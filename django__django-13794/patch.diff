@@ -1,0 +1,52 @@
+diff --git a/django/template/defaultfilters.py b/django/template/defaultfilters.py
+index 1c844580c6..28f15f3590 100644
+--- a/django/template/defaultfilters.py
++++ b/django/template/defaultfilters.py
+@@ -680,7 +680,7 @@ def add(value, arg):
+         try:
+             return value + arg
+         except Exception:
+-            return ''
++            return str(value) + str(arg)
+ 
+ 
+ @register.filter(is_safe=False)
+diff --git a/django/template/loaders/filesystem.py b/django/template/loaders/filesystem.py
+index 2e49e3d6b3..d4411510d1 100644
+--- a/django/template/loaders/filesystem.py
++++ b/django/template/loaders/filesystem.py
+@@ -3,13 +3,22 @@ Wrapper for loading templates from the filesystem.
+ """
+ 
+ from django.core.exceptions import SuspiciousFileOperation
+-from django.template import Origin, TemplateDoesNotExist
++from django.template import Origin, TemplateDoesNotExist, Template
+ from django.utils._os import safe_join
++import os
+ 
+ from .base import Loader as BaseLoader
+ 
+ 
+ class Loader(BaseLoader):
++    def get_template(self, template_name, skip=None):
++        import os
++        if os.path.isabs(template_name):
++            origin = Origin(name=template_name, template_name=template_name, loader=self)
++            contents = self.get_contents(origin)
++            return Template(contents, origin, origin.template_name, self.engine)
++        return super().get_template(template_name, skip)
++
+ 
+     def __init__(self, engine, dirs=None):
+         super().__init__(engine)
+diff --git a/repro_add.py b/repro_add.py
+new file mode 100644
+index 0000000000..68d01e7bc7
+--- /dev/null
++++ b/repro_add.py
+@@ -0,0 +1,5 @@
++from django.template import Engine, Context
++from django.utils.functional import lazy
++lazy_hello = lazy(lambda: 'hello', str)
++tmpl = Engine().from_string("{{ a|add:b }}")
++print(tmpl.render(Context({'a': lazy_hello(), 'b': ' world'})))

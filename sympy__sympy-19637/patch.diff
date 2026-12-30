@@ -1,0 +1,29 @@
+diff --git a/sympy/core/sympify.py b/sympy/core/sympify.py
+index a3f1ce2851..1787cd146b 100644
+--- a/sympy/core/sympify.py
++++ b/sympy/core/sympify.py
+@@ -507,13 +507,14 @@ def kernS(s):
+                     break
+             s = s[:j] + ")" + s[j:]
+             i = j + 2  # the first char after 2nd )
++        kern = None
+         if ' ' in s:
+             # get a unique kern
+             kern = '_'
+             while kern in s:
+                 kern += choice(string.ascii_letters + string.digits)
+             s = s.replace(' ', kern)
+-        hit = kern in s
++        hit = (kern is not None and kern in s)
+ 
+     for i in range(2):
+         try:
+diff --git a/test_kernS.py b/test_kernS.py
+new file mode 100644
+index 0000000000..9f92817a40
+--- /dev/null
++++ b/test_kernS.py
+@@ -0,0 +1,3 @@
++from sympy.core.sympify import kernS
++text="(2*x)/(x-1)"
++print(kernS(text))

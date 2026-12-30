@@ -1,0 +1,125 @@
+diff --git a/seaborn/_core/plot.py b/seaborn/_core/plot.py
+index 4f0290a4..d3819121 100644
+--- a/seaborn/_core/plot.py
++++ b/seaborn/_core/plot.py
+@@ -1005,6 +1005,52 @@ class Plotter:
+             ax = sub["ax"]
+             for axis in "xy":
+                 axis_key = sub[axis]
++                # Nominal scale handling: categorical margins, no grid, invert y-axis for nominal scales
++
++                scale = getattr(ax, f"{axis}axis").get_scale()
++
++                if getattr(scale, "name", None) == "nominal":
++
++                    n = len(getattr(ax, f"get_{axis}ticks")())
++
++                    if axis == "x":
++
++                        ax.set_xlim(-.5, n - .5, auto=None)
++
++                        ax.xaxis.grid(False)
++
++                    else:
++
++                        ax.set_ylim(n - .5, -.5, auto=None)
++
++                        ax.yaxis.grid(False)
++
++                        ax.invert_yaxis()
++
++                    continue
++                # Nominal scale handling: categorical-style margins, no grid, invert y-axis for nominal scales
++
++                scale = getattr(ax, f"{axis}axis").get_scale()
++
++                if getattr(scale, "name", None) == "nominal":
++
++                    n = len(getattr(ax, f"get_{axis}ticks")())
++
++                    if axis == "x":
++
++                        ax.xaxis.grid(False)
++
++                        ax.set_xlim(-.5, n - .5, auto=None)
++
++                    else:
++
++                        ax.yaxis.grid(False)
++
++                        ax.set_ylim(n - .5, -.5, auto=None)
++
++                        ax.invert_yaxis()
++
++                    continue
+ 
+                 # ~~ Axis labels
+ 
+@@ -1631,6 +1677,52 @@ class Plotter:
+             ax = sub["ax"]
+             for axis in "xy":
+                 axis_key = sub[axis]
++                # Nominal scale handling: categorical margins, no grid, invert y-axis for nominal scales
++
++                scale = getattr(ax, f"{axis}axis").get_scale()
++
++                if getattr(scale, "name", None) == "nominal":
++
++                    n = len(getattr(ax, f"get_{axis}ticks")())
++
++                    if axis == "x":
++
++                        ax.set_xlim(-.5, n - .5, auto=None)
++
++                        ax.xaxis.grid(False)
++
++                    else:
++
++                        ax.set_ylim(n - .5, -.5, auto=None)
++
++                        ax.yaxis.grid(False)
++
++                        ax.invert_yaxis()
++
++                    continue
++                # Nominal scale handling: categorical-style margins, no grid, invert y-axis for nominal scales
++
++                scale = getattr(ax, f"{axis}axis").get_scale()
++
++                if getattr(scale, "name", None) == "nominal":
++
++                    n = len(getattr(ax, f"get_{axis}ticks")())
++
++                    if axis == "x":
++
++                        ax.xaxis.grid(False)
++
++                        ax.set_xlim(-.5, n - .5, auto=None)
++
++                    else:
++
++                        ax.yaxis.grid(False)
++
++                        ax.set_ylim(n - .5, -.5, auto=None)
++
++                        ax.invert_yaxis()
++
++                    continue
+ 
+                 # Axis limits
+                 if axis_key in p._limits:
+diff --git a/seaborn/_core/scales.py b/seaborn/_core/scales.py
+index bbd71ec1..e815660b 100644
+--- a/seaborn/_core/scales.py
++++ b/seaborn/_core/scales.py
+@@ -174,7 +174,9 @@ class Nominal(Scale):
+         # major_formatter = new._get_formatter(major_locator, **new._label_params)
+ 
+         class CatScale(mpl.scale.LinearScale):
+-            name = None  # To work around mpl<3.4 compat issues
++            # Name the scale so seaborn can detect and style nominal axes
++            # Name the scale so seaborn can detect and style nominal axes
++            name = "nominal"  # To work around mpl<3.4 compat issues
+ 
+             def set_default_locators_and_formatters(self, axis):
+                 ...

@@ -1,0 +1,162 @@
+diff --git a/sympy/physics/quantum/tensorproduct.py b/sympy/physics/quantum/tensorproduct.py
+index 9dd10d219e..e62c18a8e8 100644
+--- a/sympy/physics/quantum/tensorproduct.py
++++ b/sympy/physics/quantum/tensorproduct.py
+@@ -227,22 +227,10 @@ def _label_wrap(label, nlabels):
+             if isinstance(self.args[i], (Add, Mul)):
+                 s = s + '\\left('
+             # The extra {} brackets are needed to get matplotlib's latex
+-            # rendered to render this properly.
+-            s = s + '{' + printer._print(self.args[i], *args) + '}'
+-            if isinstance(self.args[i], (Add, Mul)):
+-                s = s + '\\right)'
+-            if i != length - 1:
+-                s = s + '\\otimes '
+-        return s
+-
+-    def doit(self, **hints):
+-        return TensorProduct(*[item.doit(**hints) for item in self.args])
+-
+     def _eval_expand_tensorproduct(self, **hints):
+         """Distribute TensorProducts across addition."""
+         args = self.args
+         add_args = []
+-        stop = False
+         for i in range(len(args)):
+             if isinstance(args[i], Add):
+                 for aa in args[i].args:
+@@ -251,22 +239,14 @@ def _eval_expand_tensorproduct(self, **hints):
+                         tp = tp._eval_expand_tensorproduct()
+                     add_args.append(tp)
+                 break
+-
+         if add_args:
+             return Add(*add_args)
+         else:
+             return self
+ 
+-    def _eval_trace(self, **kwargs):
+-        indices = kwargs.get('indices', None)
+-        exp = tensor_product_simp(self)
+-
+-        if indices is None or len(indices) == 0:
+-            return Mul(*[Tr(arg).doit() for arg in exp.args])
+-        else:
+-            return Mul(*[Tr(value).doit() if idx in indices else value
+-                         for idx, value in enumerate(exp.args)])
+-
++    def _eval_power(self, exponent):
++        """Power of tensor product: (A x B)**n = A**n x B**n."""
++        return TensorProduct(*[arg**exponent for arg in self.args])
+ 
+ def tensor_product_simp_Mul(e):
+     """Simplify a Mul with TensorProducts.
+@@ -277,18 +257,6 @@ def tensor_product_simp_Mul(e):
+     ``TensorProduct``s, not ``Add``, ``Pow``, ``Commutator``s of
+     ``TensorProduct``s.
+ 
+-    Parameters
+-    ==========
+-
+-    e : Expr
+-        A ``Mul`` of ``TensorProduct``s to be simplified.
+-
+-    Returns
+-    =======
+-
+-    e : Expr
+-        A ``TensorProduct`` of ``Mul``s.
+-
+     Examples
+     ========
+ 
+@@ -298,51 +266,50 @@ def tensor_product_simp_Mul(e):
+         >>> from sympy.physics.quantum.tensorproduct import \
+                     tensor_product_simp_Mul, TensorProduct
+         >>> from sympy import Symbol
+-        >>> A = Symbol('A',commutative=False)
+-        >>> B = Symbol('B',commutative=False)
+-        >>> C = Symbol('C',commutative=False)
+-        >>> D = Symbol('D',commutative=False)
++        >>> A = Symbol(A,commutative=False)
++        >>> B = Symbol(B,commutative=False)
++        >>> C = Symbol(C,commutative=False)
++        >>> D = Symbol(D,commutative=False)
+         >>> e = TensorProduct(A,B)*TensorProduct(C,D)
+         >>> e
+         AxB*CxD
+         >>> tensor_product_simp_Mul(e)
+         (A*C)x(B*D)
+-
+     """
+-    # TODO: This won't work with Muls that have other composites of
+-    # TensorProducts, like an Add, Pow, Commutator, etc.
+-    # TODO: This only works for the equivalent of single Qbit gates.
+-    if not isinstance(e, Mul):
+-        return e
+-    c_part, nc_part = e.args_cnc()
+-    n_nc = len(nc_part)
+-    if n_nc == 0 or n_nc == 1:
+-        return e
+-    elif e.has(TensorProduct):
+-        current = nc_part[0]
+-        if not isinstance(current, TensorProduct):
+-            raise TypeError('TensorProduct expected, got: %r' % current)
+-        n_terms = len(current.args)
+-        new_args = list(current.args)
+-        for next in nc_part[1:]:
+-            # TODO: check the hilbert spaces of next and current here.
+-            if isinstance(next, TensorProduct):
+-                if n_terms != len(next.args):
+-                    raise QuantumError(
+-                        'TensorProducts of different lengths: %r and %r' %
+-                        (current, next)
+-                    )
+-                for i in range(len(new_args)):
+-                    new_args[i] = new_args[i] * next.args[i]
+-            else:
+-                # this won't quite work as we don't want next in the
+-                # TensorProduct
+-                for i in range(len(new_args)):
+-                    new_args[i] = new_args[i] * next
+-            current = next
+-        return Mul(*c_part) * TensorProduct(*new_args)
+-    else:
+-        return e
++        # TODO: This won't work with Muls that have other composites of
++        # TensorProducts, like an Add, Pow, Commutator, etc.
++        # TODO: This only works for the equivalent of single Qbit gates.
++        if not isinstance(e, Mul):
++            return e
++        c_part, nc_part = e.args_cnc()
++        n_nc = len(nc_part)
++        if n_nc == 0 or n_nc == 1:
++            return e
++        elif e.has(TensorProduct):
++            current = nc_part[0]
++            if not isinstance(current, TensorProduct):
++                raise TypeError('TensorProduct expected, got: %r' % current)
++            n_terms = len(current.args)
++            new_args = list(current.args)
++            for next in nc_part[1:]:
++                # TODO: check the hilbert spaces of next and current here.
++                if isinstance(next, TensorProduct):
++                    if n_terms != len(next.args):
++                        raise QuantumError(
++                            'TensorProducts of different lengths: %r and %r' %
++                            (current, next)
++                        )
++                    for i in range(len(new_args)):
++                        new_args[i] = new_args[i] * next.args[i]
++                else:
++                    # this won't quite work as we don't want next in the
++                    # TensorProduct
++                    for i in range(len(new_args)):
++                        new_args[i] = new_args[i] * next
++                current = next
++            return Mul(*c_part) * TensorProduct(*new_args)
++        else:
++            return e
+ 
+ 
+ def tensor_product_simp(e, **hints):

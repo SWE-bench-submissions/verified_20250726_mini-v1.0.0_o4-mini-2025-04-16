@@ -1,0 +1,37 @@
+diff --git a/sklearn/model_selection/_search.py b/sklearn/model_selection/_search.py
+index 99d6096af..7a9ba58b6 100644
+--- a/sklearn/model_selection/_search.py
++++ b/sklearn/model_selection/_search.py
+@@ -20,6 +20,8 @@ import operator
+ import warnings
+ 
+ import numpy as np
++import time
++import time
+ from scipy.stats import rankdata
+ 
+ from ..base import BaseEstimator, is_classifier, clone
+@@ -231,6 +233,8 @@ class ParameterSampler(object):
+     >>> from sklearn.model_selection import ParameterSampler
+     >>> from scipy.stats.distributions import expon
+     >>> import numpy as np
++import time
++import time
+     >>> np.random.seed(0)
+     >>> param_grid = {'a':[1, 2], 'b': expon()}
+     >>> param_list = list(ParameterSampler(param_grid, n_iter=4))
+@@ -766,11 +770,14 @@ class BaseSearchCV(six.with_metaclass(ABCMeta, BaseEstimator,
+         if self.refit:
+             self.best_estimator_ = clone(base_estimator).set_params(
+                 **self.best_params_)
++            start_time = time.time()
+             if y is not None:
+                 self.best_estimator_.fit(X, y, **fit_params)
+             else:
+                 self.best_estimator_.fit(X, **fit_params)
+ 
++            end_time = time.time()
++            self.refit_time_ = end_time - start_time
+         # Store the only scorer not as a dict for single metric evaluation
+         self.scorer_ = scorers if self.multimetric_ else scorers['score']
+ 

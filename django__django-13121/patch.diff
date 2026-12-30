@@ -1,0 +1,49 @@
+diff --git a/django/db/backends/base/operations.py b/django/db/backends/base/operations.py
+index 2e283a3193..365962d167 100644
+--- a/django/db/backends/base/operations.py
++++ b/django/db/backends/base/operations.py
+@@ -580,7 +580,17 @@ class BaseDatabaseOperations:
+ 
+     def convert_durationfield_value(self, value, expression, connection):
+         if value is not None:
+-            return datetime.timedelta(0, 0, value)
++            # Handle string durations and integer microseconds
++            if isinstance(value, str):
++                from django.utils.dateparse import parse_duration
++                parsed = parse_duration(value)
++                if parsed is None:
++                    try:
++                        return datetime.timedelta(microseconds=int(decimal.Decimal(value)))
++                    except (decimal.InvalidOperation, ValueError):
++                        return None
++                return parsed
++            return datetime.timedelta(microseconds=int(value))
+ 
+     def check_expression_support(self, expression):
+         """
+diff --git a/django/db/backends/mysql/operations.py b/django/db/backends/mysql/operations.py
+index af8cfd86b5..7d35531dee 100644
+--- a/django/db/backends/mysql/operations.py
++++ b/django/db/backends/mysql/operations.py
+@@ -297,6 +297,8 @@ class DatabaseOperations(BaseDatabaseOperations):
+             if settings.USE_TZ:
+                 converters.append(self.convert_datetimefield_value)
+         elif internal_type == 'UUIDField':
++        elif internal_type == 'DurationField':
++            converters.append(self.convert_durationfield_value)
+             converters.append(self.convert_uuidfield_value)
+         return converters
+ 
+diff --git a/django/db/backends/sqlite3/operations.py b/django/db/backends/sqlite3/operations.py
+index 9510b5edd9..aba0e83207 100644
+--- a/django/db/backends/sqlite3/operations.py
++++ b/django/db/backends/sqlite3/operations.py
+@@ -274,6 +274,8 @@ class DatabaseOperations(BaseDatabaseOperations):
+         elif internal_type == 'UUIDField':
+             converters.append(self.convert_uuidfield_value)
+         elif internal_type in ('NullBooleanField', 'BooleanField'):
++        elif internal_type == 'DurationField':
++            converters.append(self.convert_durationfield_value)
+             converters.append(self.convert_booleanfield_value)
+         return converters
+ 
